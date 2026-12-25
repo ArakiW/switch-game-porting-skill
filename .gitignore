@@ -1,0 +1,31 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Python / Build temps
+__pycache__/
+*.py[cod]
+.tmp/
+scratch/
+
+# Strict Clean-Room Exclusions (Never commit keys, firmware, ROMs, or game binaries)
+*.keys
+*keyset*
+*.nsp
+*.nsz
+*.nro
+*.nso
+*.nca
+*.ncz
+*.xci
+*.xcz
+*.xex
+*.apk
+*.obb
+*.kn5
+*.kspkg
