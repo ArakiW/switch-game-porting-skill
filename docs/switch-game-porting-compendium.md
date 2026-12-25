@@ -1,11 +1,10 @@
-# Nintendo Switch 游戏移植、性能优化、代码行范式、实操脚本与工程宪章完整教程百科（通用单文件合集）
+# Nintendo Switch 游戏移植与 60 FPS 性能极致优化双核工程百科（移植 50% ✕ 优化 50% 单文件完整合集）
 
-> **说明**：本文件将 `skills/switch-game-porting/SKILL.md` 与全部 19 份专题参考手册（`references/01`–`19`）无损合并为**单一独立 Markdown 文档**，所有章节交叉引用均已转为文内锚点跳转。
-> 模块化 AI Skill 目录位于 `skills/switch-game-porting/`，供各类 AI 编程助手按需分页加载以节省上下文窗口。
+> **说明**：本文件将 `skills/switch-game-porting/` 下的 `SKILL.md` 与全部 **25 份专题参考专著**（11 册移植专著 + 11 册性能优化专著 + 3 册双核通用枢纽）无损合并为**单一独立 Markdown 文档**，所有章节交叉引用均已转为文内锚点跳转。
 
 ## 总目录
 
-- [第 0 章：总纲、全景矩阵、路线决策与红线速查（SKILL.md）](#chapter-00)
+- [第 0 章：双核等权总纲（移植 Phase P0-P6 ✕ 优化 Stage O0-O6 + 45 条双红线）](#chapter-00)
 - [第 1 章：01 · 六大 Switch 移植路线与架构深度剖析](#chapter-01)
 - [第 2 章：02 · 工具链、CMake、链接器技巧与跨平台构建完全手册](#chapter-02)
 - [第 3 章：03 · Horizon OS 内存、虚拟地址、异常、TLS、ABI、线程与生命周期](#chapter-03)
@@ -13,43 +12,51 @@
 - [第 5 章：05 · 音频、输入、文件系统、多代存档容灾、日志、联网与 UI 字体](#chapter-05)
 - [第 6 章：06 · NRO/NSO/NSP 封装、NPDM/NACP 全契约、FAT32 多包、NCA LZ4 压缩与加密回读](#chapter-06)
 - [第 7 章：07 · 崩溃错误码速查、模拟器差异矩阵、自动化 QA 与防假绿铁律](#chapter-07)
-- [第 8 章：真实移植工程编年史、格式字节布局与排障案例档案](#chapter-08)
-- [第 9 章：CPU、静态重编译、动态翻译与物理/碰撞深度优化手册](#chapter-09)
-- [第 10 章：GPU、Maxwell 架构、Shader 翻译与渲染提交深度优化手册](#chapter-10)
-- [第 11 章：场景裁剪、LOD、阴影、反射、FSR/DRS 与画质预设工程手册](#chapter-11)
-- [第 12 章：内存池、SD I/O、启动首帧、NRO 与 RomFS 瘦身优化手册](#chapter-12)
-- [第 13 章：性能剖析工具链、APM 调频与 75+ 被否决/回退优化百科全书](#chapter-13)
-- [第 14 章：游戏/软件类型移植蓝图、平台与引擎反编译指南、GitHub 上游直接复用全景与许可防火墙](#chapter-14)
-- [第 15 章：MOD 兼容性架构与 PC→Switch 跨端/跨引擎 MOD 转换工程全书](#chapter-15)
-- [第 16 章：全项目实操脚本与标准流水线操作手册（Shader 预编译 / 构建 / NCA LZ4 打包 / 验证 / 转换）](#chapter-16)
-- [第 17 章：新项目选型与瓶颈对症下药决策总手册（完整教程篇）](#chapter-17)
-- [第 18 章：代码行级范式大全、核心子系统手把手实现教导与性能优化实战教程](#chapter-18)
-- [第 19 章：Switch 移植项目工程总宪章：项目规矩、目录边界、证据等级、门禁纪律与多 Agent 规范](#chapter-19)
+- [第 8 章：08 · 真实移植工程编年史、格式字节布局与排障案例档案](#chapter-08)
+- [第 9 章：09 · CPU、静态重编译、动态翻译与 333 Hz 物理/碰撞深度优化手册](#chapter-09)
+- [第 10 章：10 · GPU、Maxwell 着色器、64B NEON WC 哨兵与实机白闪排障手册](#chapter-10)
+- [第 11 章：11 · 场景裁剪、差异化次级 LOD、阴影反射与画质预设工程手册](#chapter-11)
+- [第 12 章：12 · 3.2 GiB 内存池、SD I/O、启动首帧、NRO 与 RomFS/NCA LZ4 瘦身手册](#chapter-12)
+- [第 13 章：13 · 性能剖析工具链、APM 调频、ABBA 规程与 75+ 伪优化黑名单百科](#chapter-13)
+- [第 14 章：14 · 游戏/软件类型移植蓝图、反编译指南、GitHub 上游直接复用与许可防火墙](#chapter-14)
+- [第 15 章：15 · MOD 兼容性架构与 PC→Switch / 跨世代 MOD 转换工程全书](#chapter-15)
+- [第 16 章：16 · 全项目实操脚本手册（Shader 预编译 / 构建 / NCA LZ4 打包 / 验证 / 转换）](#chapter-16)
+- [第 17 章：17 · 新项目选型与六大硬件瓶颈对症下药决策总手册（教程篇）](#chapter-17)
+- [第 18 章：18 · 代码行级范式大全、核心子系统手把手实现与性能优化实战教程](#chapter-18)
+- [第 19 章：19 · Switch 项目工程总宪章：项目规矩、证据五态、门禁冻结律与多 Agent 规范](#chapter-19)
+- [第 20 章：20 · Tegra X1 硬件微架构深度拆解、Roofline 算力带宽天花板与 30/40/60 FPS 帧预算工程学](#chapter-20)
+- [第 21 章：21 · Cortex-A57 ARM64 NEON SIMD 算子库、缓存局部性（SoA/CRC32C）与 Horizon 3 核无锁调度手册](#chapter-21)
+- [第 22 章：22 · Maxwell 着色器编译器（`uam`/`nv50_ir`）深度减压、GPR 悬崖跨越与原生 720p 帧图带宽手术](#chapter-22)
+- [第 23 章：23 · Switch 显存子分配器（`Deko3dSlabPool`）、纹理压缩/缓存架构与零卡顿流式加载工程](#chapter-23)
+- [第 24 章：24 · 帧节奏（Frame Pacing）、最低输入延迟、原生 Maxwell FSR 1.0 管线与零重启实时调优菜单工程](#chapter-24)
+- [第 25 章：25 · 全引擎与全品类 Switch 游戏通用优化处方（`deko3d`/GL/VK/Unity/UE/Godot）及 60 项终极性能审计表](#chapter-25)
 
 ---
 
 <a id="chapter-00"></a>
 
-## 第 0 章：总纲、全景矩阵、路线决策与红线速查
+## 第 0 章：双核等权总纲（移植 Phase P0-P6 ✕ 优化 Stage O0-O6 + 45 条双红线）
 
-## Nintendo Switch 游戏移植与性能优化完整工程百科
+## Nintendo Switch 游戏移植与 60 FPS 性能极致优化双核工程百科（移植 50% ✕ 优化 50% 等权总纲）
 
-本 Skill 是从多个真实 Nintendo Switch 移植、重编译、重托管与原生应用工程中无损沉淀的**长篇实战百科全书**。它不仅回答“如何把游戏搬到 Switch 上跑起来”，更完整覆盖了“如何排查实机独占崩溃”“如何绕过 `libnx` / `libdeko3d 0.5.0` / `Switch Mesa` / `uam` / `hacBrewPack` 的底层缺陷”“如何突破 FAT32 4 GiB 限制并完成加密回读”，以及**“如何把一台 2017 年的 Tegra X1（4 核 Cortex-A57，仅 3 个应用核 + ~3.2 GiB 内存 + 384/460.8/768 MHz GPU）压榨到 60 FPS”**。
-
-本文档及配套的 **19 份专题参考手册**保留了所有经过实测验证的技术方案、关键源码模板（Verbatim C++/CMake/JSON/GLSL/NEON）、20 条代码行级标准范式（`❌ vs ✅`）、6 大底层子系统手把手实现教导、5 堂性能优化实战课、十六进制偏移与错误码、汇编级驱动 Bug 证据、完整 Pass/Wave 性能演进数据、**75+ 项被否定/回退的“伪优化”黑名单**、不同游戏/软件类型蓝图、平台与引擎反编译指南、GitHub 上游直接复用全景、PC→Switch / AC1→AC EVO 跨代 MOD 转换工程、全部实操级构建/着色器预编译/打包/校验脚本手册、新项目选型与六大瓶颈对症决策教程，以及**整个 Switch 移植项目的工程总宪章与多 Agent 协作规矩**。
+本 Skill 是从多个真实量产级 Nintendo Switch 项目中无损沉淀的**双核等权（`1:1`）长篇实战百科全书**。全书配套 **25 份深度专题手册**，由**两大权重完全相等的一级工程主干**并列驱动：
+- **第一主干 · Switch 游戏移植与跨端生态工程（占 50%，对应 11 册移植专著）**：完整解决“如何从零把 PC / 主机 / Android / 街机 / 开源游戏搬上 Switch 实机稳定跑通”——覆盖六大移植路线选型、工具链与链接器陷阱、Horizon OS 虚拟内存别名与跨系统 ABI 垫片、`libdeko3d 0.5.0` / Mesa 驱动汇编级硬 Bug 绕过、12 代容灾存档、反编译与开源许可防火墙、跨端 MOD 转换管线，以及 FAT32 多包与 **HOS 12.0+ 原生 NCA LZ4 压缩回读**。
+- **第二主干 · Switch 游戏性能极致优化工程（占 50%，对应 11 册优化专著，通用适配任何 Switch 游戏与引擎！）**：完整解决“如何把一台仅开放 **3 颗 1.02 GHz Cortex-A57（32 KiB L1D）+ 256 核 GM20B Maxwell + `21.3–25.6 GB/s` 共享 LPDDR4 总线 + `~3.2 GiB` 内存** 的 Switch 压榨到稳锁 30 / 40 / 60 FPS”——无论是自研 C++/`deko3d`、OpenGL/Mesa、Vulkan/NVK、Unity/Unreal/Godot 还是重编译项目，均提供从 **Tegra X1 Roofline 算术预算、ARM64 NEON/CRC32C 算子库、3 核无锁 Futex 调度、`uam/nv50_ir` 编译器状态机展平跨 32/64-GPR 断崖、原生 720p 七大帧图带宽手术、三池隔离 `Deko3dSlabPool` 与 ASTC/BCn 零卡顿流送，到 Vblank 帧节奏起搏器、低延迟 ROP FSR 1.0、机内零重启实时调优菜单与 60 项终极审计表** 的全套硬核武器。
+- **双核通用枢纽（共 3 册）**：10 类项目选型与 6 大硬件瓶颈对症处方、20 条行级代码范式（`❌ vs ✅`）与 6 大底层子系统手把手实现、以及多 Agent 协作与五级证据链工程总宪章。
 
 ---
 
 ### 目录与工程覆盖矩阵
 
 #### 快速导航
-1. [一、六大 Switch 移植路线深度选型决策树](#一六大-switch-移植路线深度选型决策树)
-2. [二、端到端移植标准作业流程（Phase 0 → Phase 6）](#二端到端移植标准作业流程phase-0--phase-6)
-3. [三、Switch 游戏性能优化总纲与瓶颈诊断决策树](#三switch-游戏性能优化总纲与瓶颈诊断决策树)
-4. [四、25 条实机血泪红线（Non-Negotiable Redlines）](#四25-条实机血泪红线)
-5. [五、Top-20 已证伪“伪优化”黑名单](#五top-20-已证伪伪优化黑名单)
-6. [六、19 份专题参考手册索引](#六19-份专题参考手册索引)
-7. [七、新项目全阶段验收清单与最小踩坑案例 Schema](#七新项目全阶段验收清单与最小踩坑案例-schema)
+1. [一、六大 Switch 移植路线深度选型决策树（第一主干入口）](#一六大-switch-移植路线深度选型决策树)
+2. [二、第一主干 SOP：端到端游戏移植标准作业流程（Phase P0 → Phase P6）](#二端到端移植标准作业流程phase-0--phase-6)
+3. [三、第二主干总纲：Tegra X1 Roofline 瓶颈分诊决策树与六大优化支柱](#三second-pillar-switch-游戏性能优化总纲与瓶颈诊断决策树)
+4. [四、第二主干 SOP：端到端 Switch 游戏 60 FPS 性能优化标准作业流程（Stage O0 → Stage O6）](#四第二主干-sop端到端-switch-游戏-60-fps-性能优化标准作业流程stage-o0--stage-o6)
+5. [五、双核红线矩阵：25 条移植生存红线 + 20 条性能退化红线](#五双核红线矩阵25-条移植生存红线--20-条性能退化红线)
+6. [六、Top-20 已证伪“伪优化”黑名单](#六top-20-已证伪伪优化黑名单)
+7. [七、25 份专题参考手册对称索引（11 册移植 ✕ 11 册优化 ✕ 3 册通用枢纽）](#七25-份专题参考手册对称索引11-册移植--11-册优化--3-册通用枢纽)
+8. [八、新项目移植与 60 FPS 优化双轨验收清单](#八新项目移植与-60-fps-优化双轨验收清单)
 
 #### 经验来源项目全景表
 | 项目目录 | 目标游戏与原平台 | 核心技术路线 | 关键规模与最新实测里程碑 |
@@ -163,43 +170,87 @@
 
 ---
 
-### 三、Switch 游戏性能优化总纲与瓶颈诊断决策树
+### 三、Second Pillar · Switch 游戏性能优化总纲与瓶颈诊断决策树
 
-在 Tegra X1 上做优化，**最忌讳“凭直觉改参数”**。例如 `DIRT2` 早期实机 11–13 FPS 时把分辨率从 544p 降到 360p 帧率纹丝不动，因为真瓶颈是 CPU 的 `worker264`（93.3%）而非 GPU（仅 30–40%）；而 `AC-SWITCH` 早期把世界缩到 216p 却让两张 `2048²` 阴影和 `720p` MSAA 底层继续跑满带宽。每次优化轮次必须先走完三步诊断决策树：
+在 Tegra X1 上做性能优化（无论是刚移植完的项目，还是原生/Unity/Unreal/Godot/SDL3 游戏调优），**最忌讳“凭 PC 直觉乱改参数”**。例如 `DIRT2` 早期实机 11–13 FPS 时把分辨率从 544p 降到 360p 帧率纹丝不动，因为真瓶颈是 CPU 的 `worker264`（93.3%）而非 GPU（仅 30–40%）；而 `AC-SWITCH` 早期把主视口缩到 216p 却让两张 `2048²` 阴影和 `720p` MSAA 底层继续吃满 `25.6 GB/s` 带宽；甚至底座模式 GPU 虽升至 `768 MHz`，但 **LPDDR4 EMC 带宽仍与掌机高频档同为 `25.6 GB/s`**，无脑升 1080p 反而掉帧！
+
+每次优化轮次必须先走完四步 Roofline 诊断决策树（完整硬件物理参数与算术公式见 [20-opt-tegra-x1-microarch-roofline-and-budgets.md](#chapter-20)）：
 
 ```text
-第 1 步：暂停 vs 驾驶对照（同时打印 physics_ms / render_ms / gpu_ms）
-  ├─ 暂停（physics=0）依然 GPU 65–71 ms？ → GPU 渲染/带宽/离屏 Pass 瓶颈
-  │    案例：AC-SWITCH 10-12 日志暂停仍 66.76/71.15 ms → 转向目标缩容/阴影/FSR/着色器
-  └─ 暂停很快但驾驶暴涨至 150–289 ms？ → CPU 物理/碰撞/AI/流式/同步 I/O 瓶颈
-       案例：AC-SWITCH 20A Frame 1531 = 240 ms 物理 + 48 ms 渲染 → 转向 4m 网格/48ms 让步/异步预取
+第 1 步：核查真实硬件频率与暂停 vs 运动对照（同时记录 physics_ms / rec_cpu_ms / gpu_ms / MHz）
+  ├─ 刚进场景或休眠返回后帧率腰斩？ → 优先查 FastLoad (76.8 MHz GPU!) 残留或漏重下发 APM 0x92220007
+  ├─ 暂停（physics=0）依然 GPU >25–70 ms？ → 纯 GPU 渲染/离屏阴影反射/帧图带宽瓶颈 → 转 [10][22][24]
+  └─ 暂停飞快但运动暴涨至 150–289 ms？ → CPU 物理追赶螺旋/碰撞切块/同步 SD I/O → 转 [09][21][23]
 
-第 2 步：纯降分辨率 A/B（例如 960×544 → 640×360，保持其他不变）
-  ├─ FPS 几乎不变且 GPU 占用 <45%？ → 严格 CPU 瓶颈（guest 逻辑或 GPU 命令录制线程）
-  │    案例：DIRT2 实机 11.6 FPS，worker264=93.3%，Present=0.057 ms → 转向 [09] 与 [10 §四]
-  └─ FPS 明显上涨？ → 像素填充 / ROP / MSAA / 显存带宽瓶颈
-       → 转向 [10 §一–三]（Early-Z/32-GPR/RG11B10/VB 哨兵 Diff）与 [11]（离屏缩容/LOD/草丛阴影）
+第 2 步：纯降 3D 分辨率弹性测试（1280×720 → 960×540，像素量 -43.75%，保持离屏与逻辑不变）
+  ├─ Δ帧时间 < 3% 且 GPU 占用 <45%？ → 100% 严格 CPU 瓶颈（主逻辑、L1I/L1D 失配或 GPU 录制线程）→ 转 [09][21]
+  ├─ Δ帧时间 5%–15%？ → 离屏阴影/反射未同步缩容，或顶点/命令提交混合瓶颈 → 转 [11][22]
+  └─ Δ帧时间 ≥ 25%？ → 纯像素填充 / Maxwell GPR 低占用 / ROP 位宽瓶颈 → 转 [20][22][24]
 
-第 3 步：拆解 CPU 阶段 vs GPU 时间戳（切记：CPU 等 fence 与 GPU 执行高度重叠，严禁直接相加！）
-  ├─ CPU 命令录制慢 → 状态缓存、间接排序、Zobrist Memo、去冗余常量/原子递增、合并屏障
-  ├─ GPU post+ui 占比过高（FH1 Pass 26 占 54%/10.89 ms） → 分级内置 GS、Gamma LUT 纹理化、跳过死 Bloom/FXAA
-  ├─ GPU 3D world/shadow 过慢 → 去 KILLS_PIXELS 解锁 Early-Z/ZCULL、Unsigned PS 跨 32-GPR 悬崖、RG11B10、草丛不投影
-  └─ 周期性长卡顿（100–250 ms Hitch） → SD I/O 64 MiB 块缓存、Pinned 索引、异步日志、45-tick 合并写盘、预取池
+第 3 步：掌机 EMC 内存频率敏感度测试（固定 460.8 MHz GPU，对比 1331 MHz vs 1600 MHz EMC [+20.2%]）
+  └─ 帧率随 EMC 近 1:1 线性上涨？ → 严重 LPDDR4 带宽饥饿（>240 MB/帧）！
+       → 立刻上 RG11B10_Float (2× ROP)、按通道智能 TiledCache、砍死深度/零速动模、64B NEON 脏段上传、BCn/ASTC [22][23]
+
+第 4 步：拆解单笔 Draw 录制单价与长尾毛刺（切记：CPU 等 Fence 与 GPU 执行高度重叠，严禁直接相加！）
+  ├─ rec_cpu_ms / draws > 3.0 µs？ → 状态切换重：上 Epoch 记忆表、2-way L1 纹理缓存、脏槽增量绑定 [10][23][25]
+  ├─ .dksh 含 KILLS_PIXELS 或 >32/64 GPR？ → 展平无环 switch、剥 FS invariant、拆 PS_EarlyZ & PS_DepthAlpha [22]
+  └─ 平均 55 FPS 但偶发 120–250 ms 顿挫？ → 清零主线程 I/O、Deko3dSlabPool 预池化、分帧上传配额、异步预取 [12][23]
 ```
 
-#### 五大优化支柱与全项目量化收益总表
+#### 六大优化支柱与全项目量化收益总表
 
 | 优化支柱 | 经实证最有效的核心手段 | 代表项目量化收益 | 专题手册 |
 | --- | --- | --- | --- |
-| **1. CPU / 重编译 / JIT / 物理** | Smart-TSO（区分自旋与遍历）+ 纯 SSA `XmmVal` + NEON SSE 内联 + 3 级零 TLS 派发 + Top-95 ThinLTO + 34 原生 Hook + 36,610 内联叶；PPC CR 本地化/固定 FP/3 核单线程/`audio_update` 15 Hz 地板；Box64 112 MiB `arena[0]`/2-slot IC/深度 3 预编/自适应跳帧；4 m 稀疏碰撞网 + 48 ms 物理让步 + NPC 异步预取 | `DIRT2` **15.0→45.5/54.9 FPS**（`dmb` -95%+，栈溢出 52→0）；`FH1` `REX_STACK` -17/18%、CR 本地化 -11/12%；`AC-SWITCH` 碰撞 **11.83×**、NPC 刷新 **-98.5%**、CRC32 **2.95×**；`RR3` 菜单 **24→60 FPS** | [09-opt-cpu-recomp-jit-physics.md](#chapter-09) |
-| **2. GPU / Maxwell 着色器 / 录制** | `PS_EarlyZ`（清 `KILLS_PIXELS`）+ `PS_DepthAlpha` + `PS_*_Uns` 跨 32-GPR 悬崖 + 剥 FS `invariant` + 3D `textureLod` + 分级 GS + `RG11B10_Float` + 拆 `cmdbuf`/`blit_cmdbuf` + NEON 64B VB 哨兵 Diff + `block-linear-720p` 双线程 NEON 打包 + `dksh` SHA-256 去重 | `FH1` 实机 **11→25→48 FPS**、`post+ui` **10.89→6.63 ms (-39.1%)**、SASS **17.4K→8.1K B**、`<=32 GPR` **+73%**；`DIRT2` WC 拷贝 **-92.2%**；`WANGAN` VRAM **-27.5%**；`LaTale` 稳 **60.00 FPS** | [10-opt-gpu-maxwell-shaders-rendering.md](#chapter-10) |
-| **3. 场景 / LOD / 阴影 / FSR / 预设** | 离屏目标协同缩容 + `EASU_DIRECT` + 1× AA 跳 resolve + 远阴影/反射时间缓存 + `IdentityBoundsCache` + ACSI v3 草丛不投影 + `fh1_switch_scene_cull` 立体角剔除 + 9 项 EGO XML 覆盖 + `CAR_LOD_MAPPING` 反转纠偏 | `DIRT2` draws **-44%** / 常量 **-65%** / 粒子 VB **-68%**；`AC-SWITCH` 阴影准备 **-28.18%** / 草丛占近级联 **44.17%** / 离屏省 **66.75 MiB**；`FH1` 关日影保头灯省 **~10+10 ms** | [11-opt-scene-lod-shadows-quality.md](#chapter-11) |
-| **4. 内存 / I/O / 启动 / 瘦身** | NACP `0x3035=0`、降宿主线程栈、32×32 无损瓦片流式 PNG、64 MB 图集上限、`ACRP` 小文件归并、64 MiB LRU 块缓存、Pinned 4.2 MB 槽、关热路径日志格式化、45-tick 刷盘、异步日志/stdout、24 MiB HLS、`PPCFuncMappings` 外置、共享 CJK 字体、SQLite→JSON | `DIRT2` 省 **~430 MiB** RAM；`AC-SWITCH` 文件数 **-74.04%**、日志尖峰 **27.1→0.013 ms**；`RR3` 索引 **120s→10 ms**、资产日志 **44,386→0**；`LaTale` 存档帧 **53.1→0.007 ms**；`FH1` 拟省 **14–16 MB NRO**；`ani-switch` 省 **16–32 MB RomFS + 819 KB NRO** | [12-opt-memory-io-loading-slimming.md](#chapter-12) |
-| **5. 剖析工具 / APM 提频 / 黑名单** | 4 层 PC/FP 采样器、`DkCounter_Timestamp` 5 段、4 桶 JNI、ABBA/BAAB 负控、官方 `apmSetPerformanceConfiguration`（`0x92220007` 460.8 MHz / `0x00020004` 768 MHz）及休眠/返回重下发 | `FH1` 实机 `gpu=460.8 MHz` 稳态生效；避开 **70+ 项**经实测证实无效、变慢或致闪的伪优化 | [13-opt-profiling-and-anti-patterns.md](#chapter-13) |
+| **1. Tegra X1 微架构 & Roofline 帧预算** | 3 核 A57 `48K L1I / 32K L1D / 2M L2` 边界、`21.3/25.6 GB/s` 共享 EMC 扣税账本、Maxwell `32/64-GPR` 占用率断崖表、30/40/60 FPS 逐阶段毫秒与 MB/帧红线 | 精准识别“底座升频不升带宽”“差 0.3 ms 跌落 Vblank 量化阶梯”“64-bit RT 腰斩 ROP”三大底层真相 | [20](#chapter-20) |
+| **2. CPU / ARM64 NEON / L1 缓存 / 3 核无锁调度** | 4 路硬件 `__crc32cd` 指纹、NEON FMA 混音/无分支比对/索引翻转归一化、AoS→SoA、窄键间接排序、剥离非 MMIO `volatile`+循环空屏障、Smart-TSO+Pure SSA+Top-95 ThinLTO、Core 0/1/2 角色绑定 + Dekker 守卫 Horizon Futex + 10 层 333 Hz 碰撞加速 | `DIRT2` **15.0→45.5/54.9 FPS**（`dmb` -95%，溢出 52→0）；`FH1` 去 `volatile` NRO **`-6.28 MB`**、`REX_STACK` -17/18%；`AC-SWITCH` 碰撞 **11.83×**、NPC 预取 **`-98.5%`**、间接排序 **`-11.23%`** | [09](#chapter-09), [21](#chapter-21) |
+| **3. Maxwell 编译器减压 & 原生 720p 帧图手术** | `FlattenAcyclicSwitchStateMachine` 展平无环状态机、剥 FS `invariant`、4-tap 增量累加、`PS_EarlyZ`（清 `KILLS_PIXELS`）+ `PS_DepthAlpha` + `PS_*_Uns`、分级内置 GS、**按通道智能 `TiledCache`**、`RG11B10_Float`、30 Hz 曝光与后视镜、切死深度/死速度/16 阶死辉光、`0x8e4` 内联 UBO + 64B NEON WC 哨兵 | `FH1` `>64 GPR` 暴降 **57%–94%**（`HDR_RMS` `68→21 GPR` / `-84%` SASS，`car_paint` `73→56/28 GPR`）、实机 **11→25→48+ FPS** / 模拟器原生 720p **58.5–60 FPS**；`DIRT2` WC 拷贝 **`-92.2%`**；`WANGAN` `.dksh` 去重 **`-27.5% VRAM`** | [10](#chapter-10), [22](#chapter-22) |
+| **4. 显存 `Deko3dSlabPool`、压缩纹理与零卡顿流送** | `UploadRing`（帧内禁回绕+4M 溢出链）+ `ShaderCodeHeap`（`0x400` 尾保护）+ `ImageSlabPool`（Fence 延迟释放+相邻合并）、`BC1..BC7`/`ASTC 4×4..8×8` + `OneGob`、2-way L1 纹理缓存、三重守卫 `max_tex_size=512`、`32×32` 瓦片流送与每帧上传配额 | `DIRT2` 缩栈省 **`-430 MiB`**；`WANGAN` 分池 `ENOMEM` **`19→0`**；`LaTale` 大图峰值仅 **`1.11 MiB`**；`AC-SWITCH` `ACRP` **`-74.04%`**、日志 **`27.1→0.013 ms`**、NCA LZ4 **`37.75→9.32 GiB`** | [12](#chapter-12), [23](#chapter-23) |
+| **5. 场景裁剪、Vblank 帧节奏、ROP FSR 1.0 & 实时调优 HUD** | 次级通道 `secondary_lod_scale`、零 `sqrtf` 立体角剔除（22m 保护）、草丛去投影（`-44%`）、`in_flight=2 + swapchain=4`、呈现前零延迟起搏器（`16.60/24.95/33.25 ms`）、纯 ROP 片元 `EASU+RCAS`/`EASU_DIRECT`（活跃边界 `texelFetch` 钳位）、`L+R+Minus` 11 项实时中文菜单 | `DIRT2` draws **`-44%`** / 粒子 VB **`-68%`**；`FH1` `540p/630p+FSR` 与 `原生720p` 零拉丝稳 **59–60 FPS**；彻底根治开场 120 FPS 跑飞与 30 FPS 档跳帧抖动 | [11](#chapter-11), [24](#chapter-24) |
+| **6. 剖析工具链、全引擎处方、75+ 黑名单 & 60 项终审** | 20 Hz 随机抖动无死锁 PC/栈采样器、`DkCounter_Timestamp`、官方 APM 焦点恢复重下发、`deko3d`/Mesa/Vulkan/Unity/Unreal/Godot 栈专项清单、ABBA/BAAB 负控规程、**60 项上线性能审计评分表** | 覆盖全部主流引擎与 5 大游戏品类；直接避开 **75+ 项** 已被真机实测证伪的死胡同与白闪陷阱 | [13](#chapter-13), [25](#chapter-25) |
 
 ---
 
-### 四、25 条实机血泪红线
+### 四、第二主干 SOP：端到端 Switch 游戏 60 FPS 性能优化标准作业流程（Stage O0 → Stage O6）
+
+本流程与第一主干（`Phase P0 → P6` 移植流程）具备**完全对等的工程权重**。任何已能在 Switch 启动运行但帧率、内存、发热、加载或流畅度未达标的项目，均可直接从 `Stage O0` 独立切入：
+
+#### Stage O0：Roofline 帧预算立项、官方 APM 锁频与 A/A 负控基线
+1. **建立确定性复现基准与 A/A 噪声带**：严禁用玩家随机可写存档测性能！锁定固定回放/固定测试路线与只读存档，先连跑两遍相同构建测出 A/A 自然波动底线（通常 `±1.5%–3%`）；任何收益低于 2 倍噪声底线的微改动一律不合入。
+2. **锁定并读回真实硬件时钟**：掌机级联申请官方最高 GPU/EMC 档 **`0x92220007`（`1020 CPU / 460.8 GPU / 1600 EMC`）**，底座申请 **`0x00020004`（`1020 / 768 / 1600`）**；在 `OnSwitchAppletHook` 监听 `OnResume` / `OnFocusState == InFocus` 自动重下发，并硬断言渲染期 **`ApmCpuBoostMode_FastLoad` 已彻底关闭**（防 GPU 锁死 `76.8 MHz`！）。
+3. **嵌入微型遥测条并写死单帧预算**：左上角单笔 Draw 实时显示 `[分辨率模式 | FPS (ms) | CPU录制 ms | Draws | GPU/EMC MHz]`；按第 20 章预算表写死目标（60 FPS：每级流水 `≤ 15.2 ms`、DRAM 总流量 `≤ 240–280 MB/帧`、总 RAM `≤ 3.10 GiB`）。
+
+#### Stage O1：三板斧真瓶颈分诊与热路径“零同步 I/O”大清扫
+1. **一分钟定性瓶颈归属**：依次执行“暂停 vs 运动”“`720p` vs `540p` 纯降分”“`1331` vs `1600` EMC”三组对照，精确判定当前卡在 **CPU 逻辑/物理**、**CPU 渲染录制**、**GPU 着色器 GPR/ALU** 还是 **LPDDR4 内存带宽**。
+2. **无条件清零游玩期主线程同步 I/O（白捡 5–40 ms）**：关闭生产环境高频字符串格式化日志；将运行日志切入 256 槽无阻塞环形泵或前 128 条限流 `BootLogSink`（禁 `fflush(NULL)`）；为高频 `stat()`/`exists()` 建立多级内存索引；将 `>3,000` 个散碎小文件归并为定长索引包（`ACRP`）；将存档刷盘改为 45-tick 合并节流 + 后台线程原子双 `rename`。
+
+#### Stage O2：Cortex-A57 指令/数据缓存、ARM64 NEON 算子与 3 核无锁调度攻坚
+1. **保卫 48 KiB L1I 与 32 KiB L1D**：将未对齐访存、异常与罕见慢路径剥离为 `[[gnu::noinline, gnu::cold]]`；仅对 PC 采样（20 Hz 线性同余随机抖动采样器，防 60 Hz 锁相！）圈定的 Top-N 热点单元开启 Clang ThinLTO；将高频遍历的大对象冷热拆分为 `16 B` 紧凑 SoA 数组，宽绘制列表改用 `8 B` 窄键间接索引排序（`-11.23%`）。
+2. **部署硬件加速算子与编译器屏障**：动态环指纹改用 4 路展开硬件 `__crc32cd`（`<=256 KiB` 100% 全扫 + `mutated` 永久黑名单）；微码/常量比对、混音与索引翻转改用带 `__builtin_prefetch` 的 ARM64 NEON 核；非 MMIO 访存去除多余 `volatile` 并在后向循环头补零指令 `asm volatile("" ::: "memory")`（实测缩减 NRO `-6.28 MB`）；静态重编译必开 **Smart-TSO + Pure SSA `XmmVal` + 零 TLS 三级分发**。
+3. **重排 Horizon 3 核亲和性与无锁同步**：按 **`Core 1 主模拟 (0x26)` / `Core 2 GPU 提交 (0x24)` / `Core 0 音频 (0x28) + 渲染准备 (0x2A) + 后台流送 (0x32)`** 严格分工；消灭 `Sleep(0)` 空转自旋、RTTI `dynamic_cast` 与热路径 `std::vector` 分配，高频跨线程唤醒升级为带 **Dekker 等待者计数守卫的 `svcWaitForAddress / svcSignalToAddress` 无锁 Futex**；音频与远景 AI 降频至 `≥15–20 Hz + carried dt`；333 Hz 等高频物理配齐 4 m 稀疏网格、异步碰撞预取（`-98.5%`）与 `48 ms` 追赶让步上限。
+
+#### Stage O3：GPU 命令录制极速化与 Write-Combined 零读差异流
+1. **压低单 Draw 录制单价至 `≤ 1.6–2.2 µs`**：对光栅/混合/深度管线与采样器实施 Zobrist/Epoch 哈希记忆化；部署 `1024×2` 2-Way 组相联 L1 纹理查找表与按脏槽位掩码（`dirty_mask`）增量绑定；OpenGL/Mesa 栈彻底拔除渲染循环内的 `glGetError`/`glFinish`/同步读回并按 `FBO → Shader → Texture → UBO` 排序合批。
+2. **严守 WC 内存只写铁律与内联常量预热**：**绝对禁止读取 `CpuUncached` (Write-Combined) 映射内存**；大动态缓冲（`WRITE_DISCARD` / `NO_OVERWRITE`）在普通可缓存 RAM 维护 `shadow`，通过 **64 B NEON Quiet-NaN 哨兵扫描**仅顺序 `memcpy` 脏跨度到 WC（`-92.2%` 拷贝量！）；UBO 更新坚持 Maxwell `0x8e4` (`CB_DATA`) `16–64 B` 小切片内联推送（`direct_ubo=0` 预热 C$/L2），并在每次 `dkQueueSubmitCommands` 前执行 `dsb st`。
+
+#### Stage O4：Maxwell 着色器编译器（`uam`/`nv50_ir`）深度减压与跨 GPR 断崖
+1. **批量审计 `.dksh` 的 `num_gprs` 与 `KILLS_PIXELS`**：揪出全帧像素面积最大、卡在 `33–40 GPR` 或 `>64 GPR` 以及误带 `discard` 的头号元凶。
+2. **五大编译器友好重写**：① 全部片元着色器剥离输出 `invariant`（解锁 `FFMA`，省 `11%–14%` SASS）；② 线性展平无后向边的合成 `for(;;) switch` 状态机（`>64 GPR` 重着色器减少 **57%–94%**！）；③ 多抽头降采样改为 4-tap 分批增量累加（`68 → 21 GPR`，`-84%` SASS）；④ 无 Mip 的 3D LUT 统一改 `textureLod(..., 0.0)`，指数缩放改 `intBitsToFloat`；⑤ 离线静态生成 **`PS_EarlyZ`**（清零 `KILLS_PIXELS`，实机单刀翻倍帧率！）、**`PS_DepthAlpha`**（阴影镂空砍光 RGB 光照采样）与 **`PS_*_Uns`**（无符号纹理折叠），并将内置 GS 按插值数分级压至 `18–29 GPR`；最后对编译后 `.dksh` 执行字节级 SHA-256 去重（省 `25%+` 着色器 VRAM）。
+
+#### Stage O5：原生 720p 帧图带宽手术、分级场景裁剪与 `Deko3dSlabPool` 流送
+1. **七刀切除无效帧图带宽**：① 无 Alpha 需求的 HDR 目标切为 **`RG11B10_Float` + `HwCompression`**（**2× ROP 填充率 + 省半带宽**），最终 LDR `RGB10A2` 保持非压缩防白屏；② 部署 **按通道智能选择性 `TiledCache (128×64)`**（仅主 3D 彩色+深度与多笔 UI 开启，阴影与单 Quad 后处理关闭保持 **0 无效 Flush**）；③ 开启 **30 Hz 隔帧复用自动曝光亮度金字塔与车内后视镜**；④ 切除无人消费的死 `1280×720` 深度解析（`-3.68 MB/帧`）、死速度缓冲与关闭态死辉光/FXAA 采样（省 `85–100+ MB/帧`）；⑤ 聚合 `1024×1024` 四象限阴影图集与单趟全屏 Untile 解析；⑥ 对已证实 100% 覆写的压缩 HDR 全屏 Pass 将 `ClearColor` 升级为 `DiscardColor`；⑦ `≤4 KiB` 亮度读回使用独立 `CpuUncached | GpuUncached` 块消除帧中 L2 冲刷。
+2. **主画面零感知的分级场景减负**：保持主 720p 镜头 `<22 m` 近景几何与 **`8×/16×` 各向异性过滤**绝不妥协；仅对次级反射/后视镜/光照通道叠加 `secondary_lod_scale = 2.5–4.0`，恢复草丛/碎石“不投射阴影”标志（`-44%–49%`），并用零 `sqrtf` 平方立体角公式剔除 22 m 外微小物。
+3. **显存池化与零毛刺流送**：部署三池物理隔离 **`Deko3dSlabPool`**（`UploadRing` 帧内禁回绕 + 4 MiB 溢出链；`ImageSlabPool` Fence 延迟回收 + 相邻空闲跨度合并）；所有大贴图转硬件 **`BC1..BC7` / `ASTC 4×4..8×8`**，3D 纹理与扁平图强设 `DkTileSize_OneGob`；后台流送压在 `Core 0 (0x32)` 分块解码并实施每帧上传字节配额制与硬上限即时 LRU 驱逐。
+
+#### Stage O6：Vblank 帧节奏锁定、低延迟 ROP FSR 1.0、实时调优菜单与 60 项终审
+1. **锁死最低延迟与丝滑帧节奏**：固定 **`kFramesInFlight = 2` + `kNumSwapchainBuffers = 4`**（拒绝 3 帧在途粘滞与补帧假帧）；在 `dkQueuePresentImage` 前接入微秒级零延迟起搏器（60 档 `16.60 ms` / 40 档 `24.95 ms` / 30 档 `33.25 ms`）。
+2. **按实测余量决断 `原生 720p` vs `540p/630p + Maxwell ROP FSR 1.0`**：若填充仍差临门一脚，启用纯 ROP 片元版 `EASU + RCAS`（或 `0%` 锐化单趟 `EASU_DIRECT`），务必对输入做 `[0, active_size-1]` `texelFetch` 活跃边界钳位并将 2D 视频/大地图/HUD 保持 100% 原生 `1280×720`；若 Stage O4–O5 已将原生 720p 压进 `16.5 ms`，则果断撤除 FSR 走 `1:1 texelFetch` 直出释放 `7.2 MiB` 显存！
+3. **机内 `L+R+Minus` 实时调优与 ABBA 终极签收**：接入免重启实时中文调优菜单标定 3–4 档预设；关闭全部剖析器执行交错 `A→B→B→A` 20 分钟热稳态长测，对照 [25-opt-genre-playbooks-and-end-to-end-60fps-audit.md](#chapter-25) 完成 **60 项终极性能审计表** 签收。
+
+---
+
+### 五、双核红线矩阵：25 条移植生存红线 + 20 条性能退化红线
+
+#### 表 A：25 条移植与实机生存血泪红线（违反即紫屏 / 闪退 / 死锁 / 拒装）
 
 | # | 红线 | 违反后果与根因 | 唯一正确做法 | 来源 |
 | --- | --- | --- | --- | --- |
@@ -229,9 +280,34 @@
 | 24 | Switch 交叉编译慎用 `--sysroot` 与 CMake Unity Build | `--sysroot` 断 GCC C++ 头；MSYS2 Unity 写 `/e/...` 失败 | 只追加 `-I.../aarch64-none-elf/include`；`-DBRLS_UNITY_BUILD=OFF` | `ani-switch` |
 | 25 | 永远把"无报错"当无效证据，必须有负控与像素/实机回读 | 把假绿、旧包、空画面当已修复 | 5 级证据链 + 3 级观测强度 + Build ID 对齐 | 全项目铁律 |
 
+#### 表 B：20 条 Switch 性能退化与带宽/寄存器致命红线（违反即帧率腰斩 / 顿挫 / 实机白闪）
+
+| # | 性能红线 | 违反后果与硬件根因 | 唯一正确工程规范 | 详解章节 |
+| --- | --- | --- | --- | --- |
+| P1 | **严禁读取 `CpuUncached`（Write-Combined）内存** | 单字未缓存总线读 `<50 MB/s`，一次 `memcmp` 拖慢数十毫秒 | 在 `CpuCached` RAM 维护 `shadow`，用 64B NEON 哨兵只写脏段并 `dsb st` | [10], [20], [21] |
+| P2 | **严禁底座模式无脑把重带宽管线翻倍至原生 1080p** | 底座 GPU 虽升 `768 MHz`，但 **EMC 带宽仍锁死 `25.6 GB/s`**（像素却暴涨 2.25×！） | 优先保 60 FPS：用 `RG11B10_Float` + `HwCompression` 或 `720p/630p + FSR` | [20], [24] |
+| P3 | **严禁不透明主材质残留未触发的 `discard` 分支** | `.dksh` 置位 `KILLS_PIXELS=1`，**硬件强制关闭整景 Early-Z 与 ZCULL** | 静态拆出零 `discard` 的 `PS_EarlyZ` 变体（实机单刀翻倍 `12→25 FPS`） | [10], [22] |
+| P4 | **严禁片元着色器输出保留 `invariant` 或未展平伪状态机** | 禁掉 `nv50_ir` 的 `FFMA` 融合并锁死跨块寄存器，打落 `>64 GPR` 断崖 | 剥离 FS `invariant` + 线性展平无环 `for(;;) switch`（`>64 GPR` 减 57%–94%） | [20], [22] |
+| P5 | **严禁单趟滤波同时挂起 16 次纹理采样或泛用 16-插值 GS** | 16 `vec4` 占满 `68+ GPR`，泛用 GS 占 `209 GPR`（仅 12.5% 占用率！） | 改为 4-tap 分批增量累加（`21 GPR`）+ 按插值数分级 5 档紧凑 GS（`18–29 GPR`） | [10], [22] |
+| P6 | **严禁无 Alpha 需求 HDR 目标继续用 64-bit `RGBA16_Float`** | Tegra X1 ROP 填充率直接**腰斩（16 → 8 px/clk）**且带宽翻倍 | 切换为 32-bit `DkImageFormat_RG11B10_Float` + `HwCompression` | [20], [22] |
+| P7 | **严禁在最终 LDR `RGB10A2` 开 `HwCompression` 或无守卫 `DiscardColor`** | 跨队列 ROP/CTag/TEX 失步，真机 100% 全屏纯白无 HUD 闪屏 | LDR 交换链关压缩；`DiscardColor` 仅用于已证实全屏覆写的压缩 HDR RT | [10], [22] |
+| P8 | **严禁全局盲开 `TiledCache`，也勿因盲开变慢就彻底弃用** | 阴影与单 Quad 后处理每帧触发 22–26 次 Flush 倒贴 `+2.0–3.5 ms` | **按通道智能开启**：仅主 3D 彩色+深度与多笔 UI 开，阴影与单 Quad 关（0 Flush） | [22] |
+| P9 | **严禁 `UploadRing` 在同一帧切片内回绕（Wrap-around）** | 静默覆写本帧前序尚未提交执行的 UBO/VB，重流送帧画面撕裂飞天 | 单帧固定切片绝不回绕；超额自动挂接按帧槽绑定的 `4 MiB` 溢出链，过 Fence 回收 | [23] |
+| P10 | **严禁未压缩 `RGBA8` 3D 贴图裸奔，或 3D/扁平图漏设 `OneGob`** | 显存与带宽暴涨 `4×–8×`；默认 16-GOB 块高造成 `2×–8×` 填充浪费及 3D LUT 偏色 | 全面采用硬件 `BC1..BC7` / `ASTC 4×4..8×8`；`3D` 图与 `h_blk<=8` 强设 `OneGob` | [23] |
+| P11 | **严禁无三重守卫盲剥 Mip-0（`max_tex_size=512`）** | 无 Mip 或共享基页的 UI/护栏贴图直接炸成 4 块彩虹雪花与斑马纹 | 必须同时验证：存在 Mip 链、独立 Mip 页偏移、且非 UI/HUD/字体/LUT | [11], [23] |
+| P12 | **严禁热路径全内联慢速回退分支或滥用非 MMIO `volatile`** | 代码暴涨打穿 A57 `48 KiB` L1I；`volatile` 封死寄存器分配多出数 MB 机器码 | 慢路径挂 `noinline`；去非 MMIO `volatile` 并在后向循环补零指令空编译器屏障 | [09], [21] |
+| P13 | **严禁照搬桌面 5–8 worker 线程图或放任 `Sleep(0)` 空转自旋** | 3 颗应用核上高优自旋线程 100% 饿死同核低优渲染/流送线程 | 严守 Core 0/1/2 三核角色绑定（`[0x20..0x32]`），空转改微秒休眠 + Dekker Futex | [09], [21] |
+| P14 | **严禁游玩期主线程执行任何同步磁盘读写、日志刷盘或解压** | `fsp-srv` 单次 IPC 抖动即造成 `25–200 ms` 可感知硬顿挫 | 256 槽异步日志、3 级 `stat` 缓存、`ACRP` 归并、Core 0 `0x32` 后台分帧配额上传 | [12], [23], [25] |
+| P15 | **严禁固定 50 ms 周期采样剖析或把 CPU 等 Fence 与 GPU 相加** | 与 60/30 FPS 锁相只采到同一函数；重叠时间相加得出荒谬假帧时 | 用 20 Hz 随机抖动采样器；严格分离 `CPU busy`、`CPU fence wait` 与 `GPU span` | [13], [18], [20] |
+| P16 | **严禁 5 点稀疏抽样校验动态环形缓冲** | 漏检 48 KiB 小地图/UI 环中段写入，误晋升静态池导致画面冻结 16–32 帧 | `<=256 KiB` 用 4 路硬件 `__crc32cd` 100% 全量扫，一旦变动打 `mutated` 永久黑名单 | [10], [21] |
+| P17 | **严禁掉帧时让音频降频器退回全速，或物理无上限死追步数** | `<57 FPS` 时音频 CPU 反翻 3 倍；偶发卡顿引发 `40→80→240 ms` 物理死亡螺旋 | 音频下限放宽至 `≥15 Hz + carried dt`；固定步物理设 `48 ms` 实时帧让步上限 | [09] |
+| P18 | **严禁在 Tegra X1 用 Compute `UsageLoadStore` 跑 FSR 或漏钳活跃边界** | 禁用硬件快速压缩并增跨引擎屏障；宏块填充行（`544→540`）渗入底边拉出亮/黑线 | 用纯 ROP 片元版 `EASU+RCAS`/`EASU_DIRECT`，并用 `[0, active-1]` `texelFetch` 钳位 | [24] |
+| P19 | **严禁把 2D 视频 / 法律声明 / HUD 与 3D 场景绑在一起降分辨率** | 文字糊化、开场动画 `0.75×` 视口裁剪及一次性静态分带矩形错位拉丝 | 开场与视频直通原生 `1280×720`，3D 独立缩放上采样后再叠原生 `1280×720` HUD | [11], [24] |
+| P20 | **严禁用 `kFramesInFlight=3` 或插帧假帧换取账面帧率** | 额外吃 `+12~24 MiB`、诱发双前缓冲白闪并增加 `+16.7~33.3 ms` 粘滞输入延迟 | 锁死 `in_flight=2 + swapchain=4` + `dkQueuePresentImage` 前零延迟起搏器 | [24] |
+
 ---
 
-### 五、Top-20 已证伪“伪优化”黑名单
+### 六、Top-20 已证伪“伪优化”黑名单
 
 完整 **75+ 条**记录（含精确数值、源码证据与替代方案）见 [13-opt-profiling-and-anti-patterns.md](#chapter-13)：
 
@@ -260,51 +336,62 @@
 
 ---
 
-### 六、19 份专题参考手册索引
+### 七、25 份专题参考手册对称索引（11 册移植专著 ✕ 11 册优化专著 ✕ 3 册通用枢纽）
 
-#### A. 移植架构、工具链、底层 ABI、图形驱动、系统子系统、打包与排障
+#### 第一主干专著群：Switch 游戏移植、底层 ABI、图形驱动、封装与跨端 MOD 生态（共 11 册）
 | 文档 | 核心内容与何时加载 |
 | --- | --- |
-| [01-porting-routes-and-architecture.md](#chapter-01) | 6 大移植路线详析、重托管 4 种 Hook 模式、Lifter/DynaRec/JVS、`ac-android`/`跨掌机移植参考` 参考 |
+| [01-porting-routes-and-architecture.md](#chapter-01) | 6 大移植路线详析、重托管 4 种 Hook 模式、Lifter/DynaRec/JVS、`ac-android`/跨掌机移植参考 |
 | [02-toolchain-cmake-linker-tricks.md](#chapter-02) | devkitPro/GCC16/SDL3 矩阵、`SwitchWindows.cmake` 完整模板、CMake 4.x、ThinLTO、符号本地化/重命名、`--wrap` 清单、Windows `.cmd`/PS5.1 |
-| [03-horizon-os-memory-threads-abi.md](#chapter-03) | `AppletType`、`__nx_heap_size`、回环 IPC 自取 `KProcess` 源码、5 种访存映射、NEON 异常蹦床、TLS/Bionic/Linux ABI 全表、退出/休眠/APM |
+| [03-horizon-os-memory-threads-abi.md](#chapter-03) | `AppletType`、`__nx_heap_size`、强符号 `__appInit()` 抢先回环自取 `KProcess`（破 `SessionCountMax=1`）、5 种访存映射、NEON 异常蹦床、TLS/Bionic/Linux ABI 全表、退出/休眠/APM |
 | [04-graphics-deko3d-opengl-vulkan-shaders.md](#chapter-04) | M4-03 NVDRV 纠偏、`libdeko3d 0.5.0` `--wrap` 修复源码、Pass 32 白闪 4 根因、Mesa/DXVK/NVK/VDFB/Borealis、`uam` 避坑与色彩/摩尔纹 |
-| [05-audio-input-fs-network-saves-ui.md](#chapter-05) | `audout`/FMOD/XMA/`libmpv`、手柄/扳机/触控/换挡屏障/333 Hz 时钟、SQLite 禁令/`ACRP`/分卷 RomFS、12 代存档故障注入、网络/TLS、字体 |
-| [06-packaging-nsp-nro-fat32-release.md](#chapter-06) | `switch-tools` `elf2nso` 段回读校验、**完整 `npdm.json` 模板**、NACP 全字节表、`hacBrewPack`/`64` CNMT fork、FAT32 四方案、**HOS 12.0+ 原生 NCA LZ4 压缩与块去重（`hacBrewPackLZ`/`hbptool`）**、加密回读 |
+| [05-audio-input-fs-network-saves-ui.md](#chapter-05) | `audout`/FMOD/XMA/`libmpv`、手柄/扳机/触控/换挡屏障/333 Hz 时钟、SQLite 禁令/`ACRP`/分卷 RomFS、12 代存档故障注入、网络/TLS、系统共享字体 |
+| [06-packaging-nsp-nro-fat32-release.md](#chapter-06) | `switch-tools` `elf2nso` 段回读校验、**完整 `npdm.json` 模板**、NACP 全字节表、`hacBrewPack`/`64` CNMT fork、FAT32 四方案、**HOS 12.0+ 原生 NCA LZ4 压缩与块去重（`hacBrewPackLZ`/`hbptool`）** |
 | [07-debugging-crashes-emulators-qa.md](#chapter-07) | 20+ 错误码与 ESR 速查、Eden/Citron/Ryujinx/Mesa/实机矩阵、帧号条码/自动化 QA/Fuzz、12 条防假绿铁律 |
-| [08-project-chronicles-and-records.md](#chapter-08) | 全项目档案、42 条 `AC-SWITCH` 案例、78 探针、Pass 32、Wave 1–5、`ISS-001..022`、关键 ELF VA 与证据路径 |
+| [08-project-chronicles-and-records.md](#chapter-08) | 全项目档案、42 条 `AC-SWITCH` 案例、78 探针、`LaTale` `LDT/TBL/SPF` 字节布局、Wave 1–5、`ISS-001..022` 与排障实录 |
+| [14-game-types-engines-decompile-and-github-reuse.md](#chapter-14) | **8 大游戏/软件类型移植蓝图**、**8 大源平台×引擎反编译/重编译/逆向实操表**、**已核实 GitHub 仓库直接落地解决方案清单**与**开源许可防火墙** |
+| [15-mod-compatibility-and-pc-to-switch-conversion.md](#chapter-15) | **MOD 兼容 6 大铁律**、**PC AC→`AC-SWITCH` 双轨转换与机内原子导入**、**PC AC（标准 `.kn5`）→ *Real Racing 3* Switch 跨引擎转换器**、**AC1 → *Assetto Corsa EVO* 9 步流水线与 10 大实测陷阱** |
+| [16-operational-workflows-and-scripts-cookbook.md](#chapter-16) | **全项目实操脚本手册**：5 项目着色器离线预编译/去重/预热完整脚本链（9 道闸门 + 阴性对照）、交叉构建/ThinLTO、**FAT32 Multi-NSP 与 `hbptool`/`hacBrewPackLZ` NCA LZ4 压缩回读脚本** |
 
-#### B. 游戏性能优化五大专题大全
+#### 第二主干专著群：Tegra X1 微架构与 Switch 游戏 30/40/60 FPS 性能极致优化全书（共 11 册）
 | 文档 | 核心内容与何时加载 |
 | --- | --- |
-| [09-opt-cpu-recomp-jit-physics.md](#chapter-09) | `DIRT2` Smart-TSO/纯 SSA NEON/3 级派发/34 Hook/Top-95 ThinLTO 全名单；`FH1` PPC 优化与 `audio_update` 源码；`WANGAN` Box64 DynaRec/跳帧；锁/COM/OpenAL；`AC-SWITCH` 10 层物理碰撞优化 |
-| [10-opt-gpu-maxwell-shaders-rendering.md](#chapter-10) | **`FH1` Pass 1–32 完整演进全表**、Maxwell 着色器 6 路变体/分级 GS、`RR3`/`AC-SWITCH`/`WANGAN` 着色器、**`shadow_write.h` 与 `framebuffer_layout.cpp` 完整 NEON 源码**、命令录制与状态缓存大全 |
-| [11-opt-scene-lod-shadows-quality.md](#chapter-11) | 协同目标缩容/FSR 1.0/`EASU_DIRECT`/DRS、阴影与反射减负、**`fh1_switch_scene_cull.cpp` 与 9 项 EGO XML 精确配置**、4 大项目完整画质—性能预设矩阵 |
-| [12-opt-memory-io-loading-slimming.md](#chapter-12) | 8 项目 RAM 治理总表、SD I/O 多级缓存与日志静默、45-tick 刷盘与异步存档、HLS 缓冲、首帧延迟、NRO/RomFS 包体瘦身与 **NCA LZ4 跨文件去重归因** |
-| [13-opt-profiling-and-anti-patterns.md](#chapter-13) | 4 层 PC/FP 剖析器、`DkCounter_Timestamp`、JNI 4 桶、Hitch 评测协议、**`OnSwitchAppletHook` APM 源码**、**75+ 项已证伪“伪优化”完整黑名单** |
+| [20-opt-tegra-x1-microarch-roofline-and-budgets.md](#chapter-20) | **硬件物理基石**：3 核 A57 缓存层级、`21.3/25.6 GB/s` 共享 LPDDR4 扣税账本（揭示底座升频不升带宽真相）、GM20B Maxwell 各 APM 档算力表、**32/64-GPR 占用率断崖数学表**、**30/40/60 FPS 逐阶段硬预算**与 5 分钟 Roofline 定性公式 |
+| [09-opt-cpu-recomp-jit-physics.md](#chapter-09) | **重编译/JIT/物理 CPU 攻坚**：`DIRT2` Smart-TSO/纯 SSA/3 级派发/34 Hook/Top-95 ThinLTO；`FH1` PPC 优化与 **15 Hz `audio_update` 源码**；`WANGAN` Box64 DynaRec/59.94 Hz 跳帧；`AC-SWITCH` **10 层 333 Hz 物理碰撞栈** |
+| [21-opt-arm64-neon-simd-cache-and-lockfree-scheduling.md](#chapter-21) | **通用 C++/NEON 与 3 核无锁并发**：**5 大生产级 ARM64 NEON & 4 路 `__crc32cd` 算子源码**、32 KiB L1D 冷热 SoA 拆分与间接索引排序、去非 MMIO `volatile`+循环空屏障（`-6.28 MB` NRO）、**Core 0/1/2 角色拓扑与 Dekker 守卫 Horizon Futex** |
+| [10-opt-gpu-maxwell-shaders-rendering.md](#chapter-10) | **GPU 录制、WC 哨兵与实机白闪排障**：Maxwell 6 路变体、**`DIRT2 shadow_write.h` 64B NEON 哨兵（`-92.2%` WC）与 `LaTale` `framebuffer_layout.cpp` Block-Linear NEON 完整源码**、**实机纯白闪屏六步终极排障表**与带宽收益账本 |
+| [22-opt-maxwell-shader-compiler-and-framegraph-surgery.md](#chapter-22) | **Maxwell 编译器与原生 720p 帧图手术**：深入 `uam/nv50_ir` 破解五大 GPR 膨胀软肋（无环 `switch` 展平 `>64 GPR` **-57%..-94%**、剥 `invariant`、4-tap 增量累加、`PS_EarlyZ`/`PS_DepthAlpha` 源码）、**按通道智能 `TiledCache`、30 Hz 曝光/后视镜、切死深度等七大帧图手术** |
+| [11-opt-scene-lod-shadows-quality.md](#chapter-11) | **场景裁剪、阴影反射与画质预设**：离屏目标协同缩容、草丛去阴影（`-44%`）、立方体 Face-0 排序复用、**`fh1_switch_scene_cull.cpp` 差异化次级 LOD 与零 `sqrtf` 立体角剔除完整源码**、9 项 EGO XML 覆盖与 4 大项目预设矩阵 |
+| [12-opt-memory-io-loading-slimming.md](#chapter-12) | **3.2 GiB 内存治理、SD I/O 与包体瘦身**：8 项目 Arena 全景表、异步日志（`27.1→0.013 ms`）、3 级 `stat` 缓存、45-tick 合并刷盘、`ACRP` 小文件归并、冷启可见首帧五段提速、`.rela.dyn` 外置与 **NCA LZ4 跨文件块去重瘦身** |
+| [23-opt-vram-slab-allocator-textures-and-streaming.md](#chapter-23) | **显存池、压缩纹理与零卡顿流送**：**三池物理隔离 `Deko3dSlabPool` 生产源码**（帧内禁回绕+溢出链+Fence 延迟合并回收）、**`BC1..BC7` & `ASTC 4×4..8×8` 位宽选型表**、`DkTileSize_OneGob`、2-Way L1 纹理缓存、三重守卫 `max_tex_size` 与分帧配额流送 |
+| [24-opt-frame-pacing-input-latency-upscaling-and-hud.md](#chapter-24) | **帧节奏、最低延迟、ROP FSR 1.0 与实时调优 HUD**：Vblank 阶梯量化定律、`in_flight=2 + swapchain=4`、**呈现前微秒级零延迟起搏器源码**、**纯 ROP 片元版 FSR 1.0（活跃边界钳位 + `EASU_DIRECT` + 3D/2D 分流）**与机内 `L+R+Minus` 11 项实时中文调优菜单 |
+| [13-opt-profiling-and-anti-patterns.md](#chapter-13) | **剖析工具、APM 钩子与 75+ 伪优化百科**：4 层 PC/栈剖析器、`DkCounter_Timestamp`、Hitch 认证协议、`OnSwitchAppletHook` 源码、**ABBA/BAAB 科学实验标准书**与 **75+ 项被实测证伪/回退的“伪优化”完整档案** |
+| [25-opt-genre-playbooks-and-end-to-end-60fps-audit.md](#chapter-25) | **全引擎/全品类通用处方与 60 项终审表**：覆盖 **`deko3d`/SDL3、OpenGL/Mesa、Vulkan/NVK、Unity IL2CPP / Unreal / Godot / 脚本 VM** 四大技术栈与 5 大游戏品类定制路线图、从 15→60 FPS 十步总流程及 **《60 项终极性能工程审计评分表》** |
 
-#### C. 游戏类型/引擎反编译、GitHub 上游直接复用与 PC→Switch MOD 转换
+#### 双核通用枢纽群：决策教程、行级代码范式与项目工程总宪章（共 3 册）
 | 文档 | 核心内容与何时加载 |
 | --- | --- |
-| [14-game-types-engines-decompile-and-github-reuse.md](#chapter-14) | **8 大游戏/软件类型移植蓝图**、**8 大源平台×引擎反编译/重编译/逆向实操表**、**全部已核实 GitHub 仓库与直接落地解决方案清单**（`EapRules`、`nfsmw-nx`、`rexglue`、`box64`、`fivedxp`、`wiliwili`/`animeko`、`latale-tools` 等）、**开源许可防火墙与清洁室纪律** |
-| [15-mod-compatibility-and-pc-to-switch-conversion.md](#chapter-15) | **MOD 兼容 6 大铁律**、**PC AC→`AC-SWITCH` 双轨转换与机内原子导入**、**PC AC（标准 `.kn5`）→ *Real Racing 3* Switch 跨引擎转换器 `v0.35.0`**、**AC1 → *Assetto Corsa EVO* 转换器（`ac2evo-converter` + `evo-converter/` 9 步流水线与 10 大实测大坑）**与通用转换器架构 |
-| [16-operational-workflows-and-scripts-cookbook.md](#chapter-16) | **全项目实操脚本手册**：5 项目着色器预编译/去重/预热完整脚本链（`DKPK`/`PNYNSHPK`/`embedded_shaders.h`/`D2SP`/`wangan_shader_table.h` + 9 道闸门 + 阴性对照）、交叉构建/ThinLTO、**NSP/FAT32 Multi-NSP 与 `hbptool`/`hacBrewPackLZ` NCA LZ4 压缩回读脚本**、MOD 转换与自动化 QA 脚本速查 |
-| [17-decision-playbook-and-bottleneck-recommendations.md](#chapter-17) | **新项目选型与瓶颈对症下药决策总手册（教程篇）**：10 类项目画像一站式全栈推荐表、**CPU / GPU / 内存带宽与频率 / RAM 容量 / SD IO / 固定物理六大瓶颈专项处方**、着色器 4 选 1 与后端 5 选 1 决策树、五阶段教程路线图与 6 问开工处方模板 |
-| [18-code-idioms-and-implementation-tutorials.md](#chapter-18) | **代码行级范式、子系统实现教导与优化实战课**：**20 条 Switch 行级范式（`❌ vs ✅`）**、**6 大底层子系统手把手实现**（多视图 `CodeAliasSlab`、零 TLS 三级分发、实机 PC/栈采样剖析器、Applet 生命周期与 `appletUnlockExit`、共享字库与裸写环形日志、HLS AES-128 与硬解回退）、**5 堂从 15→60 FPS 改造课** |
-| [19-project-governance-and-engineering-rules.md](#chapter-19) | **Switch 移植项目工程总宪章（项目规矩）**：资产与环境隔离 8 条底线、**事实五态标签与五级验收金字塔**（禁把未知写 `0`、禁越级宣称实机通过）、**门禁运行期冻结律 / 禁 `/tmp` / 阴性对照 / 只杀自有 PID / 多 Agent 并行写隔离**、标准目录模板与 8 项必填交接报告 |
+| [17-decision-playbook-and-bottleneck-recommendations.md](#chapter-17) | **新项目选型与六大瓶颈对症决策教程**：10 类项目画像一站式全栈推荐表、**CPU / GPU / EMC 内存带宽 / RAM 容量 / SD IO / 固定物理六大瓶颈专项处方**、着色器 4 选 1 与后端 5 选 1 决策树 |
+| [18-code-idioms-and-implementation-tutorials.md](#chapter-18) | **代码行级范式与子系统手把手实现**：**20 条 Switch 行级代码范式（`❌ vs ✅`）**、**6 大底层子系统实现**（多视图 `CodeAliasSlab`、零 TLS 三级分发、20 Hz 抖动无死锁采样器、Applet 生命周期、共享字库与 HLS 硬解回退）与 **5 堂 Before→After 性能优化改造课** |
+| [19-project-governance-and-engineering-rules.md](#chapter-19) | **Switch 项目工程总宪章**：资产与环境隔离 8 条底线、**事实五态标签与五级验收金字塔**（禁把未知写 `0`、诚实标 `NOT_RUN_ON_DEVICE`）、门禁冻结律 / 阴性对照 / 只杀自有 PID / 多 Agent 写隔离与 8 项必填交接报告 |
 
 ---
 
-### 七、新项目全阶段验收清单 & 最小踩坑案例 Schema
+### 八、新项目移植与 60 FPS 优化双轨验收清单 & 最小踩坑案例 Schema
 
-#### 新项目上机最小闭环清单
+#### 轨 A：移植与发包最小闭环验收清单
 - [ ] **身份与隔离**：原版资产只读 SHA-256 锁定；程序嵌入 GNU Build ID、源码/渲染/物理指纹与活动数据路径。
-- [ ] **构建与二进制**：compile+link 双端 `-fPIE`；`readelf -dW` 0 `DT_TEXTREL`、0 `DT_RELR`；`nm -u` UNDEF=0；强覆盖符号为 `T`；用 `elf2nso` 并 LZ4 解压回读。
-- [ ] **启动与权限**：拒绝 Library Applet 模式；`__nx_heap_size = 0`；NPDM Title ID 含 `0x8000`、`address_space_type: 3`、`permissions = 0x200000`、精确 SVC 与服务列表；`npdmtool` 差分预言机全过。
-- [ ] **NACP、NCA LZ4 与打包**：成品读回 `0x3035 == 0`、`0x3034 == 0`、`0x3027 == 0`、`0x3070` 正确、图标 256×256 Baseline JPEG ≤100 KiB、CNMT 尾部 SHA-256 有效；>4 GiB 采用 Base + DLC 多 NSP 且均 `< 3.85 GiB`；若启用 **HOS 12.0+ NCA LZ4 (`hbptool`/`hacBrewPackLZ` `--separatedlc --level 9`)**，已通过 `hbptool keptcheck` / `--verify` 回读（不用 `hactool`！）、注明 `HOS >= 12.0.0` 且知晓 Eden v0.2.1 不支持压缩层。
-- [ ] **性能优化与频率**：已完成真瓶颈定位（暂停/驾驶、分辨率 A/B、GPU 时间戳）；官方 APM `0x92220007` / `0x00020004` 生效且休眠/返回重下发；无 `FastLoad` 残留；无同步日志/高频 SD 写尖峰；留存平均 FPS / 1% Low / P95 / GPU 分段日志。
-- [ ] **运行与恢复闭环**：可见首帧 → 菜单 → 最小核心场景 → 连续音频 → 手柄/GC 扳机/触控/断连重连 → 原子多代存档 → HOME/Sleep/Dock 恢复 → 干净退出（`appletUnlockExit` 在 `main()` 返回前）→ 重进读档。
-- [ ] **证据归档**：分别记录 L1/L2/L3/L4/L5 结果，保留失败试验日志与退出码，未测项如实标 `NOT_RUN_ON_DEVICE` / `UNKNOWN`。
+- [ ] **构建与二进制**：compile+link 双端 `-fPIE`；`readelf -dW` 0 `DT_TEXTREL`、0 `DT_RELR`；`nm -u` UNDEF=0；强覆盖符号为 `T`；用 `switch-tools` `elf2nso` 并 LZ4 解压回读。
+- [ ] **启动与权限**：拒绝 Library Applet 模式；`__nx_heap_size = 0`；独立 NSP 若需早期回环自取 `KProcess` 已在强符号 `__appInit()` 内抢先完成并归还会话（`SessionCountMax=1`）且 `main.npdm[0x14]=0x1000000`；NPDM Title ID 含 `0x8000`、`address_space_type: 3`、`permissions = 0x200000`、`npdmtool` 差分全过。
+- [ ] **NACP、NCA LZ4 与打包**：成品读回 `0x3035 == 0`、`0x3034 == 0`、`0x3027 == 0`、`0x3070` 正确、图标 256×256 Baseline JPEG ≤100 KiB、CNMT 尾部 SHA-256 有效；>4 GiB 采用 Base + DLC 多 NSP 且均 `< 3.85 GiB`；启用 **HOS 12.0+ NCA LZ4 (`hbptool`/`hacBrewPackLZ` `--separatedlc --level 9`)** 后经 `keptcheck`/`--verify` 回读（不用 `hactool`！），标明 `HOS >= 12.0.0` 且知晓 Eden v0.2.1 不支持压缩层。
+- [ ] **运行与恢复闭环**：可见首帧 → 菜单 → 最小核心场景 → 连续音频 → 手柄/GC 扳机/触控/断连重连 → 12 代原子存档 → HOME/Sleep/Dock 恢复 → 干净退出（`appletUnlockExit` 在 `main()` 返回前）→ 重进读档。
+
+#### 轨 B：30 / 40 / 60 FPS 性能优化终极签收清单（详表见第 25 章 60 项评分卡）
+- [ ] **频率与测量基线**：官方 APM `0x92220007`（掌机 `460.8 MHz`）/ `0x00020004`（底座 `768 MHz`）实测读回生效且休眠/HOME 返回重下发；渲染期 `0` `FastLoad` 残留；已完成暂停/降分/EMC 三板斧定性与 A/A 负控测定。
+- [ ] **CPU 与 3 核调度**：冷慢路径 `noinline` 保 48 KiB L1I，热数据 SoA 化与窄键间接排序，硬件 `__crc32cd`/NEON 算子就位；Core 0/1/2 角色绑定 `[0x20..0x32]`，无 `Sleep(0)` 空转，高频同步采用 Dekker 守卫 Horizon Futex，物理具 `48 ms` 追赶上限与后台碰撞预取。
+- [ ] **GPU 着色器与录制**：剥离 FS `invariant`、展平无环 `switch`、拆出 `PS_EarlyZ`（`KILLS_PIXELS==0`）与 `PS_DepthAlpha`，核心材质进入 `≤32/64 GPR`；单 Draw CPU 录制 `≤ 2.5 µs`；坚持 `0x8e4` 内联 UBO（`direct_ubo=0`）与 64B NEON WC 哨兵 + `dsb st`（零 WC 读取）。
+- [ ] **帧图带宽与显存流送**：HDR 用 `RG11B10_Float` + `HwCompression`（LDR `RGB10A2` 关压缩）；按通道智能开启 `TiledCache`（阴影与单 Quad 0 Flush）；切除死深度/死速度/死辉光并启用 30 Hz 曝光与后视镜；总 RAM 硬预算 `≤ 3.10 GiB`（留 `≥96 MiB`），三池 `Deko3dSlabPool` 帧内零回绕，贴图全 `BCn/ASTC` + `OneGob`，游玩期主线程 **0 同步磁盘 I/O**。
+- [ ] **帧节奏与真机证据**：`in_flight=2 + swapchain=4` + 呈现前微秒级起搏器（`16.60/24.95/33.25 ms`）；3D 降分/FSR 1.0 与原生 720p 视频/HUD 解耦无拉丝；关闭剖析器通过 20 分钟热稳态交错 ABBA 跑分与同机位截图对比，未上真机项如实标 **`NOT_RUN_ON_DEVICE`**。
 
 #### 最小案例数据库 Schema（沿用 `docs/porting-case-ledger.md`）
 每条新踩坑案例建议至少保存下列字段，后续复测追加证据而不覆写旧结论：
@@ -1840,7 +1927,7 @@ Switch 自制音频最稳定的硬件契约是 **`48000 Hz / 2 ch / PcmFormat_In
 
 <a id="chapter-08"></a>
 
-## 第 8 章：真实移植工程编年史、格式字节布局与排障案例档案
+## 第 8 章：08 · 真实移植工程编年史、格式字节布局与排障案例档案
 
 ## 全项目编年史、42 条 `AC-SWITCH` 案例库与生态系统档案
 
@@ -2030,7 +2117,7 @@ Switch 自制音频最稳定的硬件契约是 **`48000 Hz / 2 ch / PcmFormat_In
 
 <a id="chapter-09"></a>
 
-## 第 9 章：CPU、静态重编译、动态翻译与物理/碰撞深度优化手册
+## 第 9 章：09 · CPU、静态重编译、动态翻译与 333 Hz 物理/碰撞深度优化手册
 
 ## CPU、静态重编译、动态翻译与物理/碰撞深度优化手册
 
@@ -2312,7 +2399,7 @@ bool Gate(PPCContext& ctx, uint8_t* base) {
 
 <a id="chapter-10"></a>
 
-## 第 10 章：GPU、Maxwell 架构、Shader 翻译与渲染提交深度优化手册
+## 第 10 章：10 · GPU、Maxwell 着色器、64B NEON WC 哨兵与实机白闪排障手册
 
 ## GPU、Maxwell 架构、Shader 翻译与渲染提交深度优化手册
 
@@ -2664,7 +2751,7 @@ BlockLinear720pTransfer plan_rgba8_720p_transfer(const BlockLinear720pFrame& pre
 
 <a id="chapter-11"></a>
 
-## 第 11 章：场景裁剪、LOD、阴影、反射、FSR/DRS 与画质预设工程手册
+## 第 11 章：11 · 场景裁剪、差异化次级 LOD、阴影反射与画质预设工程手册
 
 ## 场景裁剪、LOD、阴影、反射、FSR/DRS 与画质预设工程手册
 
@@ -2879,7 +2966,7 @@ Codemasters EGO 引擎的一大优势是大量画质、物理粒子、观众、�
 
 <a id="chapter-12"></a>
 
-## 第 12 章：内存池、SD I/O、启动首帧、NRO 与 RomFS 瘦身优化手册
+## 第 12 章：12 · 3.2 GiB 内存池、SD I/O、启动首帧、NRO 与 RomFS/NCA LZ4 瘦身手册
 
 ## 内存池、SD I/O、启动首帧、NRO 与 RomFS 瘦身优化手册
 
@@ -3008,7 +3095,7 @@ Switch 的 `sdmc:` 每次 `open` / `stat` / `write` 都要穿过 `fsp-srv` IPC�
 
 <a id="chapter-13"></a>
 
-## 第 13 章：性能剖析工具链、APM 调频与 75+ 被否决/回退优化百科全书
+## 第 13 章：13 · 性能剖析工具链、APM 调频、ABBA 规程与 75+ 伪优化黑名单百科
 
 ## 性能剖析工具链、APM 调频与 75+ 被否决/回退优化百科全书
 
@@ -3186,7 +3273,7 @@ Switch 移植圈和工程团队里最浪费时间的事，就是两个人盯着�
 
 <a id="chapter-14"></a>
 
-## 第 14 章：游戏/软件类型移植蓝图、平台与引擎反编译指南、GitHub 上游直接复用全景与许可防火墙
+## 第 14 章：14 · 游戏/软件类型移植蓝图、反编译指南、GitHub 上游直接复用与许可防火墙
 
 ## 游戏/软件类型移植蓝图、平台与引擎反编译指南、GitHub 上游直接复用全景与许可防火墙
 
@@ -3395,7 +3482,7 @@ Switch 移植圈和工程团队里最浪费时间的事，就是两个人盯着�
 
 <a id="chapter-15"></a>
 
-## 第 15 章：MOD 兼容性架构与 PC→Switch 跨端/跨引擎 MOD 转换工程全书
+## 第 15 章：15 · MOD 兼容性架构与 PC→Switch / 跨世代 MOD 转换工程全书
 
 ## MOD 兼容性架构与 PC→Switch 跨端/跨引擎 MOD 转换工程全书
 
@@ -3658,7 +3745,7 @@ acs-converter-0.3.0-win64/
 
 <a id="chapter-16"></a>
 
-## 第 16 章：全项目实操脚本与标准流水线操作手册（Shader 预编译 / 构建 / NCA LZ4 打包 / 验证 / 转换）
+## 第 16 章：16 · 全项目实操脚本手册（Shader 预编译 / 构建 / NCA LZ4 打包 / 验证 / 转换）
 
 ## 全项目实操脚本与标准流水线操作手册（Shader 预编译 / 构建 / 打包 / 验证 / 转换）
 
@@ -3973,7 +4060,7 @@ def compress_nsp_lz4(src_nsp: pathlib.Path, dst_nsp: pathlib.Path, label: str) -
 
 <a id="chapter-17"></a>
 
-## 第 17 章：新项目选型与瓶颈对症下药决策总手册（完整教程篇）
+## 第 17 章：17 · 新项目选型与六大硬件瓶颈对症下药决策总手册（教程篇）
 
 ## 新项目选型与瓶颈对症下药决策总手册（完整教程篇）
 
@@ -4126,7 +4213,7 @@ def compress_nsp_lz4(src_nsp: pathlib.Path, dst_nsp: pathlib.Path, label: str) -
 
 <a id="chapter-18"></a>
 
-## 第 18 章：代码行级范式大全、核心子系统手把手实现教导与性能优化实战教程
+## 第 18 章：18 · 代码行级范式大全、核心子系统手把手实现与性能优化实战教程
 
 ## 代码行级范式大全、核心子系统手把手实现教导与性能优化实战教程
 
@@ -4424,7 +4511,7 @@ Switch 没有现成的 Linux `perf`。要精准找出到底哪几个重编译函
 
 <a id="chapter-19"></a>
 
-## 第 19 章：Switch 移植项目工程总宪章：项目规矩、目录边界、证据等级、门禁纪律与多 Agent 规范
+## 第 19 章：19 · Switch 项目工程总宪章：项目规矩、证据五态、门禁冻结律与多 Agent 规范
 
 ## Switch 移植项目工程总宪章：项目规矩、目录边界、证据等级、门禁纪律与多 Agent 规范
 
@@ -4537,3 +4624,1683 @@ Switch 没有现成的 Linux `perf`。要精准找出到底哪几个重编译函
 2. **HD 震动（`HidVibrationDeviceHandle` 双线性谐振波形合成）与六轴陀螺仪体感辅助瞄准/转向滤波算法**；
 3. **Switch 2 次世代原生后端迁移深度专题**（原生 Vulkan 管线、更大页内存、`<=64 KiB` `mimalloc` 对齐与跨代双目标发布流）；
 4. **自动化实机采集卡 + 单片机/USB HID 硬件按键注入回归台架搭建指南**（把 `NOT_RUN_ON_DEVICE` 也变成无人值守夜间回归）。
+
+
+---
+
+<a id="chapter-20"></a>
+
+## 第 20 章：20 · Tegra X1 硬件微架构深度拆解、Roofline 算力带宽天花板与 30/40/60 FPS 帧预算工程学
+
+## 20 · Tegra X1 硬件微架构深度拆解、Roofline 算力带宽天花板与 30/40/60 FPS 帧预算工程学
+
+在 Nintendo Switch 上做性能优化，最大的误区是用 PC（DDR4/DDR5 `50–80 GB/s` + 独显 `300–1000 GB/s` + 8–16 核大缓存乱序 CPU）的直觉去猜测瓶颈。Switch 搭载的 **NVIDIA Tegra X1（Erista T210 / Mariko T214）** 是一颗高度非对称的移动 SoC：**它的算力并不弱，但指令缓存极窄（32–48 KiB）、应用可用核心仅 3 颗、共享 LPDDR4 物理带宽仅 `21.3–25.6 GB/s`，且 Maxwell SMM 寄存器堆存在陡峭的占用率断崖**。
+
+本手册将 Tegra X1 的底层硬件物理约束量化为可直接计算的 **Roofline 模型、频率档位吞吐矩阵、寄存器占用断崖表与 30/40/60 FPS 帧预算账本**，作为整个【Switch 游戏性能优化主干】的硬件物理基石。
+
+---
+
+### 一、Tegra X1 四大核心硬件子系统物理参数与瓶颈边界
+
+#### 1.1 CPU 子系统：3 颗应用可用 Cortex-A57（r1p1）的微观瓶颈
+
+| 硬件维度 | 精确物理规格 | 对游戏代码的直接工程约束 |
+| --- | --- | --- |
+| **应用可用核心** | 物理 4 核 ARM Cortex-A57，**应用仅可使用 Core 0 / Core 1 / Core 2（共 3 核）**；Core 3 由 Horizon OS 内核与系统服务独占 | 照搬桌面 6–8 worker 线程池必导致跨核迁移、`step_gate` 互斥争用与优先级反转；应用主线程群必须按 **3 核角色绑定** 设计 |
+| **发射宽度与流水线** | 3-wide 解码乱序执行（OoO），分支预测误判惩罚 **~15–18 周期** | 虚函数多态抖动、巨型 `switch` 解释循环、未对齐慢路径内联会迅速打穿前端取指与分支目标缓冲（BTB） |
+| **L1 指令缓存（L1I）** | **48 KiB（3-way）**，64 B Cacheline | **头号隐形杀手**：模板展开、无节制 `ALWAYS_INLINE` 或全内联访存回退让热函数超过 32–48 KiB 时，IPC 会暴跌 40%+（实测静态重编译全内联慢路径致热点膨胀 `4,607 → 8,055` 条指令后帧率停滞） |
+| **L1 数据缓存（L1D）** | **32 KiB（2-way）**，64 B Cacheline，命中延迟 ~4 周期 | 2-way 组相联极易发生 `2^N` 步长冲突缺失（conflict miss）；大 AoS 对象（如 256 B `Entity`）遍历裁剪每步浪费 85% 缓存行 |
+| **共享 L2 缓存** | **2 MiB（16-way）** 三核共享，命中延迟 ~15–21 周期；未命中落入 LPDDR4 延迟 **~110–140 ns（110–150+ 周期）** | 热点查找表（如间接跳转 `X86::icache` `32 KiB`、纹理解码表、空间哈希桶）总活跃工作集必须严控在 **< 512 KiB–1 MiB** 内，避免与渲染录制线程互踢 L2 |
+| **NEON / FP 单元** | 每核双 SIMD/FP 管线，支持 128-bit `float32x4_t` FMA（`vfmaq_f32`）、硬件 `CRC32/CRC32C`（1 周期吞吐 / 3 周期延迟）、`AES/SHA` | 标量循环改 4 路独立累加器 NEON / `__crc32cd` 可拿 **3.2×–6.5×** 吞吐；但频繁 `GPR ↔ NEON` 跨寄存器堆搬运（`fmov`）有额外延迟，热路径必须保持纯向量 SSA（`XmmVal`） |
+| **TLB 与页表开销** | 4 KiB 页 L1 DTLB 仅 32 项，L2 TLB 1024 项 | 数千个零散 `4 KiB` 页随机跨区访问会引发高频页表遍历（Page Walk）；采用 `1–16 MiB` 连续 Slab / Arena 池化既救内核 `KMemoryBlock` 又救 TLB 命中率 |
+
+---
+
+#### 1.2 内存与总线子系统（LPDDR4 EMC）：全机真正的咽喉
+
+在 Switch 上，**CPU、GPU（3D/Compute/Copy）与显示控制器（`nvdisp`）共用同一条 64-bit LPDDR4 物理内存总线**。绝不能把理论峰值当成游戏可用渲染带宽：
+
+| 运行档位 | EMC 频率 | 理论峰值带宽 | 实际可持续有效带宽（约 68%–75% 效率） | `nvdisp` 60 Hz 扫描固定扣税 | 留给 CPU + GPU 的单帧净流量上限（@60 FPS） |
+| --- | --- | --- | --- | --- | --- |
+| **掌机标准档** | `1331.2 MHz` | `21.30 GB/s` | `~14.5 – 16.0 GB/s` | `1280×720` RGBA8 ≈ `0.22 GB/s` | **≤ `235 – 260 MB / 帧`**（含全部纹理、RT 读写、VB/UBO、CPU 访存！） |
+| **掌机高频 EMC 档（`0x92220007`）** | `1600.0 MHz` | `25.60 GB/s` | `~17.5 – 19.2 GB/s` | `1280×720` RGBA8 ≈ `0.22 GB/s` | **≤ `285 – 315 MB / 帧`** |
+| **底座模式（Docked `0x00020004`）** | `1600.0 MHz` | `25.60 GB/s` | `~17.5 – 19.2 GB/s` | `1920×1080` RGBA8 ≈ `0.50 GB/s` | **≤ `280 – 310 MB / 帧`**（注意：底座 GPU 频率翻倍但 **EMC 带宽与掌机 1600 档完全相同**！） |
+
+> **极其关键的反直觉硬件事实**：
+> **底座模式下 GPU 核心频率从 `384/460.8 MHz` 暴涨到 `768 MHz`（提升 66%–100%），但内存带宽依然锁死在 `25.6 GB/s`（0% 增长），甚至还要多交 `0.28 GB/s` 的 1080p 显示扫描税！**
+> 因此：凡是在底座模式把分辨率无脑从 `720p` 拉到 `1080p`（像素量 **2.25×**）且带宽密集型后处理全开的游戏，在底座上往往比掌机更容易掉帧！底座提帧的核心秘诀是 **保持合理的内部渲染目标位宽（`RG11B10_Float` + `HwCompression`）或 `630p/720p + FSR` 输出**，把多出来的 `768 MHz` ALU 算力用在着色器与稳定 60 FPS 上，而不是用未压缩全屏 RT 塞爆 25.6 GB/s 总线。
+
+##### CPU↔GPU 共享内存映射属性延迟铁律
+- **`CpuCached`（普通 WB 可缓存 RAM）**：CPU 读写皆快（L1/L2 命中纳秒级），但 GPU 读取前或 CPU 读回前必须显式 `armDCacheFlush` / `armDCacheInvalidate`，适合 CPU 端 `shadow` 缓冲、碰撞网格与只读静态构建期暂存。
+- **`CpuUncached | GpuCached`（Write-Combined 写合并映射，典型 `Upload Ring`）**：CPU **顺序突发写入**会被合并进 A57 的 64 B Write-Combining Buffer 高速推向 DRAM（提交 `dkQueueSubmitCommands` 前**必须执行 `asm volatile("dsb st" ::: "memory")` 排空 WC 缓冲**！）；但 **CPU 一旦读取该地址，每次读操作都是未缓存单字总线事务，吞吐暴跌至 `< 30–50 MB/s`**（比写慢两个数量级！）。**绝对禁止对 WC 映射调用 `memcmp`、随机读或原地 `+=`！**
+- **`CpuUncached | GpuUncached`（直通 DRAM，典型小体积 4 KiB 帧末亮度读回）**：Maxwell Copy 引擎直接越过 GPU L2 落入 DRAM，等该帧 `dkFenceWait` 完成后 CPU 即可直接读取 `<= 4 KiB` 自动曝光统计值，**省掉帧中昂贵的 `DkBarrier_Full(L2Cache)` 全局冲刷**！
+
+---
+
+#### 1.3 GPU 子系统：GM20B（第二代 Maxwell，2 SMM / 256 CUDA 核）算力与吞吐边界
+
+GM20B 与桌面 GTX 900 系列同属第二代 Maxwell（`SM 5.3`），具备极高的每瓦效率与完整现代特性（硬件 ASTC、2:1 无损帧缓冲压缩、Tiled Caching、Early-Z / ZCULL、FP16 `2×` 吞吐），但规模高度紧凑：
+
+- **着色核心（2 × SMM）**：共 `2 × 128 = 256` 个 FP32 ALU（每 SMM 分 4 个 Warp 调度分区，每分区 32 ALU + **16,384 个 32-bit 寄存器 = 64 KiB 寄存器堆**）。
+  - 单精度吞吐：`256 × 2 (FMA) = 512 FLOPs/cycle`。
+  - 半精度（原生 `f16v2` / `HFMA2`）吞吐：`1024 FLOPs/cycle`（注意：`uam 1.1.0` GLSL `mediump` **不会**自动生成 `HFMA2`，勿盲信语法修饰符！）。
+- **纹理单元（16 × TMU）**：每周期最多 `16` 个双线性过滤纹素（`RGBA8` / `BCn` / `ASTC`）；但 **`RGBA16F` 双线性过滤降为半速（8 texels/clk）**，**3D 纹理带显式导数 `textureGrad(sampler3D)` 更是叠加梯度计算与多切片采样惩罚**（无 mip 的 3D LUT 必须改 `textureLod(sampler3D, uvw, 0.0)`！）。
+- **光栅与输出单元（4 × ROP 分区，峰值 16 pixels/clk）**：
+  - **32-bit 目标（`RGBA8_Unorm`、`RGB10A2_Unorm`、`RG11B10_Float`、`R32_Float`）**：跑满 **16 pixels/cycle** 峰值填充率！
+  - **64-bit 目标（`RGBA16_Float`）**：ROP 吞吐直接**腰斩至 8 pixels/cycle**，且显存带宽翻倍！因此将不需要独立 Alpha 通道的 HDR 场景目标从 `RGBA16_Float` 切到 **`DkImageFormat_RG11B10_Float` + `HwCompression`**，可同时收获 **2× ROP 填充率 + 50% 显存与带宽节省**！
+- **缓存层级**：
+  - **GPU L2 Cache**：仅 **256 KiB**！全屏 `1280×720` `RGBA16F` 一张图就是 `7.37 MB`（L2 的 **29.5 倍**），任何全屏多 Pass 往返读写都会 100% 穿透 L2 直击 LPDDR4！
+  - **常量缓存（C$ / Constant Cache）**：对通过 Maxwell 方法 **`0x8e4` (`CB_DATA`) 内联命令流写入** 的常量块会自动预热 L2 与 SMM C$；若绕过 `0x8e4` 直接由 CPU 改写 DRAM UBO（`direct_ubo=1`），SMM 首次采样全部遭遇冷 DRAM 未命中，甚至因跨队列缓存失步引发真机右半屏纯白闪屏！
+
+##### 官方 APM 各频率档位 GPU 硬算力速查表
+
+| 运行模式 / 官方 APM 配置码 | GPU 频率 | FP32 峰值算力 | 双线性纹理填充（32-bit） | ROP 像素填充（32-bit / 64-bit） | 60 FPS 单帧最大像素预算（按 3× Overdraw 计） |
+| --- | --- | --- | --- | --- | --- |
+| **`FastLoad` 陷阱态（严禁渲染期残留！）** | **`76.8 MHz`** | `39.3 GFLOPS` | `1.23 GTexel/s` | `1.23 / 0.61 GPixel/s` | 仅 ~680 万像素（1 帧 720p 就掉到 15 FPS！） |
+| **掌机默认基础档** | `307.2 MHz` | `157.3 GFLOPS` | `4.92 GTexel/s` | `4.92 / 2.46 GPixel/s` | ~2,730 万像素（`720p` 92 万像素 × ~9 遍全屏等效） |
+| **掌机标准游戏档（`0x00020004` 掌机）** | `384.0 MHz` | `196.6 GFLOPS` | `6.14 GTexel/s` | `6.14 / 3.07 GPixel/s` | ~3,410 万像素 |
+| **掌机官方最高 GPU 档（`0x92220007`）** | **`460.8 MHz`** | **`235.9 GFLOPS`** | **`7.37 GTexel/s`** | **`7.37 / 3.69 GPixel/s`** | ~4,095 万像素（**掌机重 3D 必选官方档！**） |
+| **底座模式标准档（`0x00020004` 底座）** | **`768.0 MHz`** | **`393.2 GFLOPS`** | **`12.29 GTexel/s`** | **`12.29 / 6.14 GPixel/s`** | ~6,825 万像素（算力翻倍，但受限于同一条 25.6 GB/s 总线！） |
+
+---
+
+### 二、Maxwell SMM 寄存器（GPR）占用率断崖精确数学表
+
+为什么有些着色器只少用了 4 个临时寄存器，实机帧率却突然暴涨 25%？因为 GM20B 每个 SMM Warp 调度分区拥有 **16,384 个 32-bit 标量寄存器**，以 Warp（32 线程）为单位按 **8 GPR 步长向上取整** 分配，且单分区最大并发上限为 **32 Warps（1,024 线程）**。
+
+当单个线程使用的 GPR 数量跨过以下整数分界点时，并发驻留 Warp 数（用于掩盖 ~120 ns 纹理/DRAM 读取延迟的唯一武器！）会发生阶梯式断崖下跌：
+
+| 单线程 GPR 数（`.dksh` 反汇编实测） | 每 Warp 寄存器消耗（×32 线程，按块对齐） | 单分区最大驻留 Warps（上限 32） | 理论占用率（Occupancy） | 延迟隐藏能力与工程定级 |
+| --- | --- | --- | --- | --- |
+| **`1 .. 16 GPR`** | `≤ 512` | **32 Warps** | **100.0%** | ★ 极佳：UI、深度 Prepass、`PS_DepthAlpha`（`8 GPR`）、轻量后处理理想区间 |
+| **`17 .. 24 GPR`** | `≤ 768` | **21–32 Warps** | **65.6% – 100%** | ★ 极佳：特化后 `HDR_4x4_RMS`（`21 GPR`）、`FinalComposite`（`21 GPR`）、分级 GS（`18–29 GPR`） |
+| **`25 .. 32 GPR`** | `1,024` | **16 Warps / 分区（64 Warps / SMM）** | **100% 满配平衡点！** | **★ 黄金悬崖线（32-GPR Cliff）**：主世界不透明 PBR / 地形 / 车辆着色器第一优化目标！ |
+| **`33 .. 40 GPR`** | `1,280` | **12 Warps** | **75.0%** | 良：复杂多光源材质可接受上限 |
+| **`41 .. 48 GPR`** | `1,536` | **10 Warps** | **62.5%** | 中：纹理采样多时开始暴露内存停顿 |
+| **`49 .. 64 GPR`** | `2,048` | **8 Warps** | **50.0%** | **警戒悬崖线（64-GPR Cliff）**：如 `car_paint_uber` 从 `73 → 56 GPR` 跨过此线后直接翻倍并发度！ |
+| **`65 .. 80 GPR`** | `2,560` | **6 Warps** | **37.5%** | 差：一旦含反射立方体/阴影多 tap 采样，ALU 大量空等 TEX 返回 |
+| **`81 .. 128 GPR`** | `4,096` | **4 Warps** | **25.0%** | 危险：重度状态机未展平着色器常见病灶 |
+| **`129 .. 255 GPR`** | `8,192` | **2 Warps** | **12.5%（灾难断崖！）** | **绝对禁止出现在每帧高频通道**：如未分级前的 209-GPR 泛用几何着色器，单次全屏耗数毫秒！ |
+
+> **实战操作铁律**：优化任何 Switch 3D 游戏的着色器前，第一步不是盲改公式，而是批量导出全部 `.dksh` 头部的 `num_gprs` 与 `KILLS_PIXELS`（`discard`）标志，拉出一张 **“全帧像素覆盖面积 × GPR 档位”** 排行榜，专挑落在 **`33–38 GPR`**（差几格就能进 `<=32`）和 **`65–78 GPR`**（差几格就能进 `<=64`）的大面积着色器动刀！
+
+---
+
+### 三、30 / 40 / 60 FPS 全栈帧预算分解账本（立项与调优硬标尺）
+
+记住：**CPU 模拟、CPU 渲染录制、GPU 实际执行是流水线并发重叠的**。游戏要稳锁目标帧率，不是“三者之和 ≤ 帧预算”，而是 **流水线中的每一级都必须独立小于帧预算（且留出 ≥1.2 ms 抖动余量防止错过 Vblank 被量化罚时整整一帧！）**。
+
+#### 3.1 三大目标帧率流水线硬预算表（掌机 `460.8 MHz GPU / 1600 MHz EMC` 基准）
+
+| 流水线阶段 / 资源指标 | 稳锁 **60 FPS**（`16.67 ms` 周期） | 稳锁 **40 FPS**（`25.00 ms` 周期，底座/高画质折中） | 稳锁 **30 FPS**（`33.33 ms` 周期，重度开放世界/拟真多车） | 超标时的第一削减手段 |
+| --- | --- | --- | --- | --- |
+| **安全完帧红线（扣 Vblank 抖动余量）** | **`≤ 15.20 ms`** | **`≤ 23.40 ms`** | **`≤ 31.50 ms`** | 呈现前零延迟限帧器对齐 `16.60 / 24.95 / 33.25 ms` |
+| **CPU 主逻辑 / 物理 / AI（Core 1）** | `≤ 6.50 ms` | `≤ 11.00 ms` | `≤ 16.00 ms` | Smart-TSO、SSA、稀疏碰撞网、48 ms 物理让步、15 Hz 音频 |
+| **CPU 渲染裁剪与命令录制（Core 0/2）** | **`≤ 4.50 ms`**（`≤ 450–700 draws` @原生引擎；或 `≤ 1.6 µs/draw` @重编译） | `≤ 8.00 ms`（`≤ 900–1,400 draws`） | `≤ 12.00 ms`（`≤ 1,500–2,200 draws`） | 状态 Epoch 哈希、增量槽绑定、立体角剔除、间接索引排序 |
+| **GPU 阴影级联（Shadow Maps）** | `≤ 1.80 ms`（或关远级联 / 仅保车底接触影） | `≤ 3.80 ms`（`1024²` 图集） | `≤ 5.50 ms`（近级联每帧 + 远级联隔帧） | 草丛去投影（`-44%`）、`PS_DepthAlpha`（8 GPR）、`520²→1024²` 图集 |
+| **GPU 主 3D 不透明 + 天空 + 透明** | **`≤ 8.50 ms`** | `≤ 13.50 ms` | `≤ 18.00 ms` | `PS_EarlyZ`（清 `KILLS_PIXELS`）、`<=32/64 GPR`、按通道 `TiledCache`、`RG11B10_Float` |
+| **GPU 次级通道（后视镜 / 反射立方体）** | `≤ 1.20 ms`（**30 Hz 隔帧复用** + `secondary_lod=2.5–4.0`） | `≤ 2.20 ms` | `≤ 3.00 ms` | 奇数帧跳过后视镜、Face-0 排序 + 1..5 复用、跳过过程植被 |
+| **GPU 后处理 + 上采样 + UI 合成** | **`≤ 3.20 ms`** | `≤ 4.00 ms` | `≤ 4.80 ms` | 跳过零速动模/死深度/死辉光、30 Hz 曝光金字塔、`EASU_DIRECT` 或 1:1 `texelFetch` |
+| **单帧 DRAM 总读写流量预算** | **`≤ 240 MB / 帧`** | `≤ 360 MB / 帧` | `≤ 480 MB / 帧` | 64B NEON 哨兵只传脏段（`-92.2%`）、`HwCompression`、BCn/ASTC |
+| **单帧同步 SD I/O 与锁等待预算** | **`0.00 ms`（绝对零同步 I/O！）** | **`0.00 ms`** | **`0.00 ms`** | 异步环形日志、3 级 `stat` 缓存、45-tick 异步存档、后台碰撞预取 |
+
+---
+
+### 四、5 分钟 Roofline 快速瓶颈定性公式（动手改代码前必算！）
+
+当你拿到实机日志或剖析数据时，用下面 4 条算术题立刻算出该攻哪一路，误差不超过 5%：
+
+1. **算每帧全屏等效带宽趟数（Bandwidth Pass Equivalent）**：
+   - 一张 `1280×720` 32-bit 图无压缩单次读或写 = **`3.686 MB`**；64-bit `RGBA16F` 单次读或写 = **`7.373 MB`**。
+   - 若你的后处理链包含：1 次 `RGBA16F` 场景写 + 1 次深度 `Z24S8` 读写 + 7 次动模采样 `RGBA16F` + 4 次辉光降采样 + 9 次 FXAA 采样 + 2 次 EASU/RCAS + UI 混合，单后处理就吞掉 **`> 110 MB/帧`（吃掉 60 FPS 总带宽预算的 45%！）**。
+   - **处方**：只要全屏等效趟数 `> 12` 趟（32-bit），**砍一趟无效全屏 Pass（如死深度解析 `-3.68 MB`、零速动模 6 tap `-44–88 MB`）的收益永远大于抠 1,000 行 CPU 微指令！**
+2. **算每笔 Draw 的平均 CPU 录制单价（`rec_cpu_ms / draw_count`）**：
+   - 健康原生 `deko3d` 引擎：**`1.2 – 2.5 µs / draw`**；
+   - 未缓存状态机的模拟器/翻译层/重度 GL 封装：常高达 **`6 – 18 µs / draw`**（此时仅 1,000 draws 就要吃掉 `6–18 ms` CPU，必卡死在 30–45 FPS！）。
+   - **处方**：若单 draw CPU 成本 `> 3.5 µs`，立刻转入第 10 章与第 22 章做 **寄存器/状态 Epoch 记忆化、按脏位槽增量绑定、UBO 内联切片化与纹理 2-way L1 缓存**。
+3. **查“降分辨率弹性系数”（$\Delta \text{FPS} / \Delta \text{Pixels}$）**：
+   - 将主 3D 分辨率从 `1280×720`（92.16 万像素）切到 `960×540`（51.84 万像素，像素数 **`-43.75%`**）：
+     - 若帧时间下降 **`≥ 25%`** → 纯正 **像素填充 / 片元着色 / 带宽瓶颈**（主攻第 22、24 章）；
+     - 若帧时间下降 **`5% – 15%`** → **离屏阴影/反射未同步缩容**，或 **顶点/几何/命令提交混合瓶颈**（主攻第 11、22 章）；
+     - 若帧时间下降 **`< 3%`** → **100% 纯 CPU 瓶颈或 Vblank 锁死**（停止一切画质妥协，主攻第 9、21 章！）。
+4. **查“掌机 1331 EMC vs 1600 EMC 弹性系数”**：
+   - 保持 CPU `1020 MHz` 与 GPU `460.8 MHz` 不变，对比 `0x92220008`（`1331 EMC`）与 `0x92220007`（`1600 EMC`，带宽 `+20.2%`）：
+     - 若帧率随 EMC 几乎呈 **1:1 线性增长（`+15%–20%`）** → 你的游戏正处于 **严重 DRAM 带宽饥饿态**！此时改 `RG11B10_Float`、开按通道 `TiledCache`、上 64B NEON 脏段上传和 ASTC/BCn 压缩纹理是立竿见影的特效药。
+
+
+---
+
+<a id="chapter-21"></a>
+
+## 第 21 章：21 · Cortex-A57 ARM64 NEON SIMD 算子库、缓存局部性（SoA/CRC32C）与 Horizon 3 核无锁调度手册
+
+## 21 · Cortex-A57 ARM64 NEON SIMD 算子库、缓存局部性（SoA/Prefetch/CRC32C）与 Horizon 3 核无锁调度实战手册
+
+无论你做的是原生 C++ Switch 游戏、开源引擎移植、Android ARM64 重托管，还是 PC/主机静态重编译，最终都要面对同一个物理现实：**3 颗 1.02 GHz 的 ARM Cortex-A57 核心 + 每核仅 32 KiB 的 2-way L1 数据缓存**。在桌面 x86（5 GHz + 32 MB L3）上只需 `0.3 ms` 的标量遍历、锁争用、RTTI `dynamic_cast` 或缓冲区哈希，到了 Switch 上动辄膨胀到 `4–12 ms`，直接把 60 FPS 打成 25 FPS。
+
+本手册汇集经多项目实测验证、**零外部依赖、可直接复制进任何 Switch C++17 工程**的 **五大生产级 ARM64 NEON / CRC32C 硬件加速算子**、**面向 32 KiB L1D 的数据导向（SoA / 间接排序 / 编译器屏障）改造准则**，以及 **Horizon OS 3 核专属无锁线程调度架构**。
+
+---
+
+### 一、五大生产级 ARM64 NEON & 硬件指令加速算子库（Verbatim C++17）
+
+> **编译前置条件**：确保编译参数包含 `-march=armv8-a+crc+crypto -mtune=cortex-a57 -O3 -fno-math-errno -ffp-contract=off`（启用硬件 `__crc32cd` 与双发射 NEON FMA，同时保证跨平台 IEEE-754 确定性）。
+
+#### 1.1 四路展开硬件 `CRC32C` 动态缓冲区指纹（淘汰漏检抽样与慢速软件哈希）
+
+**场景痛点**：渲染器或流送层经常需要判断一块 `16 KiB – 2 MiB` 的动态顶点/索引/常量缓冲是否被游戏逻辑改写过。
+- 用软件 `XXH3` / `MurmurHash` 全量扫：吃 CPU 带宽；
+- 用“首/尾/中 5 点共 160 B 抽样”：一旦游戏只改写了 48 KiB 环形小地图缓冲的中段字节（真实案例），立刻发生**漏检冻帧与画面撕裂**！
+- **最优正解**：Cortex-A57 硬件 `crc32cb/h/w/x` 指令吞吐高达 **1 条/周期**，但单链依赖延迟为 **3 周期**。采用 **4 路独立累加器（`c0..c3`）每次吞 64 B（恰好 1 条 Cacheline！）** 可 100% 填满流水线气泡：对 `<= 256 KiB` 动态环执行 **100% 逐字节全量硬件扫描**（48 KiB 仅需微秒级！），对 `> 256 KiB` 大静态网格执行首尾 256 B + 每 4 KiB 页采一条 64 B Cacheline：
+
+```cpp
+#include <cstdint>
+#include <cstring>
+#if defined(__aarch64__) || defined(_M_ARM64)
+#include <arm_acle.h>
+#endif
+
+// 4-way unrolled ARMv8 hardware CRC32C over 64-byte cachelines.
+// Saturates Cortex-A57's 3-cycle-latency / 1-cycle-throughput CRC unit.
+inline uint64_t FastBufferFingerprintArm64(const uint8_t* data, uint32_t size) noexcept {
+  if (!data || size == 0u) return 0ULL;
+#if defined(__aarch64__) || defined(_M_ARM64)
+  uint32_t c0 = 0x12345678u ^ size;
+  uint32_t c1 = 0x9ABCDEF0u;
+  uint32_t c2 = 0x0FEDCBA9u;
+  uint32_t c3 = 0x87654321u;
+
+  auto mix64 = [&](const uint8_t* p) noexcept {
+    uint64_t w0, w1, w2, w3, w4, w5, w6, w7;
+    std::memcpy(&w0, p +  0, 8); std::memcpy(&w1, p +  8, 8);
+    std::memcpy(&w2, p + 16, 8); std::memcpy(&w3, p + 24, 8);
+    std::memcpy(&w4, p + 32, 8); std::memcpy(&w5, p + 40, 8);
+    std::memcpy(&w6, p + 48, 8); std::memcpy(&w7, p + 56, 8);
+    c0 = __crc32cd(c0, w0); c1 = __crc32cd(c1, w1);
+    c2 = __crc32cd(c2, w2); c3 = __crc32cd(c3, w3);
+    c0 = __crc32cd(c0, w4); c1 = __crc32cd(c1, w5);
+    c2 = __crc32cd(c2, w6); c3 = __crc32cd(c3, w7);
+  };
+
+  if (size <= 256u * 1024u) {
+    // <= 256 KiB dynamic rings: 100% full byte coverage (zero mid-buffer blind spots!)
+    uint32_t off = 0u;
+    for (; off + 64u <= size; off += 64u) {
+      if (off + 256u < size) __builtin_prefetch(data + off + 256u, 0, 0);
+      mix64(data + off);
+    }
+    for (; off < size; ++off) {
+      c0 = __crc32cb(c0, data[off]);
+    }
+  } else {
+    // > 256 KiB large meshes: head 256B + tail 256B + one 64B cacheline per 4 KiB page
+    for (uint32_t o = 0; o < 256u; o += 64u) mix64(data + o);
+    for (uint32_t o = size - 256u; o < size; o += 64u) mix64(data + o);
+    for (uint32_t off = 4096u; off + 64u < size - 256u; off += 4096u) {
+      mix64(data + off);
+    }
+  }
+
+  uint64_t h0 = (static_cast<uint64_t>(c0) << 32) | static_cast<uint64_t>(c1);
+  uint64_t h1 = (static_cast<uint64_t>(c2) << 32) | static_cast<uint64_t>(c3);
+  h0 *= 0x9E3779B97F4A7C15ULL;
+  h1 = (h1 ^ (h1 >> 31)) * 0xBF58476D1CE4E5B9ULL;
+  uint64_t h = h0 + h1;
+  h ^= h >> 33;
+  h *= 0xFF51AFD7ED558CCDULL;
+  return h ^ (h >> 33);
+#else
+  uint64_t h = 14695981039346656037ULL;
+  for (uint32_t i = 0; i < size; ++i) h = (h ^ data[i]) * 1099511628211ULL;
+  return h;
+#endif
+}
+```
+
+**配套状态机铁律**：一旦某块缓冲区在运行期被检测到哪怕 1 次内容变化，立即为其打上 **`mutated = true` 永久黑名单**，禁止其再次晋升进静态 GPU 缓存池（动态环永远走流式 `Upload Ring`），且静态池晋升门槛设为**连续 ≥6 帧指纹一致**。
+
+---
+
+#### 1.2 带预取前瞻的无分支 NEON 快速等值比对（`DwordsEqualFast`）
+
+用于着色器微码热重载校验、材质常量块去重与状态快照对比（比标准库逐字节 `memcmp` 在对齐大块上快且可提前按 64 B 块短路退出）：
+
+```cpp
+#if defined(__aarch64__) || defined(_M_ARM64)
+#include <arm_neon.h>
+#endif
+
+inline bool DwordsEqualFast(const uint32_t* __restrict a,
+                            const uint32_t* __restrict b,
+                            uint32_t dword_count) noexcept {
+  uint32_t i = 0;
+#if defined(__aarch64__) || defined(_M_ARM64)
+  for (; i + 16u <= dword_count; i += 16u) {
+    if (i + 32u < dword_count) {
+      // Temporal locality = 0 (non-temporal streaming hint keeps L1D clean!)
+      __builtin_prefetch(a + i + 32u, 0, 0);
+      __builtin_prefetch(b + i + 32u, 0, 0);
+    }
+    const uint32x4_t d0 = veorq_u32(vld1q_u32(a + i +  0u), vld1q_u32(b + i +  0u));
+    const uint32x4_t d1 = veorq_u32(vld1q_u32(a + i +  4u), vld1q_u32(b + i +  4u));
+    const uint32x4_t d2 = veorq_u32(vld1q_u32(a + i +  8u), vld1q_u32(b + i +  8u));
+    const uint32x4_t d3 = veorq_u32(vld1q_u32(a + i + 12u), vld1q_u32(b + i + 12u));
+    const uint32x4_t any = vorrq_u32(vorrq_u32(d0, d1), vorrq_u32(d2, d3));
+    if (vmaxvq_u32(any) != 0u) return false;
+  }
+  uint32x4_t rem = vdupq_n_u32(0);
+  for (; i + 4u <= dword_count; i += 4u) {
+    rem = vorrq_u32(rem, veorq_u32(vld1q_u32(a + i), vld1q_u32(b + i)));
+  }
+  if (vmaxvq_u32(rem) != 0u) return false;
+#endif
+  uint32_t tail = 0;
+  for (; i < dword_count; ++i) tail |= (a[i] ^ b[i]);
+  return tail == 0u;
+}
+```
+
+---
+
+#### 1.3 NEON 音频 DSP 混音核（单声道/立体声增益累加 FMA，支持原地别名）
+
+音频混音线程在 3 核 Switch 上通常与渲染准备线程共享 Core 0。用 `vzip1q_f32`/`vzip2q_f32` + `vfmaq_f32` 向量化多音轨混音（若输入来自大端主机格式只需外包一层单周期 `vrev32q_u8`），可将混音 DSP 耗时压低 **70%+**：
+
+```cpp
+// Mono -> Interleaved Stereo gain-accumulate:
+//   dst[2*i + 0] += src[i] * gain_l;
+//   dst[2*i + 1] += src[i] * gain_r;
+inline void MixMonoToStereoNeon(const float* __restrict src,
+                                float* __restrict dst,
+                                uint32_t sample_count,
+                                float gain_l, float gain_r) noexcept {
+  uint32_t i = 0;
+#if defined(__aarch64__) || defined(_M_ARM64)
+  const float g_arr[4] = {gain_l, gain_r, gain_l, gain_r};
+  const float32x4_t vgain = vld1q_f32(g_arr);
+  for (; i + 4u <= sample_count; i += 4u) {
+    const float32x4_t s    = vld1q_f32(src + i);
+    const float32x4_t s_lo = vzip1q_f32(s, s);  // {s0, s0, s1, s1}
+    const float32x4_t s_hi = vzip2q_f32(s, s);  // {s2, s2, s3, s3}
+    float* d0_ptr = dst + static_cast<size_t>(i) * 2u;
+    const float32x4_t r0 = vfmaq_f32(vld1q_f32(d0_ptr + 0), s_lo, vgain);
+    const float32x4_t r1 = vfmaq_f32(vld1q_f32(d0_ptr + 4), s_hi, vgain);
+    vst1q_f32(d0_ptr + 0, r0);
+    vst1q_f32(d0_ptr + 4, r1);
+  }
+#endif
+  for (; i < sample_count; ++i) {
+    dst[2u * i + 0u] = std::fmaf(src[i], gain_l, dst[2u * i + 0u]);
+    dst[2u * i + 1u] = std::fmaf(src[i], gain_r, dst[2u * i + 1u]);
+  }
+}
+```
+
+---
+
+#### 1.4 NEON 索引流字节序转换 + 24-bit 图元重启哨兵一次性归一化
+
+在转换跨平台网格或大端主机 32-bit Index Buffer 时，将字节翻转（`vrev32q_u8`）与 `0x00FFFFFF → 0xFFFFFFFF` 图元重启归一化融合在**单趟流式写合并上传**中完成，零额外中间缓冲、零二次内存遍历：
+
+```cpp
+inline void StageIndices32SwapAndNormalizeRestartNeon(
+    uint32_t* __restrict dst_wc, const uint32_t* __restrict src_be,
+    uint32_t count, uint32_t guest_restart_24bit) noexcept {
+  uint32_t i = 0;
+#if defined(__aarch64__) || defined(_M_ARM64)
+  const uint32x4_t v_match = vdupq_n_u32(guest_restart_24bit & 0x00FFFFFFu);
+  const uint32x4_t v_mask  = vdupq_n_u32(0x00FFFFFFu);
+  const uint32x4_t v_full  = vdupq_n_u32(0xFFFFFFFFu);
+  const auto* s8 = reinterpret_cast<const uint8_t*>(src_be);
+  for (; i + 4u <= count; i += 4u) {
+    uint32x4_t v = vreinterpretq_u32_u8(vrev32q_u8(vld1q_u8(s8 + i * 4u)));
+    const uint32x4_t is_rst = vceqq_u32(vandq_u32(v, v_mask), v_match);
+    v = vbslq_u32(is_rst, v_full, v);  // match ? 0xFFFFFFFF : v
+    vst1q_u32(dst_wc + i, v);
+  }
+#endif
+  for (; i < count; ++i) {
+    const uint32_t v = __builtin_bswap32(src_be[i]);
+    dst_wc[i] = ((v & 0x00FFFFFFu) == (guest_restart_24bit & 0x00FFFFFFu)) ? 0xFFFFFFFFu : v;
+  }
+}
+```
+
+---
+
+#### 1.5 零栈开销 ARM64 NEON 向量异常值清洗（`FlushDenormals` / `ClampNaN`）
+
+物理模拟或跨平台着色常量若混入次正规数（Denormals）或 `NaN`，不仅会引发特效爆白闪，某些标量软路径还会变慢。确保 `FPCR.FZ = 1`（Flush-to-Zero，注意在自建工作线程上核对 `FPCR` 继承状态！），并用纯寄存器 NEON 位运算清洗常量块：
+
+```cpp
+// Replace any NaN lanes with 0.0f and clamp magnitude in pure NEON registers (0 stack traffic).
+inline float32x4_t SanitizeVec4Neon(float32x4_t v, float max_abs = 65504.0f) noexcept {
+  const uint32x4_t not_nan = vceqq_f32(v, v);  // IEEE: NaN != NaN -> 0
+  const float32x4_t clean  = vreinterpretq_f32_u32(vandq_u32(vreinterpretq_u32_f32(v), not_nan));
+  const float32x4_t hi     = vdupq_n_f32(max_abs);
+  const float32x4_t lo     = vdupq_n_f32(-max_abs);
+  return vminq_f32(vmaxq_f32(clean, lo), hi);
+}
+```
+
+---
+
+### 二、面向 32 KiB L1D 的数据导向设计（Data-Oriented Design on Switch）
+
+在 PC 上“差不多能跑”的面向对象结构，在 Cortex-A57 的 **32 KiB 2-way L1D** 上往往是灾难。任何每帧遍历 `> 500` 次的循环，必须执行以下四项结构手术：
+
+#### 2.1 冷热字段剥离（AoS → Hot SoA）与紧凑字节对齐
+- **反例**：`struct SceneNode { Mat4 world; Mesh* mesh; Material* mat; std::string debug_name; AABB box; uint64_t flags; ... };`（`sizeof >= 224 B`）。视锥剔除只读 `box`（24 B）和 `flags`（4 B），却被迫每访问一个节点拉入 4 条 64 B Cacheline，**87% 的内存带宽被废字段白吃**！
+- **正例**：将剔除热数据拆为平行连续紧凑数组 `struct alignas(16) CullBoundsHot { float cx, cy, cz, radius_sq; };`（**16 B / 物体，1 条 64 B Cacheline 装 4 个物体！**），4,000 个场景对象总热集仅 **`64 KiB`**（完全驻留 L2，顺序预取命中率 >99%）。
+- **实战对标**：`AC-SWITCH` 将路面属性元数据 `ACSF` 从 `16 B` 压至 `12 B` 并配 4,096 桶紧凑哈希，单此一项不仅省下 **`18.39 MiB`** 物理内存，查询吞吐直接提升 **`2.13×`**。
+
+#### 2.2 宽记录“间接索引排序（Indirect Index Sort）”法则
+- **痛点**：渲染提交前按材质/深度对 `N = 1,000..4,800` 条绘制记录（`sizeof(DrawRecord) = 64..128 B`）做 `std::sort`，`O(N log N)` 次交换每次都在搬运上百字节结构体，把 32 KiB L1D 冲得干干净净。
+- **标准改造（`AC-SWITCH` `track_cache.cpp` 实证）**：
+  1. 先构造 `8 B` 极窄键对 `struct SortProxy { uint32_t sort_key_bits; uint32_t src_index; };`（4,766 条仅 `37.2 KiB`，几乎全装进 L1D！）；
+  2. 对 `SortProxy` 执行排序；
+  3. 最后按排好序的 `src_index` **单趟顺序写出** 目标 `DrawRecord`（同时对非有限距离 NaN / 重叠缓冲保留安全回退）。
+  - **实测收益**：在 4,888 个 Spa 相机检查点 ABBA/BAAB 对照中，选择器中位耗时直接下降 **`-11.23%`**，且 1,039,825 条输出记录逐项 100% 等价！
+
+#### 2.3 剥离非 MMIO `volatile` + 后向循环零指令编译器屏障（`Pass 33` `-6.28 MB` 绝招）
+在翻译器、虚拟机、跨线程共享内存或硬件桥接代码中，很多开发者图省事给所有访存宏加上 `volatile`：
+- **灾难后果**：`volatile` 强迫 GCC/Clang 禁止一切寄存器驻留、公共子表达式消除（CSE）与死存储合并，每读一次变量都生成真实 `ldr`，代码体积暴涨且打爆 L1I！
+- **安全根治方案**：
+  1. **仅对真正的硬件/模拟 MMIO 窗口与跨线程发布标志保留 `volatile` / `std::atomic`**；普通内存读写一律改为非 `volatile` `memcpy(&val, ptr, sizeof(val))`（编译器自动折叠为单条 `ldr`/`str`）；
+  2. 为防止编译器在轮询客体内存的无调用死循环中把读取提升到循环外造成死锁，**仅在后向循环跳转标签（Backward Loop Labels）处插入零机器指令的编译器内存屏障**：
+     ```cpp
+     loop_header_label:
+       asm volatile("" ::: "memory");  // 生成 0 字节机器码，但阻止跨循环边界过度寄存器缓存！
+     ```
+  - **实测战果（`FH1_SWITCH` Pass 33）**：在 44,548 处后向循环标签应用该模式去除 8 个普通访存宏的 `volatile` 后，最终 `.nro` 可执行体积直接从 **`85.26 MB → 78.98 MB`（净缩 `-6.28 MB` 纯机器码！）**，L1I 命中率与帧率同步跃升。
+
+---
+
+### 三、Horizon OS 3 核专属角色拓扑与无锁同步工程（`threading_switch.cpp`）
+
+Horizon OS 的调度器与 Linux CFS **截然不同**：它是**严格按核心绑定的硬抢占式优先级调度器（Preemptive Strict-Priority Scheduler）**！
+- 在同一颗核心上，只要有一个优先级为 `0x24`（数字越小优先级越高）的线程处于 Runnable 状态（哪怕它在空转自旋 `Sleep(0)`！），同核心上优先级为 `0x2C` 的线程就**永远分不到哪怕 1 微秒的 CPU 时间（100% 饿死！）**。
+
+#### 3.1 黄金 3 核线程角色与优先级分配表（拒绝线程乒乓与优先级饿死）
+
+任何重负载 Switch 3D 游戏都应按以下模板规划 Core 0 / Core 1 / Core 2 的亲和性（`svcSetThreadCoreMask`）与优先级（严守安全区间 **`[0x20 .. 0x36]`**，绝不触碰 `0x3B` 最低后台档）：
+
+| 物理核心 | 绑定线程角色 | 推荐 HOS 优先级 | 工程理由与防饿死设计 |
+| --- | --- | --- | --- |
+| **Core 1（主模拟专核）** | **游戏主循环 / 物理与世界模拟线程（Main / Simulation）** | **`0x26`（38）** | 独占一整颗 A57 跑最重的确定性帧步与游戏状态机，免受音频脉冲和后台流式解压抢占，L1I/L1D 热度最高 |
+| **Core 2（图形提交专核）** | **GPU 命令录制 / 驱动提交线程（GPU Commands / Submission）** | **`0x24`（36，最高应用档）** | 一旦有新帧命令就绪立即以最高优抢占录制并推入 `dkQueueSubmitCommands`，完活后立刻阻塞在**无锁 Horizon Futex** 上让出核心，确保 GPU 永不断粮 |
+| **Core 0（多工协同核）** | ① **音频 DSP 混音泵（FMOD / `audout`）**<br>② **渲染准备 / 裁剪工作器（Render / Cull）**<br>③ **辅助物理 / 粒子工作器**<br>④ **异步资产 / 碰撞流式加载与日志落盘** | ① **`0x28`（40）**<br>② **`0x2A`（42）**<br>③ **`0x2C`（44，默认）**<br>④ **`0x32`（50，后台）** | 音频每 5 ms 仅短暂唤醒几百微秒混音即睡，不会饿死 `0x2A` 渲染准备；而耗时长达几十毫秒的 SD 卡读取与 LZ4/PNG/碰撞块构建被压在 `0x32`，**只在音频与渲染空闲缝隙偷跑，实机零卡顿！** |
+
+> **关键警告**：若你的引擎采用“单线程直解直录”（如 `Pass 31` `gpu_record_thread=0`），则 Core 1 跑主模拟、Core 2 跑渲染录制+提交、Core 0 跑音频+异步流送，3 颗核心恰好 1:1 满载零切换！
+
+#### 3.2 四项零分配、零系统调用浪费的 Horizon 同步原语改造
+
+1. **直接采用 Horizon 内核地址仲裁 Futex（`svcWaitForAddress` / `svcSignalToAddress`）替代重型 `pthread_cond_t`**：
+   ```cpp
+   #include <switch.h>
+   #include <atomic>
+
+   class HorizonFutexSignal {
+    public:
+     void Wait(uint32_t expected_val, int64_t timeout_ns = -1) noexcept {
+       waiters_.fetch_add(1u, std::memory_order_relaxed);
+       // Kernel atomically checks (*addr == expected_val) before sleeping!
+       svcWaitForAddress(reinterpret_cast<int32_t*>(&state_),
+                         ArbitrationType_WaitIfEqual,
+                         static_cast<int32_t>(expected_val), timeout_ns);
+       waiters_.fetch_sub(1u, std::memory_order_relaxed);
+     }
+
+     void PublishAndWakeOne(uint32_t new_val) noexcept {
+       state_.store(new_val, std::memory_order_seq_cst);
+       // Dekker Waiter Guard: skip kernel SVC entirely when nobody is sleeping!
+       if (waiters_.load(std::memory_order_seq_cst) > 0u) {
+         svcSignalToAddress(reinterpret_cast<int32_t*>(&state_),
+                            SignalType_Signal, 0, 1);
+       }
+     }
+
+    private:
+     alignas(4) std::atomic<uint32_t> state_{0};
+     std::atomic<uint32_t> waiters_{0};
+   };
+   ```
+   - **收益**：在高频生产者→消费者命令流（如每帧数千次 GPU 写指针推进）中，99% 情况下消费者醒着在干活，`waiters_ == 0` 直接**省掉 99% 的内核 `SVC` 陷入与互斥锁加解锁**！
+
+2. **消灭多对象等待（`WaitMultiple` / `WaitAll`）中的 `dynamic_cast` 与堆分配**：
+   - 跨平台抽象层常写 `std::vector<Cond*> list; for (auto* h : handles) if (auto* c = dynamic_cast<Cond*>(h)) ...`。在每秒调用上万次的同步热路径上，RTTI 类型树遍历 + `malloc/free` 直接吃掉 3%–5% CPU！
+   - **范式**：在基类声明零成本虚函数 `virtual SwitchConditionBase* switch_condition_ptr() noexcept { return nullptr; }`，并用栈上定长缓冲 `SwitchConditionBase* stack_buf[16]` 承接 `count <= 16` 的等待列表（零 `malloc`、零 RTTI）。
+
+3. **精准微秒定时：`SleepUntil` 睡眠+短自旋混合补偿（消除 OS 唤醒量子抖动）**：
+   - `svcSleepThread(ns)` 受内核定时器唤醒延迟影响，通常存在 **`30–120 µs` 的过睡抖动（oversleep）**。对于 60 FPS 呈现限帧器或 `59.94 Hz` 街机帧同步：
+   ```cpp
+   inline void PreciseSleepUntil(std::chrono::steady_clock::time_point deadline,
+                                 std::chrono::microseconds spin_guard = std::chrono::microseconds(40)) noexcept {
+     using Clock = std::chrono::steady_clock;
+     const auto wake_early = deadline - spin_guard;
+     const auto now = Clock::now();
+     if (now < wake_early) {
+       const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(wake_early - now).count();
+       if (ns > 0) svcSleepThread(static_cast<s64>(ns));
+     }
+     while (Clock::now() < deadline) {
+       asm volatile("yield" ::: "memory");
+     }
+   }
+   ```
+
+4. **消灭高频时间换算中的每次 `GCD` 约分**：
+   - Switch 硬件计数器 `armGetSystemTick()` 固定运行在 **`19.2 MHz`（`19,200,000 ticks/s`）**。转纳秒直接用预约分整数乘除 `ticks * 125ULL / 2400ULL`（或拆商余 `(ticks / 19200000ULL) * 1000000000ULL + ((ticks % 19200000ULL) * 125ULL) / 2400ULL` 永不 64-bit 溢出），切勿在每次查询时间戳时重跑欧几里得最大公约数！
+
+
+---
+
+<a id="chapter-22"></a>
+
+## 第 22 章：22 · Maxwell 着色器编译器（`uam`/`nv50_ir`）深度减压、GPR 悬崖跨越与原生 720p 帧图带宽手术
+
+## 22 · Maxwell 着色器编译器（`uam`/`nv50_ir`）深度减压、GPR 悬崖跨越与原生 720p 帧图带宽手术
+
+在 Tegra X1（GM20B）上把一款重度 3D 游戏从 `11–22 FPS` 推上 **原生 `1280×720` 稳锁 58–60 FPS**，靠的绝不是笼统的“删特效”，而是两把外科手术刀：
+1. **向离线着色器编译器（`uam` 背后的 Mesa `nv50_ir` Nouveau IR）喂它最擅长优化的 GLSL AST 结构**——消除无环 `switch` 状态机外骨骼、剥离 `invariant`、静态折叠无符号纹理与死 Gamma 分支、拆出 `PS_EarlyZ` 与 `PS_DepthAlpha` 变体，让主材质和后处理成批跨越 **64-GPR 与 32-GPR 占用率断崖**；
+2. **对每帧渲染图（Frame-Graph）做逐 Pass 带宽审计**——精准开启按通道智能 `TiledCache`、将自动曝光与后视镜降为 30 Hz 隔帧复用、砍掉无人读取的死深度/死速度解析，每帧立省 **`100–140 MB` LPDDR4 流量**！
+
+本手册完整公开这套已在 `21,982` 个 `.dksh` 变体（100% 零编译失败）上实证通过的 **编译器重写源码与帧图手术规范**。
+
+---
+
+### 一、深入 `uam` (`nv50_ir`) 内部：为什么你的 GLSL 会炸出 70–200 个 GPR？
+
+`devkitPro` 的 `uam`（以及 Switch Mesa GL/NVK 运行时编译器）底层均使用 Nouveau 的 `nv50_ir` 后端将 TGSI/NIR 编译为 GM20B Maxwell SASS 机器码。实测反汇编揭示了 `nv50_ir` 寄存器分配器的 **五大软肋与精准破解法**：
+
+#### 1.1 软肋 1：合成 `for(;;) { switch(_pc) { ... } }` 状态机锁死跨块寄存器生命周期
+- **病因**：当着色器由字节码转译器（如 SPIRV-Cross、HLSL2GLSL、DXBC/Xenos 转译器）产出，或手写了复杂状态分发时，外层常包裹 `for (;;) { switch (_state) { case 0: ... _state = 1; break; case 1: ... return; } }`。虽然逻辑上根本没有后向边（纯粹从 `case 0` 顺序走到末尾），但 `nv50_ir` 会把外层 `for(;;)` 当成真循环，被迫假定所有 `xe_var_registers[]` 局部数组或跨块临时变量在整个循环回边上全部存活（Live-Through），导致寄存器分配直接爆上 `68–90 GPR`！
+- **手术方案（`FlattenAcyclicSwitchStateMachine()`，Pass 37 实证）**：
+  1. 在离线 GLSL 后处理阶段，解析 `for (;;)` 内唯一的顶层 `switch (_pc)`；
+  2. 构建 `case A -> case B` 有向转移图；**严格验证转移图为 DAG（无任何 `target <= current` 后向回边）**（若真含循环回边则安全放弃不触碰）；
+  3. 按拓扑序将无环 `case` 线性展平为普通顺序结构化 `if` 块，彻底拆除外部伪 `for(;;)` 循环壳！
+- **实测战果**：全语料库 `>64 GPR` 低占用着色器数量**暴降 57%–94%**（VS `44 → 18`、`PS_EZ_Uns` `36 → 12`、`PS_DA` `31 → 2`，总 `.dkpk` 包体从 `123.82 MB` 缩至 **`119.16 MB` [-4.66 MB]**）；代表主车漆着色器 `car_paint_uber` 从 **`73 → 56 GPR`（越过 64-GPR 悬崖，并发度翻倍 2×！）**，其深度 Alpha 变体更是从 **`73 → 28 GPR`（4× 并发度！）**。
+
+---
+
+#### 1.2 软肋 2：输出变量带 `invariant` 彻底废掉整个片元着色器的 `FFMA` 融合
+- **病因**：许多跨平台着色器生成器默认给 `layout(location = 0) invariant out vec4 out_color;` 加上 `invariant`。在 `nv50_ir` 中，一旦输出标为 `invariant`，编译器为保证严格位级顺序，**禁止对通向该输出的整条算术依赖链执行 `FMUL + FADD → FFMA` 乘加融合与代数化简**！
+- **手术方案**：在片元着色器（Fragment Shader）中**一律剥离输出变量的 `invariant` 修饰符**（仅在确实需要多 Pass Z-prepass 深度严格一致的顶点着色器 `gl_Position` 上按需保留 `invariant`）。
+- **实测战果**：不改一行算法，全库片元着色器 SASS 指令字节数普遍缩减 **`11% – 14%`**，平均释放 `2–5` 个 GPR。
+
+---
+
+#### 1.3 软肋 3：同时挂起 16 次纹理采样（Texture Fetch Hoisting 过度并发）压爆寄存器堆
+- **病因**：在 `4×4` 降采样、SSAO、高斯模糊或多抽头滤波着色器中，若先连续写 16 行 `vec4 s0 = texture(...); vec4 s1 = texture(...); ... vec4 s15 = texture(...);` 再统一求和，编译器会把 16 个 `vec4`（**`16 × 4 = 64` 个 32-bit 标量寄存器！**）同时保持活跃以期一次性隐藏纹理延迟——直接把单个简单降采样 PS 顶到 **`68 GPR` / `18.7 KB` SASS（仅 37.5% 占用率）**，得不偿失！
+- **手术方案（分批增量累加 Incremental 4-Tap Accumulation）**：将 16 次采样按 `2×2`（每次最多 2–4 个在途 `vec4`）分 4 组立即累加进单个累加寄存器 `acc`（同时用乘以倒数常量替代循环内 32 次 IEEE 浮点除法）：
+  ```glsl
+  // ❌ 反例：16 个 vec4 同时存活 -> 68 GPR (18.7 KB SASS)，SMM 并发度掉到 6 warps！
+  // ✅ 正例：4 组 4-tap 增量累加 -> 21 GPR (2.8 KB SASS，-84% 指令，4× 满配并发度！)
+  vec3 acc_sq = vec3(0.0);
+  for (int row = 0; row < 4; ++row) {
+      vec3 c0 = textureLodOffset(u_hdr_tex, base_uv, 0.0, ivec2(0, row)).rgb;
+      vec3 c1 = textureLodOffset(u_hdr_tex, base_uv, 0.0, ivec2(1, row)).rgb;
+      vec3 c2 = textureLodOffset(u_hdr_tex, base_uv, 0.0, ivec2(2, row)).rgb;
+      vec3 c3 = textureLodOffset(u_hdr_tex, base_uv, 0.0, ivec2(3, row)).rgb;
+      acc_sq += c0 * c0 + c1 * c1 + c2 * c2 + c3 * c3;
+  }
+  fragColor = vec4(sqrt(acc_sq * 0.0625), 1.0);
+  ```
+
+---
+
+#### 1.4 软肋 4：一句隐藏的未触发 `discard` 废掉全屏硬件 `Early-Z` 与 `ZCULL`
+- **病因**：许多通用材质 Uber-Shader 末尾写着 `if (u_alpha_test_enable != 0 && alpha < u_alpha_ref) discard;`。即便场上 90% 的不透明车身、路面、建筑在绘制时 `u_alpha_test_enable == 0`，只要机器码里存在一条 `KIL` 指令，`.dksh` 头部就会置位 **`KILLS_PIXELS = 1`**，**强制 GM20B 硬件关闭该 Draw 的 Early-Z 与 ZCULL 粗粒度深度拒绝**——哪怕物体完全被前面的墙挡住，GPU 也必须先把整套昂贵的 PBR 光照和立方体反射算完，到最后才发现深度被挡！
+- **手术方案（多路静态变体特化，零运行时猜想风险）**：对同一份源片元着色器离线生成 4 路紧凑变体，运行期 `IssueDraw` 按当前管线状态 `O(1)` 挑选：
+
+| 离线变体槽位 | 生成变换规则（Verbatim 逻辑） | 运行时启用条件 | 硬件级巨大收益 |
+| --- | --- | --- | --- |
+| **`PS_Std`** | 原始完整版（保 `discard`、有符号纹理与 Gamma 尾声） | 开启了 Alpha-Test 且绑定了有符号纹理（如 `SNORM` 法线）或软 Gamma RT | 100% 保底兼容 |
+| **`PS_EarlyZ`** | 移除所有 `discard;` 分支（`KILLS_PIXELS == 0`） | 当前管线寄存器 `alpha_test_enable == false`（且无显式 `texkill`） | **重新解锁硬件 Early-Z + ZCULL！实机单此一项帧率从 `11–13 → 23–25 FPS` 翻倍！** |
+| **`PS_EarlyZ_Uns`** | 在 `PS_EarlyZ` 基础上，将所有 `texture_swizzled_signs` 折叠为常量 `0u`，并将软件 Gamma 标志折叠为 `false` | `alpha_test == false` 且当前绑定纹理全为无符号（含硬件 `_sRGB`）且 `!any_rt_gamma` | `nv50_ir` 死代码消除整片符号分支与分段线性 Gamma，**SASS 缩 16%–22%，大批主材质直接跌进 `<=32 GPR`！** |
+| **`PS_DepthAlpha` (`PS_DA`)** | 将 `layout(location=0..3) out vec4 color` 降级为普通未导出全局变量 `vec4 dead_color;`，仅保留 `discard;` | Z-Prepass 或阴影贴图（`color_mask == 0`）绘制树叶/铁丝网等镂空投射体 | **`nv50_ir` 自动砍光 100% 光照/法线/反射贴图采样！树叶阴影 PS 从 `73 → 8–28 GPR`！** |
+
+##### 附：`PS_DepthAlpha` 核心源码模板（直接喂给 `uam` 自动触发全量 DCE）
+```cpp
+std::string MakeDepthAlphaGlsl(std::string glsl) {
+  bool stripped_any = false;
+  for (int rt = 0; rt < 4; ++rt) {
+    // 变成非 out 普通变量后，所有只服务于 RGB 颜色的纹理采样与光照运算在 SSA DCE 阶段被连根拔除，
+    // 唯独决定 alpha < ref -> discard; 的那 1 张透明贴图采样被 100% 精确保留！
+    const std::string to = "vec4 xe_dead_rt_" + std::to_string(rt) + ";";
+    const std::string from =
+        "layout(location = " + std::to_string(rt) + ") out vec4 xe_out_fragment_data_" +
+        std::to_string(rt) + ";";
+    if (glsl.find(from) != std::string::npos) {
+      ReplaceAll(glsl, from, to);
+      stripped_any = true;
+    }
+  }
+  return (stripped_any && glsl.find("discard;") != std::string::npos) ? glsl : std::string{};
+}
+```
+
+---
+
+#### 1.5 软肋 5：泛用几何着色器（Geometry Shader）按最大 `16` 个 `vec4` 插值量分配 `209 GPR`
+- **病因**：当用内置 GS 模拟点精灵（Point Sprite）或矩形列表（`kRectangleList` 全屏后处理四边形！）时，若只写一个固定转发 `vec4 v_attr[16]` 的通用 GS，每次画只有 1–2 个 UV 插值量的全屏后处理，GM20B 都要跑一个 **`209 GPR`（占用率跌至 12.5% 冰点！）** 的怪兽 GS！
+- **手术方案**：按当前绑定 VS 实际导出的 `interpolator_count` 分级预编译 **5 档紧凑内置 GS**（`N = 1, 2, 4, 8, 16`）。全屏后处理全部命中 `N=1` 或 `N=2` 档，GPR 从 **`209 → 18–29 GPR`**，`post+ui` GPU 耗时当场从 **`10.89 ms → 6.63 ms`（`-39.1%`）**！
+
+---
+
+### 二、原生 `1280×720` 帧图（Frame-Graph）七大带宽外科手术
+
+当着色器已经瘦身完毕，下一步是用 `DkCounter_Timestamp` 和 RenderTarget 绑定审计把每一帧里**“画了没人看、每帧重算人眼根本分辨不出、或反复把 720p 图刷回 LPDDR4”**的无效带宽全部切除。
+
+#### 手术 1：按通道智能选择性开启 Maxwell 硬件 `TiledCache`（反转早期“全局禁用”旧结论！）
+
+- **硬件原理**：GM20B 支持硬件 Tile-Based Caching（典型 `128×64` 像素分块），将同一 RenderTarget 上的多次连续几何绘制与 Alpha 混合留存在片上高速缓存内，大幅减少对 LPDDR4 Color/Depth 缓冲的往返读写。
+- **为什么“全局无脑开启”必亏 `+2.0–3.5 ms`？**
+  因为一帧之中除了主 3D 场景（300–800 draws），还有 **4–6 个阴影级联 Pass** 和 **15–20 个单四边形（1-Quad）全屏后处理 Pass**！对只画 1 个全屏三角形/矩形的后处理开 `TiledCache`，不仅 `0` 复用收益，每次切换 RT 还会强迫 GPU 执行昂贵的 `TiledCacheFlush`（每帧 22–26 次冲刷直接倒贴 3 ms）！
+- **黄金按通道选择状态机（`Smart Selective TiledCache`，Pass 37 实证纯正收益）**：
+
+```cpp
+inline bool ShouldEnableMaxwellTiledCacheForPass(
+    bool is_color_bound, uint32_t rt_width, uint32_t rt_height,
+    bool is_shadow_depth_only, bool is_single_quad_post_pass) noexcept {
+  // 1. 纯深度阴影贴图与单四边形后处理（1 draw = 1 write per pixel）：绝对关闭（0 次无效 Flush！）
+  if (is_shadow_depth_only || is_single_quad_post_pass || !is_color_bound) {
+    return false;
+  }
+  // 2. 仅对大尺寸多笔绘制的主 3D 场景（如 1280x720 / 960x540 Color+Depth）及多笔 UI 合成层开启！
+  return (rt_width >= 640u && rt_height >= 360u);
+}
+
+// 绑定新 RT 时仅在布尔状态发生翻转时发射命令，杜绝冗余 Flush：
+void ApplySelectiveTiledCache(DkCmdBuf cmdbuf, bool want_tiled_cache, bool& cur_state) {
+  if (want_tiled_cache == cur_state) return;
+  if (want_tiled_cache) {
+    dkCmdBufTiledCacheOp(cmdbuf, DkTiledCacheOp_Enable);
+    // 128x64 在 Tegra X1 720p HDR+Depth 下兼顾片上容量与分桶开销
+    dkCmdBufSetTileSize(cmdbuf, 128, 64);
+  } else {
+    dkCmdBufTiledCacheOp(cmdbuf, DkTiledCacheOp_Flush);
+    dkCmdBufTiledCacheOp(cmdbuf, DkTiledCacheOp_Disable);
+  }
+  cur_state = want_tiled_cache;
+}
+```
+
+---
+
+#### 手术 2：次级低频感知通道的 **30 Hz 隔帧时间复用（Temporal Sub-Rate Elision）**
+
+在 60 FPS（`16.67 ms/帧`）下，有两类通道每帧重算纯属浪费，改成 **偶数帧更新、奇数帧直接复用上一帧已解析纹理（30 Hz = `33.3 ms` 更新周期）** 人眼完全零感知、零闪烁：
+
+1. **自动曝光亮度金字塔（Auto-Exposure Luminance Pyramid，30 Hz）**：
+   - 环境光适应本身就带有 `0.5–2.0 秒` 的指数平滑时间常数（Temporal Adaptation），`16.6 ms` 与 `33.3 ms` 采样间隔在数学积分上几乎不可区分；
+   - 奇数帧跳过 `320×192 → 64×32 → 32×32 → 1×1` 整条 4 级降采样链，**每奇数帧直接省掉 4 次 RT 切换 + 2 次昂贵的 `DkBarrier_Full` 全局管线停顿**！（注意：跳过曝光金字塔时，仍需保持对下游死辉光跳过的正常状态布防）。
+2. **驾驶舱车内后视镜 / 远景静态环境立方体（Cockpit Mirror & Env Cubemap，30 Hz）**：
+   - 车内小后视镜（如 `384×128 2× MSAA`）在 720p 屏幕上仅占不到 4% 面积，却要完整重跑一遍场景遍历（`pass == 11`）、数百笔 Draw 和一次 MSAA Resolve！
+   - 奇数帧在 CPU 裁剪入口（`PlanCull`）、`IssueDraw` 与 `PerformCopyResolve` 三处同步拦截，**保留偶帧已解析好的后视镜纹理原位不动**，实测 0 闪烁，单帧直省数百次 Draw 提交与整趟 MSAA 解析！
+
+---
+
+#### 手术 3：切除“死 Resolve / 死缓冲区”（Dead Buffer & Resolve Elision）
+
+跨平台引擎或主机移植作品中，常常无条件产出某些仅在特定高配特效开启时才会被下游读取的中间缓冲：
+- **死 `1280×720` 场景深度解析（`-3.68 MB / 帧`）**：当景深（DoF）、SSAO 或软粒子在掌机性能档关闭时，主场景结束后的 `1280×720` 深度拷贝解析产出的纹理在整帧后续 Pass 中 **0 次被绑定采样**——追踪引用计数确认无人消费后直接跳过，每帧白捡 `3.68 MB` 带宽与一次全屏光栅拷贝！
+- **死 `640×360` 速度缓冲（Velocity Buffer）与零速度动态模糊采样（`-85–90 MB / 帧`）**：当动态模糊关闭时，既要在 RT 层直接跳过速度缓冲生成 Pass，又要在最终合成着色器（`FinalComposite`）里用 Warp 一致分支（`if (vel_scale == 0.0 || abs(v.x)+abs(v.y) < 1e-6)`）跳过 7 次全屏 HDR 采样中的 6 次偏移采样，直接复用中心像素！
+- **全 16 阶死辉光与眩光模糊跳过**：当轻量化预设关闭重度泛光时，一次性跳过完整 16 阶辉光/眩光历史模糊金字塔，并在合成着色器内通过系统常量位跳过辉光纹理采样（省 184 万次纹素拉取/帧）。
+
+---
+
+#### 手术 4：阴影图集四象限聚合（`4 × 520×520 → 1024×1024`）与单趟全屏 Untile 解析
+- **阴影图集聚合**：将分散的多个 `512×512`/`520×520` 级联阴影表面聚合到同一张 `1024×1024` 深度图集的四个象限内，通过 `Viewport + Scissor` 切换级联而非反复解绑/重绑 `DkImage` 触发深度缓存冲刷，同时消除边缘采样越界杂纹。
+- **单趟全屏解析（Single-Pass Fullscreen Resolve）**：面对原主机为迁就小容量片上 EDRAM（如 10 MB EDRAM 分 3 条横向 Tile 带）而拆出的 3 次分带拷贝命令，当 Switch 端已在单张完整 `1280×720` `DkImage` 中一次画完整个场景时，在 Tile 0 解析时一步到位输出完整 `1280×720`，并在 Tile 1 / Tile 2 解析入口 `O(1)` 识别跳过（注意对 `540p/630p` 做 8 像素粒度向上对齐校验 `AlignUp(h, 8)`），**每帧立减 4 次全宽解析、4 次 RT 绑定与 8 道管线屏障**！
+
+---
+
+#### 手术 5：不透明全屏覆写通道的 `ClearColorFloat → DiscardColor` 升级（附 LDR 白屏红线！）
+- 当某张 RT 上挂着延迟清屏请求（`pending_clear == true`），但紧接着的第一笔 Draw 被静态证实为**100% 覆盖整个 Scissor 区域的不透明全屏后处理四边形**（`blend == off`、`color_mask == RGBA`、无 `discard`）时，先画一遍清屏再画全屏四边形纯属双倍浪费！
+- 此时将 `dkCmdBufClearColorFloat` 替换为 **`dkCmdBufDiscardColor(cmdbuf, slot)`**（仅在元数据层宣布旧内容作废，0 内存写入！）。
+- **⚠️ 实机血泪红线**：**仅允许对开启了 `HwCompression` 的 HDR / 中间浮点 RT 或深度缓冲发射 `DiscardColor`；严禁对未开启 `HwCompression` 的最终 LDR `RGB10A2_Unorm` 交换链/前缓冲无条件发射 `dkCmdBufDiscardColor(0)`**（实机曾因 `0x800003DE` 导致 ROP 与纹理缓存失步，触发 100% 全屏纯白无 HUD 闪屏！）。
+
+---
+
+#### 手术 6：`CpuUncached | GpuUncached` 4 KiB 直通 DRAM 自动曝光读回（零帧中 L2 冲刷）
+- 自动曝光每帧只需读回 `<= 32×32`（`≤ 4 KiB`）的极小亮度缩略图。若将其放在 `GpuCached` 内存中，为了让 CPU 读到最新值，必须在帧中插入 `DkBarrier_Full` 强行把整个 `256 KiB` GPU L2 冲刷回 DRAM，连累所有正在渲染的 3D 纹理！
+- **解法**：为这 `4 KiB × 2` 帧槽单独创建一个标志为 **`DkMemBlockFlags_CpuUncached | DkMemBlockFlags_GpuUncached`** 的极小 `DkMemBlock`。Maxwell Copy 引擎写该目标时直接穿透到 DRAM，等上一帧自然 `dkFenceWait` 结束后，CPU 无需任何帧中 `L2Cache` 全局屏障即可在 `0.014 ms` 内直接读走亮度统计值！
+
+---
+
+#### 手术 7：原生 1:1 `texelFetch` 呈现快路径（`SwapBlit` 零双线性滤波损耗）
+- 当游戏内部渲染分辨率已经是原生 `1280×720`（掌机）且未开启呈现端 FXAA 时，最终上屏 `SwapBlit` 着色器严禁再走带浮点 UV 乘加与 4 纹素混合的双线性 `texture(u_src, uv)`，而是直接分支进 **`texelFetch(u_src, ivec2(gl_FragCoord.xy), 0)`** 整数坐标 1:1 单纹素直取（同步完成 Gamma LUT 查表），既省 75% 滤波采样带宽，又杜绝任何半像素偏移糊边！
+
+
+---
+
+### 三、生产级完整源码：无环 `for(;;) switch` 状态机线性展平器与 `.dksh` GPR 断崖普查脚本
+
+为了让任何采用 SPIRV-Cross、HLSL2GLSL 或字节码转译器的 Switch 项目都能直接复现 **“`>64 GPR` 重型着色器减少 57%–94%”** 的编译器红利，下面给出完整无依赖的 **C++17 DAG 状态机展平实现** 与 **Python 离线 `.dksh` GPR 断崖审计器**。
+
+#### 3.1 `FlattenAcyclicSwitchStateMachine` 完整安全实现（C++17，含回边与逃逸死锁拒绝）
+
+```cpp
+#include <algorithm>
+#include <cstdint>
+#include <map>
+#include <set>
+#include <string>
+#include <vector>
+
+struct SwitchCaseBlock {
+  int32_t label_id = -1;
+  std::string body;               // 不含末尾 `_pc = NEXT; break;` 的纯语句体
+  std::vector<int32_t> targets;   // 该 case 内所有 `_pc = X;` 可能跳往的目标状态
+  bool has_terminal_exit = false; // 是否以 return / discard / 跳出外层循环结束
+};
+
+// 安全判定：仅当状态转移图 100% 为有向无环图（DAG，按出现顺序严格单调前向 target_idx > cur_idx）时才展平；
+// 只要存在哪怕 1 条后向回边（真循环）或未知动态状态赋值，立即原样返回 false 绝不破坏语义！
+inline bool VerifyStrictlyForwardDag(const std::vector<SwitchCaseBlock>& cases) {
+  if (cases.size() < 2) return false;
+  std::map<int32_t, size_t> label_to_order;
+  for (size_t i = 0; i < cases.size(); ++i) {
+    if (!label_to_order.emplace(cases[i].label_id, i).second) {
+      return false; // 重复 case 标签，放弃
+    }
+  }
+  for (size_t i = 0; i < cases.size(); ++i) {
+    for (int32_t tgt : cases[i].targets) {
+      auto it = label_to_order.find(tgt);
+      if (it == label_to_order.end() || it->second <= i) {
+        return false; // 发现后向边（真循环）或外部未知状态，安全退出！
+      }
+    }
+  }
+  return true;
+}
+
+// 将验证通过的 DAG 状态机线性输出为顺序结构化 `if (_pc == LABEL) { ... }` 序列：
+// 拆除伪 `for (;;)` 外壳后，uam / nv50_ir 的 SSA 活跃区间分析器即可在每个基本块结束处立即回收死临时寄存器！
+inline std::string EmitFlattenedDagGlsl(int32_t entry_label,
+                                        const std::string& pc_var,
+                                        const std::vector<SwitchCaseBlock>& cases) {
+  std::string out;
+  out.reserve(cases.size() * 256);
+  out += "    int " + pc_var + " = " + std::to_string(entry_label) + ";\n";
+  for (size_t i = 0; i < cases.size(); ++i) {
+    const auto& c = cases[i];
+    if (i == 0 && c.label_id == entry_label) {
+      out += "    {\n" + c.body + "    }\n";
+    } else {
+      out += "    if (" + pc_var + " == " + std::to_string(c.label_id) + ")\n    {\n";
+      out += c.body;
+      out += "    }\n";
+    }
+  }
+  return out;
+}
+```
+
+#### 3.2 离线 `.dksh` 全库 GPR 占用断崖与 `KILLS_PIXELS` 自动审计脚本（Python 3）
+
+每次调整 GLSL 生成器或材质宏后，直接对输出目录运行以下脚本，3 秒打出全库 `<=32 / <=64 / >64 GPR` 分布对比表，精准锁定最该动刀的 Top-20 寄存器大户：
+
+```python
+#!/usr/bin/env python3
+"""Audit compiled Maxwell .dksh shaders for GPR occupancy cliffs & KILLS_PIXELS."""
+import struct
+import sys
+from pathlib import Path
+
+DKSH_MAGIC = 0x48534B44  # "DKSH" little-endian
+
+def classify_occupancy(gprs: int) -> str:
+    if gprs <= 32:
+        return "TIER_1_GOLD (<=32 GPR, 100% / 16+ warps)"
+    if gprs <= 64:
+        return "TIER_2_OK   (33..64 GPR, 50%..75%)"
+    if gprs <= 128:
+        return "TIER_3_WARN (65..128 GPR, 25%..37.5%)"
+    return "TIER_4_CLIFF(129..255 GPR, 12.5% CRITICAL!)"
+
+def audit_dksh_dir(root: Path) -> None:
+    buckets = {}
+    heavy = []
+    for p in sorted(root.rglob("*.dksh")):
+        data = p.read_bytes()
+        if len(data) < 64:
+            continue
+        magic, hdr_sz, ctrl_sz, code_sz, num_prog = struct.unpack_from("<5I", data, 0)
+        if magic != DKSH_MAGIC or num_prog == 0:
+            continue
+        # DkshProgramHeader sits at ctrl_sz offset range; num_gprs is stored at +0x14 in standard DkshProgramHeader
+        prog_off = hdr_sz
+        if prog_off + 32 > len(data):
+            continue
+        prog_type, _, _, code_off, code_end, num_gprs = struct.unpack_from("<6I", data, prog_off)
+        tier = classify_occupancy(num_gprs)
+        buckets[tier] = buckets.get(tier, 0) + 1
+        heavy.append((num_gprs, code_sz, prog_type, p.name))
+
+    print(f"=== Maxwell .dksh Occupancy Census ({len(heavy)} shaders) ===")
+    for k in sorted(buckets):
+        print(f"  {k:45s}: {buckets[k]:6d}")
+    print("\n=== Top-15 Highest-GPR Shaders (Prime Optimization Targets) ===")
+    for gprs, csz, ptype, name in sorted(heavy, reverse=True)[:15]:
+        print(f"  GPR={gprs:3d} | code={csz:6d} B | stage={ptype} | {name}")
+
+if __name__ == "__main__":
+    audit_dksh_dir(Path(sys.argv[1]) if len(sys.argv) > 1 else Path("."))
+```
+
+
+---
+
+<a id="chapter-23"></a>
+
+## 第 23 章：23 · Switch 显存子分配器（`Deko3dSlabPool`）、纹理压缩/缓存架构与零卡顿流式加载工程
+
+## 23 · Switch 显存子分配器（`Deko3dSlabPool`）、纹理压缩/缓存架构与零卡顿流式加载工程
+
+在 Nintendo Switch 上，**显存与系统内存物理合一（Unified Memory，应用可用上限仅 `~3.2 GiB`）**，且底层 NVIDIA 驱动（`nvdrv`）对内核内存映射块（`DkMemBlock` / `nvMapCreate`）有着桌面显卡完全不存在的两道生死枷锁：
+1. **句柄数量上限与系统调用高昂单价**：每次调用 `dkMemBlockCreate` 都要陷入 `nvdrv` 执行 `nvMapCreate` + GPU SMMU 页表映射，单次耗时高达 **`~1.5 – 2.2 ms`**，且全进程累计数千个句柄（实测 `~2,048` 附近）就会直接触发分配失败闪退！
+2. **在途帧（In-Flight Frame）异步覆写撕裂**：CPU 录制第 $N$ 帧时，GPU 正在异步读取第 $N-1$ 帧的上传缓冲和动态纹理；一旦环形上传池在**同一帧内回绕（Wrap-around）**或提前释放了尚未过 Fence 的纹理，真机立刻爆出花屏、顶点飞天或 GPU Page Fault！
+
+本手册给出可直接用于任何 `deko3d` / Vulkan / 自研引擎的 **生产级三池物理隔离 `Deko3dSlabPool` 架构、2-Way 组相联纹理描述符缓存、Tegra X1 纹理压缩与 `OneGob` 对齐矩阵，以及零卡顿流式预算管线**。
+
+---
+
+### 一、生产级三池隔离显存子分配器：`Deko3dSlabPool` 完整架构
+
+绝不能把 CPU 高频写入的常量/动态顶点、GPU 可执行着色器机器码、以及 GPU 块线性（Block-Linear）纹理混在同一个 `DkMemBlock` 里（缓存一致性属性互斥！）。标准生产架构必须按硬件访存属性切分为 **三大物理隔离池**：
+
+| 子池名称 | `DkMemBlockFlags` 精确组合 | 推荐单块粒度 | 分配与回收策略 | 核心红线 |
+| --- | --- | --- | --- | --- |
+| **1. `UploadRing`（帧流式上传环 + 溢出链）** | `CpuUncached \| GpuCached` | `16 – 64 MiB`（按 `kFramesInFlight=2` 等分切片） | 每帧槽独占固定区间 `[slice_begin, slice_end)` 线性指针推进；**超额时动态挂接 `4 MiB` 临时溢出块，等该帧槽 Fence 完成后整槽回收** | **严禁在同一帧内回绕 `cursor = begin`！** 提交前必发 `dsb st` |
+| **2. `ShaderCodeHeap`（着色器可执行堆）** | `CpuUncached \| GpuCached \| Code` | `16 – 64 MiB`（或按离线 `.dkpk` 精确尺寸一次性建块） | 线性 Bump 分配；每个 `.dksh` 满足 `0x100` 对齐，且**整个 Heap 末尾永久留空 `DK_SHADER_CODE_UNUSABLE_SIZE (0x400)`** | 缺 `0x400` 尾保护区会导致 Maxwell 指令预取器越界触发 SMMU 故障或 `0x1759` 拒绝 |
+| **3. `ImageSlabPool`（纹理与 RT 块线性池）** | `GpuCached \| Image` | `16 – 32 MiB / Slab`（按需惰性增长至 `max_slabs`） | **Best-Fit 空闲链表复用** → 现有 Slab Bump 分配 → 惰性新建 Slab；销毁纹理走 **`FreeImageDeferred(frame_slot)` 延迟回收 + 相邻空闲跨度自动合并（Coalescing）** | 对齐至少 `0x100`（依 `DkImageLayout` 要求）；严禁未过 Fence 立即释放重用 |
+
+#### 核心生产代码实现（源自 `deko3d_slab_pool.cpp`，含防碎片合并与帧内零回绕溢出保护）
+
+```cpp
+struct FreeSpan {
+  uint32_t offset;
+  uint32_t size;
+};
+
+struct ImageSlab {
+  DkMemBlock mem = nullptr;
+  uint32_t   size = 0;
+  uint32_t   bump = 0;
+  std::vector<FreeSpan> free_list;
+};
+
+// 1. 延迟安全回收：纹理销毁时绝不立即归还 free_list，而是投入当前在途帧槽队列，
+//    等到下一轮该帧槽的 dkFenceWait 确认 GPU 已彻底读完后，再批量归还并合并相邻块！
+void FreeImageLocked(ImageSlab& slab, uint32_t offset, uint32_t size) {
+  slab.free_list.push_back(FreeSpan{offset, size});
+  std::sort(slab.free_list.begin(), slab.free_list.end(),
+            [](const FreeSpan& a, const FreeSpan& b) { return a.offset < b.offset; });
+
+  std::vector<FreeSpan> merged;
+  merged.reserve(slab.free_list.size());
+  for (const auto& sp : slab.free_list) {
+    if (!merged.empty() && merged.back().offset + merged.back().size == sp.offset) {
+      merged.back().size += sp.size;  // 相邻空闲块无缝合并，长跑数小时零外部碎片！
+    } else {
+      merged.push_back(sp);
+    }
+  }
+  slab.free_list.swap(merged);
+}
+
+// 2. 帧内绝对不回绕的 Upload Ring 分配：重度切图帧超出单帧切片时自动挂接 4 MiB 临时溢出块
+UploadAlloc AllocUploadSafe(uint32_t size, uint32_t alignment) {
+  const uint32_t align = std::max<uint32_t>(alignment, 0x10u);
+  const uint32_t off = (upload_cursor_ + align - 1u) & ~(align - 1u);
+
+  // 快路径：在当前帧专属切片 [slice_begin_, slice_end_) 内线性推进（绝不回绕覆盖本帧前序 UBO/VB！）
+  if (off >= slice_begin_ && off <= slice_end_ && size <= (slice_end_ - off)) {
+    upload_cursor_ = off + size;
+    return UploadAlloc{upload_cpu_ + off, upload_gpu_ + off, off, size};
+  }
+
+  // 溢出慢路径：在绑定于当前 frame_slot 的 4 MiB 溢出链上分配，等该槽下次 Fence 完成后统一释放
+  return AllocFromFrameSlotOverflowChain(current_frame_slot_, size, align);
+}
+```
+
+---
+
+### 二、Tegra X1 纹理压缩、位宽收益与 `OneGob` 块线性对齐全表
+
+很多移植游戏一进大地图就爆 `3.2 GiB` 内存或卡死在 `25.6 GB/s` 带宽，根因是把磁盘上仅 `50 MB` 的 PNG/DDS 在加载期全部用 `stb_image` 解压成了未压缩的 **`RGBA8`（32 bits/pixel）** 上传显存（实测单车+单小赛道瞬间暴涨到 `526 MB`！）。
+
+GM20B Maxwell 同时拥有 **桌面级硬件 `BC1..BC7`（DXT/BPTC）解码器** 与 **移动端原生硬件 `ASTC`（`4×4` 至 `12×12`）解码器**——这在所有游戏主机里是独一无二的双修福利！
+
+#### 2.1 Switch 纹理格式显存与带宽选型总表
+
+| 用途与资产类型 | 严禁使用的浪费格式 | ★ Switch 首选硬件格式 | 每像素位宽（bpp） | 相比 `RGBA8` 显存/带宽节省 | 画质与硬件注意点 |
+| --- | --- | --- | --- | --- | --- |
+| **不透明漫反射 / 地面 / 车身贴图** | `RGBA8` (`32 bpp`) | **`BC1_RGBA_SRGB` (`DXT1`)** 或 **`ASTC_6x6_SRGB`** | `4.0 bpp` / `3.56 bpp` | **节省 `87.5% – 88.9%`（8:1！）** | 硬件 `_SRGB` 采样免费转线性，省掉着色器内软 Gamma 指令 |
+| **带平滑 Alpha 通道贴图 / UI 图集** | `RGBA8` (`32 bpp`) | **`ASTC_4x4_SRGB`** 或 **`BC7_SRGB` / `BC3 (DXT5)`** | `8.0 bpp` | **节省 `75.0%`（4:1）** | `BC7` 与 `ASTC 4×4` 渐变边缘远胜传统 `DXT5`，消除 UI 色带 |
+| **双通道切线空间法线贴图（Normal Map）** | `RGBA8` (`32 bpp`) | **`BC5_Unorm` / `BC5_Snorm`** | `8.0 bpp` | **节省 `75.0%`（4:1）** | 独立双 8-bit 精度，着色器内 `z = sqrt(max(0.0, 1.0 - dot(xy,xy)))` 重建 |
+| **单通道粗糙度 / AO / 遮罩灰度图** | `RGBA8` (`32 bpp`) | **`BC4_Unorm`**（或打包进 ORM 三通道 `BC7`/`BC1`） | `4.0 bpp` | **节省 `87.5%`（8:1）** | 优先离线合并 AmbientOcclusion + Roughness + Metallic 为单张 ORM 减少采样次数 |
+| **HDR 环境反射立方体 / 光照贴图** | `RGBA16F` (`64 bpp`) | **`BC6H_Sf16` / `BC6H_Uf16`**（静态）或 **`RG11B10_Float`**（动态） | `8.0 bpp` / `32.0 bpp` | **静态省 `87.5%` / 动态省 `50%`** | 动态渲染反射图用 `RG11B10_Float` 兼得 2× ROP 写入速度 |
+| **远景大面积背景 / 低频柔和贴图** | `RGBA8` (`32 bpp`) | **`ASTC_8x8_SRGB`** | **`2.0 bpp`** | **节省 `93.75%`（16:1！）** | 2D 大地图远景层、云层、模糊背景极度省内存 |
+
+---
+
+#### 2.2 极易踩爆显存的 Tegra X1 Block-Linear GOB 垂直填充陷阱（`DkTileSize_OneGob`）
+
+Tegra X1 GPU 存储纹理的基本物理原子是 **1 个 GOB（Group of Bytes）= `64 字节宽 × 8 行高 = 512 Bytes`**。默认情况下，`deko3d` 的 `dkImageLayoutInitialize` 会为大纹理自动选择 **`16 GOBs` 高（即 `8 × 16 = 128 行` 块高！）** 以优化大2D旋转采样局部性。
+- **隐藏灾难**：
+  1. 对于高度较小或大量扁平 UI 条、字体带、粒子条（块高 `h_blk <= 8`）的纹理，默认多 GOB 瓦片会造成**高达 `2× – 8×` 的纯空白尾部显存浪费**；
+  2. 对于 **`DkImageType_3D` 体积纹理（如 `16×16×16` 3D 色彩分级 LUT）**，若不显式锁定单 GOB 瓦片并逐切片做 2D Block-Linear 步距对齐，不同 $Z$ 切片的数据会发生严重跨层错位，把整个游戏画面染成诡异紫绿色！
+- **铁律代码**：
+  ```cpp
+  // 对 3D LUT 以及块高度 <= 8 的中小型纹理强制锁定 DkTileSize_OneGob (64B x 8 rows)！
+  if (maker.type == DkImageType_3D || block_rows <= 8u) {
+    maker.flags |= DkImageFlags_CustomTileSize;
+    maker.tileSize = DkTileSize_OneGob;
+  }
+  ```
+
+---
+
+#### 2.3 2-Way 组相联 L1 纹理查找缓存 + 按脏槽位增量绑定（砍掉每帧数千次哈希查找）
+
+在每帧 `500 – 3,000` 次 Draw Call 中，85% 以上的连续绘制都在重复绑定前几笔刚用过的阴影图、环境立方体、公共法线或地形图集：
+1. **用 `1024 Sets × 2 Ways = 2,048 槽` 定长数组实现零堆分配 L1 纹理/视图缓存**：直接以纹理地址/格式签名低 10 位索引 Set，2 路组相联配合 1-bit LRU 位替换，完全装进 `32–64 KiB` CPU L2，彻底消灭 `std::unordered_map` 链表指针追逐开销！
+2. **按脏位掩码（`dirty_tex_slots_mask`）增量发射 `dkCmdBufBindTextures`**：记录当前已绑定到每个着色器阶段的 `DkResHandle slot_handles[16]`；新 Draw 到来时只更新 `new_handle != cur_handle` 的那 1–2 个变化槽位，未改变的公共阴影/反射槽位 **0 驱动调用、0 命令流字节写入**！
+
+---
+
+### 三、掌机显存救命稻草：带三重安全守卫的 `max_tex_size` 动态降级
+
+当开放世界游戏在 `3.2 GiB` Switch 1 上实在装不下原版 `2048×2048` 巨型贴图集时，“加载纹理时跳过顶层 Mip-0，直接从 Mip-1（`1024×1024`，省 **75% 显存**！）开始驻留”是最立竿见影的止血手段。
+- **但千万不能无脑一刀切跳过所有 `>512` 纹理的 Mip-0！**（真实翻车教训：某次无守卫开启 `max_tex_size=512` 后，UI 图集、无 Mipmap 纹理和基页与 Mip 页共享的特殊贴图当场炸成 **4 块彩虹雪花与斑马条纹**！）
+- **必须同时满足以下三重硬件/资源前提，才允许安全剥离 Mip-0**：
+  1. **该纹理确实拥有合法的完整 Mip 链**（`max_mip_level >= 1` 且 `mip_filter != kBaseMapOnly`）；
+  2. **Mip-1..N 数据拥有独立且已校验的数据页/偏移**（`mip_data_offset != base_data_offset` 且非共享别名混排）；
+  3. **该纹理不属于 UI / HUD / 字体 / LUT / 法线光照烘焙图白名单**（且 `min_lod_clamp == 0`）。
+
+---
+
+### 四、零卡顿（Zero-Hitch）流式资产加载五条铁律
+
+为什么有些游戏平均帧率有 55 FPS，但玩家每转过一个街角就“咯噔”顿挫 180 ms？因为流式加载触犯了主线程同步禁忌。任何达到量产标准的 Switch 流送器必须遵守：
+
+1. **主线程与渲染线程严禁做任何三件事**：① 同步 `fopen/fread/stat`；② 同步 `zlib/LZ4/PNG/JPEG` 解压；③ 同步 `dkMemBlockCreate`（全部由预建 `Deko3dSlabPool` 子分配）。
+2. **后台流送线程固定绑在 `Core 0` 低优先级 `0x32`**：宁可让远处广告牌晚 3 帧从低清 Mip 淡入高清 Mip，也绝不允许后台解压抢占 `Core 1 (0x26)` 主模拟和 `Core 2 (0x24)` GPU 提交！
+3. **解码峰值硬封顶（分瓦片流送，拒绝双份整图驻留）**：解压一张 `4096×4096` PNG 若先在 CPU 堆申请 `64 MB` RGBA 缓冲再拷进 `64 MB` GPU 块，瞬间制造 **`128 MB` 内存尖峰**直接引发 OOM！必须采用按行带/瓦片（如 `32×32` 紧凑块）流式解码直推暂存槽（实测将大地图解码峰值死死摁在 **`1.11 MiB`**！）。
+4. **每帧 GPU 上传字节配额制（Upload Byte Quota per Frame）**：即使后台线程已经一口气解压好了 12 张新赛道贴图（共 `24 MB`），每帧也只允许向 `UploadRing` 提交 **`≤ 1.5 – 2.5 MB`** 的纹理拷贝命令，分摊到连续 10 帧平滑上传，防止单帧挤爆 `25.6 GB/s` 总线造成帧时间毛刺。
+5. **硬上限 LRU 即时驱逐（Hard Memory Ceiling）**：为动态流送池设定不可逾越的字节红线（例如 2D 精灵池 `64 MiB`、3D 动态车流纹理池 `384 MiB`）；超限前先驱逐最久未渲染且已过 Fence 的旧区块，切换关卡/赛道时先清空旧图集再装新图集，严禁“先装新图再删旧图”的双倍重叠峰值！
+
+
+---
+
+### 五、生产级完整源码：零堆分配 2-Way 组相联 L1 纹理缓存与脏槽位增量绑定器
+
+在每帧 `1,000+` Draw Call 的重度 3D 场景中，若每次绑定纹理都查 `std::unordered_map<uint64_t, DkResHandle>` 并向命令缓冲无差别写入全部 16 个纹理槽，仅 CPU 查表与命令流膨胀就要白吃 `2.0 – 3.8 ms`。下面给出可直接集成进任何 `deko3d` / Vulkan 封装层的 **零分配 2-Way L1 缓存 + 位掩码增量绑定器** 与 **离线贴图未压缩裸奔拦截脚本**。
+
+#### 5.1 `TextureHandleL1Cache2Way` + `IncrementalStageTextureBinder`（Verbatim C++17）
+
+```cpp
+#include <array>
+#include <cstdint>
+#include <cstring>
+#include <deko3d.h>
+
+// 1024 Sets x 2 Ways = 2048 entries (exact 40 KiB footprint -> fits comfortably in Cortex-A57 L2!).
+// Zero heap allocations, zero pointer chasing, 1-bit true LRU replacement per set.
+class TextureHandleL1Cache2Way {
+ public:
+  static constexpr uint32_t kNumSets = 1024u;  // Power of two
+
+  void Clear() noexcept {
+    std::memset(sets_.data(), 0, sizeof(sets_));
+  }
+
+  bool Lookup(uint64_t key, DkResHandle& out_handle) noexcept {
+    if (key == 0ULL) return false;
+    Set& s = sets_[ static_cast<uint32_t>(key ^ (key >> 32)) & (kNumSets - 1u) ];
+    if (s.keys[0] == key) {
+      s.lru = 1u;  // Way 0 hit -> Way 1 becomes victim
+      out_handle = s.handles[0];
+      ++hits_;
+      return true;
+    }
+    if (s.keys[1] == key) {
+      s.lru = 0u;  // Way 1 hit -> Way 0 becomes victim
+      out_handle = s.handles[1];
+      ++hits_;
+      return true;
+    }
+    ++misses_;
+    return false;
+  }
+
+  void Insert(uint64_t key, DkResHandle handle) noexcept {
+    if (key == 0ULL) return;
+    Set& s = sets_[ static_cast<uint32_t>(key ^ (key >> 32)) & (kNumSets - 1u) ];
+    const uint32_t way = (s.keys[0] == 0ULL) ? 0u : ((s.keys[1] == 0ULL) ? 1u : s.lru);
+    s.keys[way] = key;
+    s.handles[way] = handle;
+    s.lru = static_cast<uint8_t>(way ^ 1u);
+  }
+
+  uint64_t hits() const noexcept { return hits_; }
+  uint64_t misses() const noexcept { return misses_; }
+
+ private:
+  struct Set {
+    uint64_t    keys[2];
+    DkResHandle handles[2];
+    uint8_t     lru;
+    uint8_t     pad[3];
+  };
+  std::array<Set, kNumSets> sets_{};
+  uint64_t hits_ = 0;
+  uint64_t misses_ = 0;
+};
+
+// 仅对真正发生句柄变化的纹理槽发射连续区间 dkCmdBufBindTextures，消除 85%+ 冗余驱动命令！
+class IncrementalStageTextureBinder {
+ public:
+  static constexpr uint32_t kMaxSlots = 16u;
+
+  void InvalidateAll() noexcept {
+    bound_.fill(0u);
+    valid_mask_ = 0u;
+  }
+
+  uint32_t BindChanged(DkCmdBuf cmdbuf, DkStage stage,
+                       const DkResHandle* desired, uint32_t active_mask) noexcept {
+    uint32_t dirty = 0u;
+    uint32_t m = active_mask & ((1u << kMaxSlots) - 1u);
+    while (m != 0u) {
+      const uint32_t slot = static_cast<uint32_t>(__builtin_ctz(m));
+      m &= (m - 1u);
+      const uint32_t bit = (1u << slot);
+      if ((valid_mask_ & bit) == 0u || bound_[slot] != desired[slot]) {
+        bound_[slot] = desired[slot];
+        valid_mask_ |= bit;
+        dirty |= bit;
+      }
+    }
+    // Coalesce adjacent dirty slots into single dkCmdBufBindTextures spans!
+    uint32_t emits = 0u;
+    uint32_t d = dirty;
+    while (d != 0u) {
+      const uint32_t first = static_cast<uint32_t>(__builtin_ctz(d));
+      uint32_t count = 1u;
+      while (((first + count) < kMaxSlots) && ((d & (1u << (first + count))) != 0u)) {
+        ++count;
+      }
+      dkCmdBufBindTextures(cmdbuf, stage, first, &bound_[first], count);
+      d &= ~(((1u << count) - 1u) << first);
+      ++emits;
+    }
+    return emits;
+  }
+
+ private:
+  std::array<DkResHandle, kMaxSlots> bound_{};
+  uint32_t valid_mask_ = 0u;
+};
+```
+
+#### 5.2 离线 RomFS / 资产目录“未压缩 RGBA8 显存炸弹”自动拦截门禁（Python 3）
+
+在打包 NSP 之前对资源目录运行此门禁脚本：一旦发现大于 `256×256` 的 PNG/TGA/未压缩 DDS 企图直接混入 3D 资产包，立即精确报出其**解码后真实 RGBA8 显存占用 vs 转 `BC1/BC7/ASTC` 后可节省的 MiB 数**：
+
+```python
+#!/usr/bin/env python3
+"""Gate check: catch uncompressed RGBA8 texture memory bombs before Switch packaging."""
+import struct
+import sys
+from pathlib import Path
+
+def probe_png_dims(data: bytes):
+    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR":
+        w, h = struct.unpack(">II", data[16:24])
+        return w, h
+    return None
+
+def probe_uncompressed_dds(data: bytes):
+    if len(data) >= 128 and data[:4] == b"DDS ":
+        h, w, _, _, mips = struct.unpack_from("<5I", data, 12)
+        pf_flags, fourcc, rgb_bits = struct.unpack_from("<I4sI", data, 80)
+        is_raw = (pf_flags & 0x4) == 0  # Missing DDPF_FOURCC -> uncompressed RGB/RGBA!
+        if is_raw:
+            return w, h, max(rgb_bits, 32), max(mips, 1)
+    return None
+
+def audit_textures(asset_root: Path, warn_threshold_px: int = 256) -> int:
+    offenders = []
+    total_raw_bytes = 0
+    total_astc_bytes = 0
+    for p in sorted(asset_root.rglob("*")):
+        if not p.is_file():
+            continue
+        ext = p.suffix.lower()
+        if ext == ".png":
+            dims = probe_png_dims(p.read_bytes()[:32])
+            if dims and (dims[0] > warn_threshold_px or dims[1] > warn_threshold_px):
+                raw_vram = int(dims[0] * dims[1] * 4 * 1.333)  # RGBA8 + mip chain
+                bc_vram  = int(dims[0] * dims[1] * 0.5 * 1.333)  # BC1 / ASTC 6x6 (~4 bpp)
+                offenders.append((raw_vram, bc_vram, f"{dims[0]}x{dims[1]} PNG", p))
+                total_raw_bytes += raw_vram
+                total_astc_bytes += bc_vram
+        elif ext == ".dds":
+            info = probe_uncompressed_dds(p.read_bytes()[:128])
+            if info and (info[0] > warn_threshold_px or info[1] > warn_threshold_px):
+                w, h, bpp, _ = info
+                raw_vram = int(w * h * (bpp // 8) * 1.333)
+                bc_vram  = int(w * h * 1 * 1.333)  # BC7 / ASTC 4x4 (8 bpp)
+                offenders.append((raw_vram, bc_vram, f"{w}x{h} RAW-DDS({bpp}b)", p))
+                total_raw_bytes += raw_vram
+                total_astc_bytes += bc_vram
+
+    saved_mib = (total_raw_bytes - total_astc_bytes) / (1024 * 1024)
+    print(f"Found {len(offenders)} large uncompressed textures: "
+          f"Decoded RGBA={total_raw_bytes/(1024**2):.1f} MiB -> BCn/ASTC={total_astc_bytes/(1024**2):.1f} MiB "
+          f"(Potential Savings: {saved_mib:.1f} MiB VRAM!)")
+    for raw_v, bc_v, kind, path in sorted(offenders, reverse=True)[:20]:
+        print(f"  {raw_v/(1024**2):6.2f} MiB -> {bc_v/(1024**2):5.2f} MiB | {kind:22s} | {path.name}")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(audit_textures(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")))
+```
+
+
+---
+
+<a id="chapter-24"></a>
+
+## 第 24 章：24 · 帧节奏（Frame Pacing）、最低输入延迟、原生 Maxwell FSR 1.0 管线与零重启实时调优菜单工程
+
+## 24 · 帧节奏（Frame Pacing）、最低输入延迟、原生 Maxwell FSR 1.0 管线与零重启实时调优菜单工程
+
+很多开发者只盯着左上角的“平均 FPS 数字”看，却忽略了玩家真正用手和眼睛感受到的两个决定性体验维度：
+1. **帧节奏（Frame Pacing）与输入延迟（Input-to-Photon Latency）**：同样是“平均 45 FPS”，杂乱跳动在 `16.7 ms / 33.3 ms / 16.7 ms / 50.0 ms` 的画面看起来一卡一顿，而稳定锁在 `33.33 ms`（稳 30 FPS）或配合 `540p/630p + FSR 1.0` 稳锁 `16.67 ms`（稳 60 FPS）且仅 `2` 帧在途的画面则如丝般顺滑、指哪打哪！
+2. **机内零重启实时 A/B 调优能力**：如果在实机上每调一个 LOD 系数、阴影开关、30 Hz 后视镜或 `TiledCache` 都要回电脑改代码→重编→拷卡→重启游戏跑 3 分钟进赛道，调优效率会低到令人绝望。
+
+本手册沉淀 **Vblank 量化数学与零延迟呈现限帧器、纯 MIT 许可的 Maxwell 原生双通道/单通道 FSR 1.0 极致实现、降分渲染防过场拉丝契约，以及机内 `L+R+Minus` 实时中文性能调优菜单** 的完整生产级方案。
+
+---
+
+### 一、Vblank 量化定律、在途帧深度（`kFramesInFlight`）与零延迟呈现限帧器
+
+#### 1.1 为什么差 `0.2 ms` 就会白丢整整 `16.67 ms`？（Vblank 阶梯量化惩罚）
+Switch 内置掌机液晶屏与绝大多数字底座电视固定运行在 **`60 Hz`（每 `16.667 ms` 一次垂直消隐 Vblank）**。
+- 在开启垂直同步（VSync）时，帧交付时间严格被量化为 `16.67 ms` 的整数倍（`16.67 ms` = 60 FPS、`33.33 ms` = 30 FPS、`50.00 ms` = 20 FPS；若引擎内部像部分主机游戏那样运行在 `120/240 Hz` 虚拟半/四分之一 Vblank 步进上，则严格量化为 `8.33 / 12.50 / 16.67 / 20.83 / 25.00 ms` 阶梯）。
+- **血淋淋的工程推论**：当你的平均帧耗时从 `18.5 ms` 优化到 `16.9 ms`（省了 `1.6 ms`）时，在 60 Hz VSync 下它依然错过同一个 Vblank，**屏幕帧率可能纹丝不动还是 30 FPS**；但只要再多抠出最后 **`0.4 ms`** 压进 **`16.2–16.5 ms`**，帧率会瞬间从 **30 FPS 跃升到锁死 60 FPS**！因此，距离 `16.67 ms` 或 `33.33 ms` 边界 `1–2 ms` 以内时，绝不轻言放弃！
+
+---
+
+#### 1.2 在途帧数与交换链黄金配比：`kFramesInFlight = 2` + `kNumSwapchainBuffers = 4`
+
+| 配置组合 | 输入延迟（Input Lag） | RAM / VRAM 额外开销 | 实机稳定性与吞吐结论 |
+| --- | --- | --- | --- |
+| `in_flight = 1, swapchain = 2` | 最低 | 最省 | ❌ CPU 录完必须死等 GPU 画完才能录下一帧，串行气泡损失 **20%–35% FPS** |
+| **`in_flight = 2, swapchain = 4`（★ 唯一黄金标准）** | **极低（仅 1 帧流水重叠）** | 适中（仅 2 份上传槽 + 4 张 720p LDR 图 ≈ `14.7 MiB`） | **✅ CPU 与 GPU 100% 满载并行，同时避免 `nvdisp` 扫描占用旧缓冲时阻塞 `AcquireImage`，真机零撕裂零白闪！** |
+| `in_flight = 3, swapchain = 3/4` | ❌ **增加 +16.7~33.3 ms 粘滞延迟** | ❌ 多白吃 **+12~24 MiB** 上传环与暂存池 | ❌ 实测不仅没有提高稳态吞吐，还因三帧同时跨双前缓冲与共享 Gamma LUT 竞争导致实机间歇白闪！ |
+
+> **关于插帧/补帧（Frame Interpolation）的明确工程裁决**：在 60 Hz 物理刷新率的 Switch 1 屏幕上，任何渲染期光流/混合补帧都必须先扣留“下一真实帧”才能插出中间帧，**必然引入至少 `+16.7 ~ 33.3 ms` 的输入延迟并挤占本已紧缺的 GPU 带宽**。对于赛车、动作、射击、音游与格斗游戏，**坚持零补帧真实渲染帧 + 低延迟双帧在途**是不可妥协的手感底线。
+
+---
+
+#### 1.3 呈现端零延迟精准限帧器（根治菜单 120 FPS 跑飞与 30 FPS 档跳帧抖动）
+
+当为追求最低输入延迟而在 `deko3d` 侧采用非阻塞交换链（或游戏在开场法律声明、2D 菜单期负载极轻）时，若不加限帧，菜单会飙到 `120–200 FPS`（导致机身无谓发热、风扇狂转，甚至让按帧计数的旧游戏 UI 动画 2 倍速跑飞！）；而在 `30fps_quality` 画质档下，若任由帧时间在 `24 ms` 和 `33 ms` 间自由摇摆，画面会产生极其难受的快慢顿挫（Judder）。
+
+**标准做法**：就在 `dkQueuePresentImage(queue, swapchain, image_slot)` **紧前方**，接入基于单调时钟 + `PreciseSleepUntil` 的轻量呈现端起搏器（门限略微提前 `0.07–0.08 ms` 以对齐 Vblank 窗口而不越界）：
+
+```cpp
+class PresentationFramePacer {
+ public:
+  // target_fps: 60 -> 16.60 ms | 40 -> 24.95 ms | 30 -> 33.25 ms | 0 -> uncapped
+  void PaceBeforePresent(uint32_t target_fps) noexcept {
+    if (target_fps == 0u) {
+      has_last_ = false;
+      return;
+    }
+    using Clock = std::chrono::steady_clock;
+    const int64_t period_us =
+        (target_fps >= 60u) ? 16600 :
+        (target_fps == 40u) ? 24950 :
+        (target_fps == 30u) ? 33250 :
+                              static_cast<int64_t>(1000000 / target_fps);
+
+    const auto now = Clock::now();
+    if (has_last_) {
+      const auto deadline = last_present_ + std::chrono::microseconds(period_us);
+      if (now < deadline) {
+        // 提前 40us 唤醒并微自旋，消除 HOS 定时器过睡抖动；3D 重负载帧 (now >= deadline) 零等待直通！
+        const auto wake_early = deadline - std::chrono::microseconds(40);
+        if (now < wake_early) {
+          svcSleepThread(std::chrono::duration_cast<std::chrono::nanoseconds>(wake_early - now).count());
+        }
+        while (Clock::now() < deadline) {
+          asm volatile("yield" ::: "memory");
+        }
+      }
+    }
+    last_present_ = Clock::now();
+    has_last_ = true;
+  }
+
+ private:
+  std::chrono::steady_clock::time_point last_present_{};
+  bool has_last_ = false;
+};
+```
+- **精妙之处**：当 3D 驾驶本身耗时 `16.65 ms` 时，`now >= deadline` **耗时 0 纳秒直接放行呈现（零附加延迟）**；当切入开场法律声明或静态菜单仅耗时 `3 ms` 时，自动稳稳限在 `60 FPS`；当玩家开启 `30 FPS 高画质开阴影档` 时，把每一帧间隔钉死在均匀的 `33.25–33.33 ms`，体感流畅度远胜忽快忽慢的 `34–43 FPS`！
+
+---
+
+### 二、Maxwell 原生 AMD FSR 1.0 极速上采样管线与边界防坑指南
+
+当某款重像素填充 3D 游戏在掌机 `460.8 MHz` 下跑原生 `1280×720` 差最后 `2.5–4.0 ms` 才能锁 60 FPS 时，**纯 MIT 许可的 AMD FidelityFX Super Resolution 1.0（EASU 12-tap 方向自适应边缘上采样 + RCAS 5-tap 对比度自适应锐化）** 是画质与帧率双赢的核武器：
+- **掌机黄金档**：内部 3D `960×540`（`0.75×` 线性缩放，**像素填充量立砍 `-43.75%`**！）+ `FSR 1.0 (sharpness 0.75)` → 上采样至 `1280×720`；
+- **底座/轻量档**：内部 3D `1120×630`（`0.875×` 线性缩放，**像素量砍 `-23.4%`**）+ `FSR 1.0 (sharpness 0.65)` → 上采样至 `1280×720 / 1920×1080`。
+
+#### 2.1 在 Tegra X1 上把 FSR 1.0 压榨到极致的五条硬核工程技巧
+
+1. **用片元着色器（Fragment Shader 走 Maxwell ROP）取代 Compute Shader `imageStore`！**
+   - 桌面教程喜欢把 EASU/RCAS 写成 Compute Shader（`VK_IMAGE_USAGE_STORAGE_BIT` / `DkImageFlags_UsageLoadStore`）。
+   - **Tegra X1 陷阱**：给交换链或目标图像挂上 `UsageLoadStore` 会**强制禁用部分硬件快速布局与压缩路径**，且多出 Compute↔Graphics 跨引擎同步屏障！
+   - **Switch 最优解**：将 `EASU`（约 `6,144 B` `.dksh`）与 `RCAS`（约 `1,792 B` `.dksh`）全部编为**纯全屏三角形片元着色器**，`RCAS` 直接以 Maxwell ROP 满速写进最终 `swap_images_[slot]`，并在 `RCAS`（或 `EASU_DIRECT`）末尾顺手融合 `256×1` Gamma LUT 查表与通道重排，**零 Compute 同步开销、零额外拷贝 Pass**！
+2. **平坦区提前快退 + `0%` 锐化单趟直通（`EASU_DIRECT`）**：
+   - 在 12-tap EASU 内部，当中心十字梯度的局部对比度低于平坦阈值（天空、大块纯色墙面、平滑路面）时，直接快退为双线性/单次采样，省去昂贵的方向椭圆权重计算；
+   - 当用户将锐化度设为 `0%`（或性能极度吃紧档）时，直接激活 **`EASU_DIRECT`**：省掉整张双缓冲 `1280×720` EASU 中间 RT（**释放 `7.2 MiB` 显存**）与整趟 `RCAS` 全屏读写（**再省 `7.37 MB/帧` 带宽**），单趟直出交换链！
+3. **严格 `texelFetch` 活跃边界钳位（防止宏块对齐黑边/拉丝渗入画面！）**：
+   - 许多引擎底层 RT 高度按 8/16/32 像素宏块向上对齐（例如活跃画面是 `960×540` 或 `1120×630`，但底层分配或解析高度是 `544` 或 `632/640`，底部多出 2–10 行垃圾/黑边像素！）。
+   - EASU 的 12-tap 邻域核在采样屏幕最底行和最右列时，若用普通 `CLAMP_TO_EDGE` 硬件采样器，会采到 `y = 540..543` 的未初始化黑边，在屏幕底边和右边拉出一条刺眼的**水平/垂直拉丝亮线或黑边**！
+   - **根治写法**：在 EASU 与 RCAS 内统一用整数坐标钳位 `ivec2 p = clamp(coord, ivec2(0, 0), u_active_size_minus_1);` 配合 `texelFetch`，物理隔绝活跃区外的任何对齐填充行！
+4. **3D 降分与 2D / 视频 / HUD 原生 `1280×720` 自动分流契约**：
+   - **绝对禁止把开场法律声明、过场 Bink/WMV 视频、世界大地图和 2D HUD 一起降到 `540p` 再做 FSR！**（否则不仅文字发虚，还会引发 `0.75×` 视口裁剪 Bug 与 CPU 侧一次性初始化的静态分带矩形 `s_rect[2]` 错位！）
+   - 正确架构：开机与全屏视频期保持前缓冲原生 `1280×720` 1-Pass 直通；仅当检测到活跃 3D 场景缓冲进入呈现时自动激活 2-Pass `EASU → RCAS`，并在其上方以原生 `1280×720` 叠加锐利如刀的 UI / HUD 图层。
+5. **何时果断放弃 FSR 回归纯原生 `1280×720`？（Pass 37 演进启示）**：
+   - 不要把 FSR 当成掩盖底层着色器低效的创可贴！记住：2-Pass FSR 自身也要消耗 **`~0.9 – 1.4 ms` GPU 时间 + `7.2 MiB` 中间显存 + 两趟 720p 带宽**。
+   - 一旦你通过第 22 章的**无环状态机展平、跨 32/64-GPR 悬崖、按通道 `TiledCache`、30 Hz 曝光/后视镜与死深度跳过**把原生 720p 的帧耗时压进了 `16.5 ms` 以内，撤掉 FSR 回归 **100% 原生 `1280×720` 1:1 `texelFetch` 直出** 反而既省下 `7.2 MiB` 显存和两趟后处理开销，又获得零振铃伪影的原生满屏锐度！
+
+---
+
+### 三、机内零重启实时性能 HUD 与热重载调优菜单工程（`L + R + Minus`）
+
+想要在 1 小时内完成过去需要 3 天的实机画质—帧率标定，必须在游戏渲染器最顶层内建一个**不依赖游戏自身 UI 系统、任何时候按 `L + R + -` 都能呼出、改完立即生效免重启**的轻量级原生 `deko3d`/GL 叠绘调优菜单（Overlay Tuning Menu）：
+
+#### 3.1 顶部微型状态条（Mode & Telemetry Micro-HUD）
+默认可一键开关，单行紧凑绘制在屏幕左上/右上角（使用内嵌点阵或共享字库单张小纹理，仅 1 笔 Instanced Quad Draw，开销 `< 0.03 ms`），实时显示 6 项核心真值：
+```text
+[720P原生 | 59.9 FPS (16.7ms) | CPU录: 3.18ms | Draws: 369 | GPU: 460.8MHz / EMC: 1600]
+```
+> 一眼就能在真机上看穿：当前到底跑在原生 720p 还是 540p+FSR？掉帧时是 `CPU录` 暴涨还是 `Draws` 破千，还是休眠唤醒后 `GPU` 掉回了 `307.2 MHz`！
+
+#### 3.2 推荐 11 项全实时免重启热调旋钮清单（全部绑定 `kHotReload` 原子配置）
+
+| 菜单项 | 可切换档位 | 运行期即时生效动作（零管线重编译卡顿！） |
+| --- | --- | --- |
+| **1. 全局性能预设** | `掌机60帧` / `底座60帧` / `画质30帧` / `自定义` | 批量原子切换下方组合参数并立即更新限帧器 |
+| **2. 内部渲染模式** | `原生 720P` / `630P + FSR` / `540P + FSR` | 切换活跃 RT 尺寸与 `SwapBlit` 1-Pass `texelFetch` vs 2-Pass `EASU→RCAS` |
+| **3. 实时阴影开关/级联** | `开（1024² 图集）` / `仅近景车底` / `关（极速）` | 控制阴影 Pass 提交与 `shadow_mask` 亮态替代 |
+| **4. 抗锯齿（FXAA）** | `关（1:1 锐利）` / `开（柔顺边缘）` | 切换系统常量位 `kSysFlag_SkipPostFxaa`（切换编译期特化 `stage=4/5` 与 `1/2` 变体，0 秒切换！） |
+| **5. 各向异性过滤（AF）** | `1×` / `2×` / `4×` / `8×` / `16×` | 使采样器参数记忆表 Epoch 递增，下帧自动绑定新 `DkSampler`（赛道游戏强推锁 `8×/16×`） |
+| **6. 远景 LOD 与小物体剔除** | `原版 (1.0× / 0px)` / `平衡 (2.5× / 24px)` / `极速 (4.0× / 34px)` | 热更新 `lod_distance_scale`、`secondary_lod_scale` 与 `small_cull_px`（保 22 m 近景安全区） |
+| **7. 30 Hz 隔帧曝光与后视镜** | `开启（省带宽推荐）` / `关闭（全 60 Hz）` | 控制奇数帧跳过亮度金字塔与 `pass==11` 车内后视镜重绘 |
+| **8. 智能分块缓存（`TiledCache`）** | `智能按通道开启（推荐）` / `全局关闭（A/B 对照）` | 方便在实机同机位一键做 ABBA 测量验证 `TiledCache` 真实净收益！ |
+| **9. 帧率上限起搏器** | `60 FPS` / `40 FPS` / `30 FPS` / `无上限（跑分用）` | 实时调整 `PresentationFramePacer` 目标微秒周期 |
+| **10. 垂直同步（VSync）** | `关（最低手柄延迟）` / `开（防画面撕裂）` | 更新交换链间隔策略 |
+| **11. 保存当前配置至 SD 卡** | 点击立即原子写盘 `sdmc:/switch/<game>/config.cfg` | 先写 `.tmp` 再 `rename` 替换，下次冷启动自动加载玩家最满意的专属甜点档！ |
+
+
+---
+
+### 四、生产级完整着色器源码：纯 ROP 片元版 Maxwell FSR 1.0（含活跃边界 `texelFetch` 钳位、`EASU_DIRECT` 与 256×1 Gamma LUT 融合）
+
+以下代码可直接通过 `uam -s frag` 离线编译为 Tegra X1 原生 `.dksh`（零 Compute `UsageLoadStore` 惩罚、零宏块对齐底边黑线/拉丝、支持 `0%` 锐化单趟直出或 `2-Pass EASU → RCAS` 直写交换链）：
+
+#### 4.1 Pass 1 / 单趟直出：`fsr_easu_rop.frag.glsl`（平坦区快退 + 去振铃钳位 + 可选直通 Gamma）
+
+```glsl
+#version 460
+layout(location = 0) out vec4 out_color;
+
+layout(binding = 0) uniform sampler2D u_scene_tex;
+layout(binding = 1) uniform sampler2D u_gamma_lut; // 256x1 RGBA8 LUT (optional)
+
+layout(std140, binding = 0) uniform FsrParams {
+    ivec2 u_src_active_max; // (active_w - 1, active_h - 1), e.g. (959, 539) even if pitch/padded height is 1280x544!
+    ivec2 u_dst_size;       // (1280, 720)
+    vec2  u_src_scale;      // (float(active_w) / 1280.0, float(active_h) / 720.0)
+    float u_direct_gamma;   // > 0.5 when running 1-pass EASU_DIRECT straight into swapchain
+    float u_flat_eps;       // e.g. 0.015: skip heavy directional ellipse in flat sky/road interior
+};
+
+vec3 FetchClamped(ivec2 p) {
+    return texelFetch(u_scene_tex, clamp(p, ivec2(0), u_src_active_max), 0).rgb;
+}
+
+float LumaFast(vec3 c) {
+    return c.g + 0.5 * (c.r + c.b);
+}
+
+void main() {
+    // Map output pixel center to source texel space
+    vec2 src_pos = (gl_FragCoord.xy * u_src_scale) - vec2(0.5);
+    ivec2 base   = ivec2(floor(src_pos));
+    vec2  f      = src_pos - vec2(base);
+
+    // Core 2x2 neighborhood + 4 cardinal neighbors (strictly clamped to active rect!)
+    vec3 c00 = FetchClamped(base + ivec2(0, 0));
+    vec3 c10 = FetchClamped(base + ivec2(1, 0));
+    vec3 c01 = FetchClamped(base + ivec2(0, 1));
+    vec3 c11 = FetchClamped(base + ivec2(1, 1));
+
+    vec3 lo = min(min(c00, c10), min(c01, c11));
+    vec3 hi = max(max(c00, c10), max(c01, c11));
+
+    // Warp-friendly flat-region fast exit: pure bilinear when local contrast is tiny!
+    float contrast = LumaFast(hi - lo);
+    vec3 rgb;
+    if (contrast < u_flat_eps) {
+        rgb = mix(mix(c00, c10, f.x), mix(c01, c11, f.x), f.y);
+    } else {
+        // Complete remaining 8 taps of the 12-tap cross footprint for edge-directed Lanczos2 approx
+        vec3 cN0 = FetchClamped(base + ivec2( 0, -1));
+        vec3 cN1 = FetchClamped(base + ivec2( 1, -1));
+        vec3 cW0 = FetchClamped(base + ivec2(-1,  0));
+        vec3 cE1 = FetchClamped(base + ivec2( 2,  0));
+        vec3 cW1 = FetchClamped(base + ivec2(-1,  1));
+        vec3 cE2 = FetchClamped(base + ivec2( 2,  1));
+        vec3 cS0 = FetchClamped(base + ivec2( 0,  2));
+        vec3 cS1 = FetchClamped(base + ivec2( 1,  2));
+
+        // Estimate dominant edge gradient direction from cross luma deltas
+        float gx = abs(LumaFast(c10 - c00)) + abs(LumaFast(c11 - c01))
+                 + 0.5 * (abs(LumaFast(cE1 - c10)) + abs(LumaFast(c00 - cW0)));
+        float gy = abs(LumaFast(c01 - c00)) + abs(LumaFast(c11 - c10))
+                 + 0.5 * (abs(LumaFast(cS0 - c01)) + abs(LumaFast(c00 - cN0)));
+        vec2 dir = normalize(vec2(gx, gy) + vec2(1e-5));
+
+        // Anisotropic cubic/Lanczos-style negative lobe blend + strict [lo, hi] anti-ringing clamp!
+        vec3 bilin  = mix(mix(c00, c10, f.x), mix(c01, c11, f.x), f.y);
+        vec3 ring_x = (cW0 + cE1 + cW1 + cE2) * 0.25;
+        vec3 ring_y = (cN0 + cN1 + cS0 + cS1) * 0.25;
+        vec3 ring   = mix(ring_x, ring_y, dir.y * dir.y);
+        rgb = clamp(bilin + (bilin - ring) * 0.22, lo, hi);
+    }
+
+    if (u_direct_gamma > 0.5) {
+        rgb.r = textureLod(u_gamma_lut, vec2(rgb.r * (255.0 / 256.0) + (0.5 / 256.0), 0.5), 0.0).r;
+        rgb.g = textureLod(u_gamma_lut, vec2(rgb.g * (255.0 / 256.0) + (0.5 / 256.0), 0.5), 0.0).g;
+        rgb.b = textureLod(u_gamma_lut, vec2(rgb.b * (255.0 / 256.0) + (0.5 / 256.0), 0.5), 0.0).b;
+    }
+    out_color = vec4(rgb, 1.0);
+}
+```
+
+#### 4.2 Pass 2：5-Tap 对比度自适应锐化直写交换链 `fsr_rcas_rop.frag.glsl`（仅 ~1.8 KB `.dksh`）
+
+```glsl
+#version 460
+layout(location = 0) out vec4 out_color;
+
+layout(binding = 0) uniform sampler2D u_easu_tex;  // 1280x720 non-compressed EASU intermediate RT
+layout(binding = 1) uniform sampler2D u_gamma_lut; // 256x1 RGBA8 Gamma LUT
+
+layout(std140, binding = 0) uniform RcasParams {
+    ivec2 u_max_coord;    // (1279, 719)
+    float u_sharpness;    // Precomputed exp2(-sharpness_stops), e.g. 0.65..0.85
+    float u_apply_lut;    // > 0.5 applies 1D Gamma LUT in the exact same ROP write!
+};
+
+vec3 Load720p(ivec2 p) {
+    return texelFetch(u_easu_tex, clamp(p, ivec2(0), u_max_coord), 0).rgb;
+}
+
+void main() {
+    ivec2 ip = ivec2(gl_FragCoord.xy);
+    vec3 b = Load720p(ip + ivec2( 0, -1));
+    vec3 d = Load720p(ip + ivec2(-1,  0));
+    vec3 e = Load720p(ip);
+    vec3 f = Load720p(ip + ivec2( 1,  0));
+    vec3 h = Load720p(ip + ivec2( 0,  1));
+
+    // AMD FSR 1.0 RCAS analytical peak weight computation preventing clipping at 0.0 or 1.0
+    vec3 mn4 = min(min(b, d), min(f, h));
+    vec3 mx4 = max(max(b, d), max(f, h));
+    float luma_mn = min(mn4.g, e.g);
+    float luma_mx = max(mx4.g, e.g);
+
+    float hit_min = luma_mn / max(4.0 * luma_mx, 1e-4);
+    float hit_max = (1.0 - luma_mx) / max(4.0 * luma_mn - 4.0, -1e-4);
+    float lobe    = max(-hit_min, hit_max);
+    float w       = clamp(lobe, -0.1875, 0.0) * u_sharpness;
+
+    vec3 rgb = clamp((w * (b + d + f + h) + e) / (4.0 * w + 1.0), vec3(0.0), vec3(1.0));
+    if (u_apply_lut > 0.5) {
+        rgb.r = textureLod(u_gamma_lut, vec2(rgb.r * (255.0 / 256.0) + (0.5 / 256.0), 0.5), 0.0).r;
+        rgb.g = textureLod(u_gamma_lut, vec2(rgb.g * (255.0 / 256.0) + (0.5 / 256.0), 0.5), 0.0).g;
+        rgb.b = textureLod(u_gamma_lut, vec2(rgb.b * (255.0 / 256.0) + (0.5 / 256.0), 0.5), 0.0).b;
+    }
+    out_color = vec4(rgb, 1.0);
+}
+```
+
+
+---
+
+<a id="chapter-25"></a>
+
+## 第 25 章：25 · 全引擎与全品类 Switch 游戏通用优化处方（`deko3d`/GL/VK/Unity/UE/Godot）及 60 项终极性能审计表
+
+## 25 · 全引擎与全品类 Switch 游戏通用优化处方（`deko3d` / OpenGL / Vulkan / Unity / Unreal / Godot / 自研 C++）及 60 项终极性能审计表
+
+当一位开发者激活本 Skill 时，他的需求可能是“把一款 PC 老游戏移植到 Switch”，也同样可能是 **“我的 Switch 游戏已经能跑了，但帧率只有 18–28 FPS、进大图爆内存、转弯顿挫 200 ms、掌机发烫掉帧，该怎么系统性地把它优化到稳 30 / 稳 60 FPS？”**
+
+本手册打破特定重编译项目的边界，按 **四大主流图形/引擎技术栈** 与 **五大典型游戏品类** 给出开箱即用的 Switch 专项优化处方，并在文末提供量产上线前必过的 **《Switch 游戏 60 项终极性能工程审计评分表》**。
+
+---
+
+### 一、四大引擎与图形技术栈 Switch 专项调优处方
+
+#### 1.1 原生 C++17 / `deko3d` / SDL3 自研与定制引擎栈（性能天花板最高）
+
+| 调优层级 | 必做工程动作 | 预期量化目标 |
+| --- | --- | --- |
+| **编译器与链接参数** | `-O3 -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE -fno-math-errno -ffp-contract=off`；仅对 PC 采样前 20% 热点 TU 开启 Clang ThinLTO；冷慢路径一律挂 `[[gnu::noinline, gnu::cold]]` | 保住 `48 KiB` L1I 命中率，热循环吞吐 `+15%–35%` |
+| **命令录制热路径** | 建立 **Zobrist / Epoch 管线与采样器记忆表** + **按脏槽位增量纹理绑定** + **16–64 B 小粒度 `0x8e4` (`CB_DATA`) 内联常量推送**（禁 `direct_ubo=1`） | 单笔 Draw CPU 录制单价压进 **`1.2 – 2.2 µs / draw`** |
+| **GPU 驱动缺陷修补** | 必挂 `--wrap` 修补 `libdeko3d 0.5.0` 的 `BindStorageBuffers` 缺 `PipeNop` 与 `BindBlendStates` 错写 `dstAlpha`，提交前执行 `dsb st`，`3D` 纹理与小图强开 `DkTileSize_OneGob` | 零 SSBO 乱序、零 Alpha 混合失真、零实机右半屏白闪 |
+| **显存与帧图** | 部署第 23 章三池隔离 `Deko3dSlabPool`；HDR 用 `RG11B10_Float` + `HwCompression`；仅对主 3D 720p 与多笔 UI 开启智能 `TiledCache` | 2× HDR ROP 填充率，零运行期 `nvMapCreate` 卡顿 |
+
+---
+
+#### 1.2 OpenGL / OpenGL ES（Switch Mesa Nouveau）与 Vulkan（NVK / DXVK）栈
+
+很多开源引擎（Xash3D、ioquake3、Godot GL、Android GLES 移植）或 DX11 转译项目跑在 Mesa / NVK 上，**CPU 驱动验证开销往往比 GPU 本身还重**：
+
+1. **彻底根除帧中同步管线停顿（Pipeline Stalls）**：
+   - **严禁在发布版渲染循环调用 `glGetError()`、`glFinish()`、同步 `glReadPixels()` 或对当前帧刚写完的 Buffer 调阻塞式 `glMapBufferRange`（未带 `GL_MAP_UNSYNCHRONIZED_BIT`）**！任何一次同步读回都会强迫 Mesa 冲刷全部在途命令并死等 GPU 排空，单次停顿 `4 – 18 ms`！
+2. **用 UBO / 64 B NEON 哨兵增量流替代海量 `glUniform*`**：
+   - 在 1.02 GHz Cortex-A57 上，每帧数千次细碎 `glUniformMatrix4fv` / `glUniform4fv` 会产生惊人的驱动哈希校验与 CSO 脏标记开销；应聚合为按更新频率分级的 `PerFrame / PerPass / PerMaterial / PerObject` UBO 环。
+   - 对于动态大顶点/常量映射缓冲（如 `MAP_WRITE_DISCARD`），绝不每帧全量 `memcpy` 数 MB 到 Write-Combined 映射区，统一接入 **`shadow_write.h` 64 B NEON Quiet-NaN 哨兵扫描**，只写脏跨度（实测砍掉 **`-92.2%`** WC 写入流量！）。
+3. **按驱动代价从高到低排序 Draw Call（State-Change Sorting）**：
+   - 在 Mesa Nouveau 上状态切换单价严格遵循：**`FBO / RenderTarget 切换` > `Shader Program 切换` > `纹理/采样器组绑定` > `Blend/Depth 光栅状态` > `UBO 偏移 / 顶点偏移`**。不透明物体必须先按 `(Pass, ShaderID, MaterialTextureSet)` 聚合批处理，切忌纯按相机距离从近到远逐个散乱切 Shader（Early-Z 虽能省片元，但 CPU 先被几千次切 Shader 拖死了；可采用“近景大遮挡体先行 + 其余按材质合批”的混合策略）。
+4. **Switch 1 严禁开启运行期磁盘 Shader Cache**：
+   - 无论是 Mesa 还是 DXVK，在 `sdmc:` 上边玩边并发写磁盘着色器缓存都会与日志/存档争抢 `fsp-srv` 引发卡死，且强退撕裂后下次启动必崩；统一采用**离线去重预热包（如 `D2SP` 内存预热）**。
+
+---
+
+#### 1.3 现代商业与托管运行时引擎（Unity IL2CPP / Unreal / Godot / Lua & 脚本 VM）
+
+当你在 Switch 上优化基于通用引擎或带脚本虚拟机的游戏时，按以下 6 条最高频死穴逐一动刀：
+
+1. **每帧堆分配与 GC 尖峰归零（Zero Per-Frame GC Alloc）**：
+   - 在 A57 小缓存上，托管 GC（如 Boehm GC）一次标记清扫就能造成 **`15 – 80 ms`** 的硬顿挫！热路径严禁字符串拼接（`+` / `Format`）、装箱（Boxing）、`LINQ`、每帧新建 `List/Dictionary/Lambda` 闭包；UI 数字刷新一律走预分配定长 `char[32]` 缓冲与整数转字符查表。
+2. **物理与逻辑 Tick 解耦降频（Time-Slicing & Distance Tick LOD）**：
+   - 不要让全图 200 个 NPC 全部每帧跑完整的骨骼动画、行为树、寻路和胶囊体扫掠！
+   - **分级频率标准**：主角与 15 m 内交互对象 **`60 Hz`**；15–45 m 敌人 AI 与动画状态机 **`20–30 Hz`（隔帧交错分桶 `entity_id % 3 == frame % 3`）**；>45 m 或屏幕外对象关闭骨骼蒙皮更新仅跑简化位移模拟；音频 3D 衰减与环境音参数更新锁在 **`15–20 Hz + carried dt`**。
+3. **UI 与富文本“脏驱动预排版”（Dirty-Driven Layout Caching）**：
+   - 复杂背包网格、弹幕、RPG 对话框与 HUD 绝不允许每帧重算 UTF-8 字形宽度与自动折行（实测静态预排版可将对话 UI 帧耗时从 `19.6 ms` 砍到 `10.9 ms`）；不透明全屏菜单打开时，**立刻暂停底层 3D 世界主相机渲染**（或截帧冻结加一次静态高斯模糊 `USE_PAUSE_BLUR`，切忌每帧在菜单底下继续跑完整 3D + 实时模糊！）。
+4. **全面启用硬件 `ASTC` / `BCn` 压缩并严控 Mipmap 偏置**：
+   - 检查引擎导出设置：禁止任何 3D 贴图以 `RGBA32` 未压缩格式打进 Switch 包！漫反射统一 `ASTC 6×6` / `BC1`，UI 与精细透明统一 `ASTC 4×4` / `BC7`，法线统一 `BC5`；非 UI 3D 贴图全部生成完整 Mipmap（缺 Mipmap 不仅远处闪烁摩尔纹，更会让远景小物体每次采样都跨整张 2K 大图，把 `256 KiB` GPU L2 瞬间打穿！）。
+5. **砍掉移动端杀手级透明 Overdraw（粒子、草地、体积雾）**：
+   - Tegra X1 最怕多层半透明大粒子叠在镜头前（比如轮胎烟雾、爆炸火光、瀑布水雾叠 8 层 = 瞬间吞掉 `60 MB` 带宽，帧率腰斩至 15 FPS！）。
+   - **处方**：粒子贴图裁紧透明白边（用贴合多边形 Trim Sheet 替代大正方形 Quad，省 40%+ 空白透明像素）；为近镜头大粒子设置单帧最大屏幕面积软上限或降采样半分辨率离屏粒子层（Half-Res Offscreen Particle Buffer）。
+6. **消除 `O(N²)` 触发器与宽相碰撞**：
+   - 用固定 4 m / 8 m 二维或三维稀疏均匀网格（Uniform Spatial Grid）+ 32 槽栈上候选数组替代多层指针链表的动态八叉树，在 A57 上缓存命中率可提升一个数量级。
+
+---
+
+### 二、五大常见游戏品类“保 60 FPS”定制调优路线图
+
+| 游戏品类 | 头号瓶颈特征 | 首选必杀组合拳 | 画质绝对保底项（别砍！） |
+| --- | --- | --- | --- |
+| **1. 3D 开放世界 / 拟真竞速** | 远景 Draw 破千 + 阴影/反射多遍渲染 + 流式切块尖峰 + 物理高频步进 | 次级通道 `secondary_lod=2.5–4.0` + 22 m 外小物体立体角剔除 + 30 Hz 后视镜/曝光 + 草丛去阴影（`-44%`）+ `RG11B10_Float` + 后台异步碰撞/贴图预取 | **近景 `<22 m` 车身/路面几何** + **`8×/16×` 各向异性过滤** + **精确固定物理时钟 + 原生 720p HUD** |
+| **2. 3D 动作 / 射击 / 平台跳跃** | 角色蒙皮 + 多动态光源阴影 + 战斗特效粒子暴发掉帧 + 手柄延迟敏感 | `kFramesInFlight=2` 低延迟 + `PS_EarlyZ` + 按通道智能 `TiledCache` + 烘培静态光影（仅主角与 Boss 投射实时阴影）+ 半分辨率粒子限额 | **60 FPS 帧节奏稳定性** 与 **`< 50 ms` 输入响应**（宁用 `540p+FSR` 稳 60，不跑忽快忽慢的 42 FPS 原生！） |
+| **3. 2D 精灵 / 横版动作 / 弹幕 / MMORPG** | 数千精灵 Alpha 混合带宽、大地图 PNG 解码峰值、富文本 UI 重排、软绘转 GOB | 图集按纹理合批（1000 精灵 → `< 15 draws`）或 `block-linear-720p` NEON `vld1q_u8_x4` + 脏列增量更新；`32×32` 瓦片流送（峰值 `1.11 MiB`）+ `64 MB` 硬上限 | **像素级原生 `1280×720` 1:1 点对点锐度**（严禁对 2D 像素画做非整数双线性糊化！） |
+| **4. 策略战棋 / 模拟经营 / 多单位沙盒** | 上千单位 AI 寻路、状态轮询、小文件存档卡顿与 L1D 缓存未命中 | 热字段 SoA 剥离 + AI 分帧时间片轮转 + 空间哈希网格 + 45-tick 合并异步存档（`53.1 → 0.007 ms`） | UI 滚屏跟手度（60 FPS UI）与镜头缩放平滑度 |
+| **5. 视觉小说 / 影音流媒体 / 工具客户端** | CJK 大字库吃光内存、高清视频软解烧 CPU、封面瀑布流卡主线程、SQLite `EIO` | 系统共享中文字库（省 `16–32 MB`）+ NVDEC 硬解（3 错自动切 4 线程 NEON）+ 4 线程异步封面池 + `24/6 MiB` HLS 双级环 + JSON 原子持久化 | 滚动列表零掉帧、音画/弹幕零抖动（`DanmakuClockSmoother`）、HOME 秒退不卡蓝灯 |
+
+---
+
+### 三、Switch 游戏端到端性能优化标准十步工作流（从 15 FPS 到稳锁 60 FPS）
+
+无论面对什么项目，严格按以下 10 步顺序推进，**绝不跳步、绝不盲猜**：
+
+1. **Step 1 — 锁死复现基线与 A/A 噪声底线**：建立固定种子回放或固定起跑场景（不用玩家随机可写存档！），连跑两次未修改构建测出 A/A 自然波动带（通常 `±1.5%–3%`），并嵌入顶部实时帧率/频率/Draw 微型状态栏。
+2. **Step 2 — 核实真实硬件频率与生命周期钩子**：读回确认掌机跑在官方 **`0x92220007`（`1020 CPU / 460.8 GPU / 1600 EMC`）**、底座跑在 **`0x00020004`（`1020 / 768 / 1600`）**，确认渲染期无 `FastLoad (76.8 MHz GPU)` 残留，且 `OnResume/OnFocusState` 自动重下发频率。
+3. **Step 3 — 三板斧一分钟定性真瓶颈**：① 暂停 vs 运动对照（分清渲染 vs 物理/AI）；② `720p → 540p` 纯降分辨率对照（分清 GPU 填充/带宽 vs 纯 CPU）；③ `1331 → 1600 MHz EMC` 对照（判定内存带宽饥饿度）。
+4. **Step 4 — 清零一切热路径同步 I/O 与锁阻塞（最容易白捡 5–30 ms！）**：关闭生产高频调试日志、改 256 槽异步日志环、上 3 级 `stat` 缓存、合并 >3,000 小文件为定长索引包、存档改异步双缓冲原子替换。
+5. **Step 5 — CPU 代码生成、缓存与 3 核调度手术**：部署 Smart-TSO / Pure SSA / 去非 MMIO `volatile`（配后向循环空编译器屏障）、热函数原生 NEON/CRC32C 算子、冷慢路径 `noinline` 保 48 KiB L1I、热点 Top-N ThinLTO；按 `Core 1 主模拟 (0x26) / Core 2 GPU 提交 (0x24) / Core 0 音频+流送 (0x28..0x32)` 排布线程并换上无锁 Horizon Futex。
+6. **Step 6 — GPU 命令录制与状态缓存减负**：加入管线/采样器 Epoch 记忆化、2-way L1 纹理缓存、脏位增量绑定、64 B NEON 哨兵脏段上传（禁读 WC 内存！）、保持 `0x8e4` 内联常量推送，把单 Draw CPU 成本压进 `≤ 2 µs`。
+7. **Step 7 — Maxwell 着色器编译器特化与跨 GPR 悬崖**：剥离 FS `invariant`、展平无环 `switch` 状态机、增量分批纹理累加、静态拆出 `PS_EarlyZ`（清 `KILLS_PIXELS`）、`PS_DepthAlpha` 与无符号纹理变体，把主材质压进 `≤32 / ≤64 GPR`，分级内置 GS 压进 `<30 GPR`。
+8. **Step 8 — 帧图带宽与场景分级裁剪手术**：HDR 改 `RG11B10_Float` + `HwCompression`；仅对主 3D 与多笔 UI 开启智能 `TiledCache`；切除死深度/死速度/死辉光 Pass；自动曝光与后视镜改 30 Hz 隔帧复用；次级通道叠加 `secondary_lod_scale`、草丛去阴影、22 m 外小物体零 `sqrtf` 立体角剔除。
+9. **Step 9 — 显存硬预算封顶与流式去毛刺**：核对总 RAM `≤ 3.1 GiB`（留 `≥ 96 MiB` 安全余量），全贴图转 `BCn / ASTC` + 小图/3D LUT 锁 `OneGob`，部署三池隔离 `Deko3dSlabPool` 与每帧上传配额制，彻底消灭长途切块 Hitch。
+10. **Step 10 — 帧节奏锁定、预设标定与 ABBA 真机签收**：配置 `kFramesInFlight=2 + swapchain=4` 与呈现前零延迟限帧器（`16.60 / 24.95 / 33.25 ms`）；对比 `原生 720p` vs `540p/630p + Maxwell ROP FSR 1.0`；接入 `L+R+Minus` 实时调优菜单；关闭剖析器跑交错 ABBA 真机长测，逐项如实标注 `CONFIRMED_TEST` 或 `NOT_RUN_ON_DEVICE`。
+
+---
+
+### 四、《Switch 游戏 60 项终极性能工程审计评分表》（上线前逐条打钩）
+
+#### A. CPU、缓存与 3 核并发（10 项）
+- [ ] **A01**：编译开启 `-O3 -march=armv8-a+crc+crypto -mtune=cortex-a57`，禁 `-ffast-math`，冷回退分支已外联 `noinline` 保 48 KiB L1I。
+- [ ] **A02**：热点结构已完成冷热分离（AoS → SoA），大绘制列表采用窄键间接索引排序（Indirect Sort）。
+- [ ] **A03**：非 MMIO 访存已剥离多余 `volatile`（后向循环配零指令编译器屏障 `asm volatile("" ::: "memory")`）。
+- [ ] **A04**：缓冲区哈希、等值比对、音频混音与字节翻转已采用 4 路展开硬件 `__crc32cd` 与 ARM64 NEON 向量核。
+- [ ] **A05**：重编译/虚拟机已启用 Smart-TSO（省 ~95% `dmb`）、Pure SSA 向量寄存器与零 TLS 三级间接跳转缓存。
+- [ ] **A06**：ThinLTO 严格限制在采样确认的 Top-N 最热翻译单元，未全量盲开炸内存或劣化 I-cache。
+- [ ] **A07**：线程总数与亲和性契合 **Core 0/1/2 三核角色分工**，所有应用线程优先级严格钳制在 `[0x1E .. 0x36]`。
+- [ ] **A08**：彻底消灭 `Sleep(0)` / `sched_yield()` 空转自旋与 1 ms 轮询 `WaitMultiple`，高频同步采用带 Dekker 等待者守卫的 Horizon Futex。
+- [ ] **A09**：音频逻辑与远距 AI 采用分帧降频（如音频下限 `≥15 Hz + carried dt`），掉帧时绝不反相退化翻倍开销。
+- [ ] **A10**：固定步长物理具备空间稀疏网格预加速、后台异步碰撞预取与单帧最大追赶时间让步上限（如 `48 ms` 防死亡螺旋）。
+
+#### B. GPU 录制与 Maxwell 着色器编译器（12 项）
+- [ ] **B01**：不透明主场景材质已拆出零 `discard` 的 **`PS_EarlyZ` 变体（`.dksh` `KILLS_PIXELS == 0`）**，100% 激活硬件 Early-Z 与 ZCULL。
+- [ ] **B02**：Z-Prepass 与阴影镂空绘制使用剥离了颜色输出的 **`PS_DepthAlpha` 变体**（砍光无用光照/反射纹理采样）。
+- [ ] **B03**：片元着色器输出已全部剥离 `invariant` 修饰符，解锁 `nv50_ir` 的 `FFMA` 融合（省 11%–14% SASS）。
+- [ ] **B04**：转译/生成型 GLSL 已执行无环 `for(;;) switch` 状态机线性展平，消除跨基本块假存活寄存器膨胀。
+- [ ] **B05**：多抽头降采样/滤波着色器采用分批增量累加（拒绝一次挂起 16 个 `vec4` 采样撑爆 68+ GPR）。
+- [ ] **B06**：全库热点片元着色器 GPR 已审计：核心大面积着色器进入 **`≤ 32 GPR`（黄金满配）** 或至少 **`≤ 64 GPR`**，零 `>128 GPR` 泛用 GS。
+- [ ] **B07**：无 Mipmap 的 `sampler3D`（如 3D 色彩 LUT）统一使用 `textureLod(..., 0.0)` 替代慢速半率 `textureGrad`。
+- [ ] **B08**：未迷信 `uam 1.1.0` 的 `mediump`（已反汇编验证真实机器码与 GPR 数）；GLSL `main()` 无提前 `return`。
+- [ ] **B09**：离线着色器包已完成编译后字节级 SHA-256 去重（消除重复微码吃掉的 25%+ VRAM）。
+- [ ] **B10**：单笔 Draw 平均 CPU 录制耗时 **`≤ 2.5 µs`**（具备管线/采样器 Epoch 缓存与 2-way L1 纹理查找表）。
+- [ ] **B11**：常量更新坚持 Maxwell `0x8e4` (`CB_DATA`) `16–64 B` 增量内联推送（`direct_ubo = 0`），预热 C$/L2 并根除右半屏白闪。
+- [ ] **B12**：绝不读取 Write-Combined (`CpuUncached`) 映射内存；动态大缓冲上传采用 64 B NEON 哨兵差异扫描，提交前必发 `dsb st`。
+
+#### C. 帧图（Frame-Graph）、带宽与场景裁剪（10 项）
+- [ ] **C01**：无独立 Alpha 需求的 HDR 渲染目标已从 `RGBA16_Float` 升级为 **`RG11B10_Float` + `HwCompression`**（2× ROP + 省半带宽）。
+- [ ] **C02**：最终 LDR `RGB10A2_Unorm` 交换链已**关闭** `HwCompression` 并严禁无守卫 `DiscardColor(0)`（根除全屏纯白无 HUD 闪屏）。
+- [ ] **C03**：Maxwell 硬件 `TiledCache (128×64)` 采用**按通道智能选择开启**（仅主 3D 彩色+深度与多笔 UI 开启；阴影与单 Quad 后处理关闭，0 无效冲刷）。
+- [ ] **C04**：已审计并彻底切除帧图中的死深度解析（`-3.68 MB/帧`）、死速度缓冲及关闭态下的死辉光/死 FXAA 采样（省 `85–100+ MB/帧`）。
+- [ ] **C05**：自动曝光亮度金字塔与车内小后视镜/静态环境反射已启用 **30 Hz 隔帧时间复用**（奇数帧零重绘零屏障）。
+- [ ] **C06**：4 KiB 级帧末自动曝光读回使用独立 `CpuUncached | GpuUncached` 小块，消除帧中 `DkBarrier_Full` L2 冲刷。
+- [ ] **C07**：次级反射/后视镜/光照通道独立应用 `secondary_lod_scale (2.5–4.0×)`，在保持主 720p 镜头锐利的同时大幅削减次级几何面数。
+- [ ] **C08**：草丛、碎石与微小摆件已关闭无意义的实时阴影投射（省 40%+ 阴影面数），且绝不每帧在 CPU 动态重建静态阴影空间树。
+- [ ] **C09**：远景小物体立体角剔除采用平方比 `r² < k · d²`（零 `sqrtf`）并设有 `≥22 m` 近景硬保护区，动态高速行驶零 Pop-in 闪烁。
+- [ ] **C10**：单帧总 LPDDR4 读写流量在 60 FPS 目标下控制在 **`≤ 240–280 MB / 帧`** 安全红线内。
+
+#### D. 统一内存（3.2 GiB）、显存池与包体瘦身（10 项）
+- [ ] **D01**：已制定总和 **`≤ 3.10 GiB`** 的分池物理内存硬预算表，永久保留 **`≥ 96–128 MiB`** 安全护栏，且成品 NACP `0x3035 == 0`（省 96 MiB 录像预留）。
+- [ ] **D02**：所有 GPU 资源由三池隔离 `Deko3dSlabPool`（`UploadRing` / `ShaderCodeHeap` / `ImageSlabPool`）子分配，运行期零逐对象 `dkMemBlockCreate`。
+- [ ] **D03**：`UploadRing` 严格遵守**单帧切片内绝不回绕**原则（重负载帧走按帧槽绑定的 `4 MiB` 溢出链，过 Fence 后回收）。
+- [ ] **D04**：动态纹理销毁全部走 `FreeImageDeferred(frame_slot)` 延迟回收，且空闲链表具备相邻跨度自动合并（零长期碎片）。
+- [ ] **D05**：逐一核查全部线程栈大小（工作线程 `256 KiB – 1 MiB`），无桌面遗留 `16–64 MiB × N` 巨型空栈浪费。
+- [ ] **D06**：所有 3D/2D 大贴图均采用硬件 `BC1..BC7` 或 `ASTC 4×4..8×8` 压缩驻留（拒绝未压缩 `RGBA8` 裸奔），且 `3D` 纹理与扁平图已设 `DkTileSize_OneGob`。
+- [ ] **D07**：掌机 `max_tex_size` 剥离 Mip-0 具备三重合法性守卫（有 Mip 链、独立 Mip 页偏移、非 UI/HUD/LUT）。
+- [ ] **D08**：跨平台分配对齐遵守 Switch 1 `svcMapMemory` `4 KiB` 对齐与次世代 `mimalloc <= 64 KiB` 对齐红线。
+- [ ] **D09**：已用 `aarch64-none-elf-size -A` 审计 `.rela.dyn` 与 `.data` 大静态表，用系统共享 CJK 字体替代内置 30 MB TTF。
+- [ ] **D10**：大型 RomFS / Multi-NSP 已在打包末尾接入 **HOS 12.0+ 原生 NCA LZ4 (`--level 9 --blocksize 65536`) + 跨文件块去重** 并经 `keptcheck`/`--verify` 校验。
+
+#### E. SD 卡 I/O、流式加载与冷启动首帧（10 项）
+- [ ] **E01**：主线程与渲染提交线程在游玩期 **100% 零同步磁盘读写、零同步解压**。
+- [ ] **E02**：生产构建已关闭高频格式化日志；运行期日志走无阻塞环形队列 / 限流 `BootLogSink`（且严禁调 `fflush(NULL)`）。
+- [ ] **E03**：高频 VFS `stat()` / `exists()` 已配备多级内存索引缓存（如 `1024/16384/8192` 槽或预生成 `vfs_index.bin`）。
+- [ ] **E04**：超过 3,000 个的散碎小资源已归并为定长索引包（如 `ACRP`：不整包解压、松散 MOD 覆盖优先）。
+- [ ] **E05**：`sdmc:` 上已禁用 SQLite 与无界运行期磁盘 Shader Cache（防 `EIO=1802` 与断电文件撕裂）。
+- [ ] **E06**：存档写入采用合并节流（如 45-tick 合并）+ 后台线程先写临时文件校验再原子双 `rename` 切换。
+- [ ] **E07**：大纹理/大地图解码采用分块/分带流式直推（解码临时堆峰值 `≤ 2–4 MiB`），且每帧上传字节设有平滑配额上限。
+- [ ] **E08**：流送池设有硬字节上限与切图即时 LRU 驱逐，杜绝“先装新关再卸旧关”的双倍重叠 OOM。
+- [ ] **E09**：冷启动首帧仅加载极轻量 Logo/鸣谢画面（`< 1.5–2.5 s` 点亮可见首帧），重型赛道/着色器预热后置到带进度条异步阶段。
+- [ ] **E10**：干净新卡冷启与携带历史升级旧存档冷启两条路径均已完成实测。
+
+#### F. 帧节奏、低延迟上采样、热管理与科学评测（8 项）
+- [ ] **F01**：在途帧与交换链锁定为 **`kFramesInFlight = 2` + `kNumSwapchainBuffers = 4`**，拒绝 3 帧在途粘滞延迟与补帧假帧。
+- [ ] **F02**：`dkQueuePresentImage` 前已接入微秒级零延迟呈现起搏器（`16.60 / 24.95 / 33.25 ms`），菜单不跑飞 120 FPS、30 FPS 档节奏均匀。
+- [ ] **F03**：若启用 Maxwell FSR 1.0，采用纯 ROP 片元着色器实现（无 `UsageLoadStore`）、带 `[0, active_size-1]` `texelFetch` 活跃边界钳位且支持 `0%` 锐化 `EASU_DIRECT`。
+- [ ] **F04**：3D 降分辨率渲染与 2D 视频 / 开场画面 / HUD 原生 `1280×720` 完全解耦，UI 字体锐利且无视口裁剪或底边拉丝。
+- [ ] **F05**：官方 `apmSetPerformanceConfiguration`（掌机 `0x92220007` `460.8 MHz` / 底座 `0x00020004` `768 MHz`）已在启动、休眠唤醒与 HOME 切回焦点时可靠重下发，且无 `FastLoad` 残留。
+- [ ] **F06**：内置零重启实时性能微 HUD 与热键调优菜单（`L+R+Minus`），预设切换不触发长耗时管线重编。
+- [ ] **F07**：所有宣称有效的性能优化均经过 **A/A 负控 + 交错 ABBA/BAAB + 关闭剖析器纯跑 + 同机位截图核验**，无“砍掉有效画面换假高帧”。
+- [ ] **F08**：连续 20–30 分钟机身热稳态长跑无降频崩溃、无句柄/显存缓慢泄漏，所有尚未在物理真机验证的改动均诚实标注 **`NOT_RUN_ON_DEVICE`**。
+
+
+---
+
+### 五、生产级工具模板：交错分桶 Tick 降频调度器（C++17）与 ABBA 科学跑分裁决脚本（Python 3）
+
+#### 5.1 零突刺交错分桶 AI / 动画 / 音频距离降频调度器（`StaggeredTickScheduler`）
+
+许多开发者做“隔 3 帧更新一次 AI”时写成 `if (frame % 3 == 0) UpdateAll200Agents();`，结果第 0 帧耗时 `22 ms` 掉帧、第 1–2 帧耗时 `9 ms` 空闲，制造严重锯齿帧时间！**必须按 `slot_id % interval == frame % interval` 均匀摊平到每一帧**，并精确补偿累计 `carried_dt`：
+
+```cpp
+#include <algorithm>
+#include <cstdint>
+#include <vector>
+
+class StaggeredTickScheduler {
+ public:
+  void Resize(size_t max_entities) {
+    carried_dt_.assign(max_entities, 0.0f);
+  }
+
+  // 根据距主相机平方距离 d2 自动决定更新分频（零 sqrtf！），并将负载均匀打散到连续帧：
+  //   d2 <= 15m^2 (225)   -> interval = 1 (60 Hz 满速)
+  //   d2 <= 45m^2 (2025)  -> interval = 2 (30 Hz，奇偶帧各跑 50% 实体)
+  //   d2 >  45m^2         -> interval = 4 (15 Hz，每帧仅跑 25% 远景实体，地板 >=15 Hz！)
+  bool ShouldTickEntity(uint32_t entity_id, float dist_sq, float frame_dt,
+                        uint64_t frame_index, bool urgent_event,
+                        float& out_effective_dt) noexcept {
+    if (entity_id >= carried_dt_.size()) {
+      out_effective_dt = frame_dt;
+      return true;
+    }
+    // 掉帧保护：若当前单帧已跌破 ~35 FPS (frame_dt > 0.028s)，自动收缩最大分频保 >=15 Hz 逻辑下限
+    uint32_t interval = (dist_sq <= 225.0f) ? 1u : ((dist_sq <= 2025.0f) ? 2u : 4u);
+    const uint32_t max_safe_interval =
+        (frame_dt > 0.0f) ? std::max<uint32_t>(1u, static_cast<uint32_t>((1.0f / 15.0f) / frame_dt + 0.1f)) : 1u;
+    interval = std::min(interval, max_safe_interval);
+
+    carried_dt_[entity_id] += frame_dt;
+    if (urgent_event || interval <= 1u || ((entity_id % interval) == (frame_index % interval))) {
+      out_effective_dt = carried_dt_[entity_id];
+      carried_dt_[entity_id] = 0.0f;
+      return true;
+    }
+    out_effective_dt = 0.0f;
+    return false;
+  }
+
+ private:
+  std::vector<float> carried_dt_;
+};
+```
+
+---
+
+#### 5.2 标准 A/A 负控 + 交错 ABBA 帧时间统计与显著性自动裁决脚本（`judge_abba_perf.py`）
+
+将实机导出的四轮帧时间日志（`A1.csv`, `B1.csv`, `B2.csv`, `A2.csv`，每行一个毫秒浮点数 `frame_ms`）喂给此脚本，自动剔除首尾预热帧，输出 **平均 FPS、中位帧耗时、P95、P99、1% Low FPS、0.1% Low FPS、A/A 温度漂移噪声底线**，并给出 **`KEEP（显著正收益）` / `DROP_NOISE（落入噪声带，拒合入防代码腐化）` / `REGRESSION（负优化回退）`** 硬裁决：
+
+```python
+#!/usr/bin/env python3
+"""Scientific A/A + ABBA Switch Frame-Time Benchmark Judge."""
+import math
+import statistics
+import sys
+from pathlib import Path
+from typing import List, Dict
+
+def load_frame_ms(path: Path, warmup_drop: int = 120, tail_drop: int = 30) -> List[float]:
+    vals = []
+    for raw in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        s = raw.strip().split(",")[0].strip()
+        try:
+            v = float(s)
+            if 0.5 <= v <= 2000.0:
+                vals.append(v)
+        except ValueError:
+            continue
+    if len(vals) > warmup_drop + tail_drop + 60:
+        vals = vals[warmup_drop : len(vals) - tail_drop]
+    if not vals:
+        raise RuntimeError(f"No valid frame_ms samples in {path}")
+    return vals
+
+def summarize(samples: List[float]) -> Dict[str, float]:
+    s = sorted(samples)
+    n = len(s)
+    mean_ms = statistics.fmean(s)
+    p50 = s[n // 2]
+    p95 = s[min(n - 1, int(n * 0.95))]
+    p99 = s[min(n - 1, int(n * 0.99))]
+    worst_1pct = s[max(0, int(n * 0.99)) :]
+    worst_01pct = s[max(0, int(n * 0.999)) :]
+    low_1_fps = 1000.0 / statistics.fmean(worst_1pct)
+    low_01_fps = 1000.0 / statistics.fmean(worst_01pct)
+    hitches_35ms = sum(1 for x in s if x >= 35.0)
+    return {
+        "frames": float(n),
+        "avg_fps": 1000.0 / mean_ms,
+        "mean_ms": mean_ms,
+        "p50_ms": p50,
+        "p95_ms": p95,
+        "p99_ms": p99,
+        "1pct_low_fps": low_1_fps,
+        "01pct_low_fps": low_01_fps,
+        "hitches_35ms": float(hitches_35ms),
+    }
+
+def judge_abba(a1_p: Path, b1_p: Path, b2_p: Path, a2_p: Path) -> int:
+    a1, b1, b2, a2 = map(load_frame_ms, (a1_p, b1_p, b2_p, a2_p))
+    sa1, sb1, sb2, sa2 = map(summarize, (a1, b1, b2, a2))
+    sa_all = summarize(a1 + a2)
+    sb_all = summarize(b1 + b2)
+
+    # A/A thermal & run-to-run drift baseline
+    aa_drift_pct = abs(sa2["mean_ms"] - sa1["mean_ms"]) / sa_all["mean_ms"] * 100.0
+    bb_drift_pct = abs(sb2["mean_ms"] - sb1["mean_ms"]) / sb_all["mean_ms"] * 100.0
+    noise_floor_pct = max(aa_drift_pct, bb_drift_pct, 1.0)
+
+    delta_ms = sb_all["mean_ms"] - sa_all["mean_ms"]
+    gain_pct = -delta_ms / sa_all["mean_ms"] * 100.0
+    p99_delta_ms = sb_all["p99_ms"] - sa_all["p99_ms"]
+
+    print("=== Interleaved ABBA Switch Frame-Time Report ===")
+    for tag, st in [("A1 (Base)", sa1), ("B1 (Cand)", sb1), ("B2 (Cand)", sb2), ("A2 (Base)", sa2),
+                    ("A_POOL   ", sa_all), ("B_POOL   ", sb_all)]:
+        print(f"  {tag}: avg={st['avg_fps']:5.2f} FPS ({st['mean_ms']:6.2f} ms) | "
+              f"P50={st['p50_ms']:5.2f} P95={st['p95_ms']:5.2f} P99={st['p99_ms']:6.2f} ms | "
+              f"1%Low={st['1pct_low_fps']:5.2f} FPS | >=35ms={int(st['hitches_35ms'])}")
+
+    print(f"\nNoise Floor (max A/A, B/B drift): {noise_floor_pct:.2f}% (2x gate = {2.0 * noise_floor_pct:.2f}%)")
+    print(f"Net Mean Delta: {delta_ms:+.3f} ms ({gain_pct:+.2f}%), P99 Delta: {p99_delta_ms:+.3f} ms")
+
+    if gain_pct >= 2.0 * noise_floor_pct and p99_delta_ms <= 0.5:
+        print("VERDICT: KEEP (Statistically significant speedup above 2x thermal noise floor!)")
+    elif gain_pct <= -noise_floor_pct or p99_delta_ms >= 1.5:
+        print("VERDICT: REGRESSION (Revert immediately and record in Chapter 13 anti-pattern ledger!)")
+    else:
+        print("VERDICT: DROP_NOISE (Within 2x noise band — do not add code complexity for unverified micro-tweaks!)")
+    return 0
+
+if __name__ == "__main__":
+    if len(sys.argv) != 5:
+        print("Usage: python judge_abba_perf.py A1.csv B1.csv B2.csv A2.csv")
+        raise SystemExit(2)
+    raise SystemExit(judge_abba(*(Path(x) for x in sys.argv[1:5])))
+```

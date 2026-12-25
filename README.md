@@ -1,30 +1,35 @@
-# Nintendo Switch Game Porting & 60 FPS Optimization Skill (`switch-game-porting`)
+# Nintendo Switch Game Porting & 60 FPS Performance Optimization Skill (`switch-game-porting`)
 
-一套从多个真实 Nintendo Switch 移植、静态重编译、动态二进制重托管与洁净室原生重写项目中提炼的**生产级 AI Agent Skill 与完整工程百科全书**（支持 **Antigravity**、`npx skills`、**Claude Code**、**Codex**、**Cursor** 等支持 `SKILL.md` 规范的 AI 编程助手）。
+一套采用 **“游戏移植工程 50% ✕ 游戏性能优化工程 50%” 双核等权（`1:1`）架构**、从多个真实量产级 Nintendo Switch 项目中无损提炼的**生产级 AI Agent Skill 与完整工程百科全书**（共 **26 份核心文档 / 25 册专题专著**，全面兼容 **Antigravity**、`npx skills`、**Claude Code**、**Codex**、**Cursor** 等支持 `SKILL.md` 规范的 AI 编程助手）。
 
-A production-grade AI Agent Skill and engineering encyclopedia for porting, rehosting, statically recompiling, packaging, and optimizing games & native applications for Nintendo Switch (`libnx` / `deko3d` / `Mesa` / `DXVK+NVK` / Cortex-A57 / GM20B Maxwell).
+A dual-core, equal-weight (**50% End-to-End Game Porting ✕ 50% Hardcore Tegra X1 30/40/60 FPS Performance Optimization**) AI Agent Skill and production engineering encyclopedia for Nintendo Switch (`libnx` / `deko3d` / `OpenGL Mesa` / `Vulkan NVK & DXVK` / `Unity & Unreal & Godot & SDL3 & Custom C++` / Cortex-A57 / GM20B Maxwell).
+
+---
+
+## 双核等权架构总览 | Dual-Core 50:50 Architecture
+
+| 维度 | 第一主干：Switch 游戏移植与跨端生态工程（50% · 11 册专著） | 第二主干：Switch 游戏 60 FPS 性能极致优化工程（50% · 11 册专著） |
+| --- | --- | --- |
+| **适用场景** | 从零把 PC / 主机 / Android / 街机 / 开源引擎游戏搬上 Switch 实机并打包发布 | 把**任何已在 Switch 运行的游戏或引擎**从 15–25 FPS 优化至稳锁 30/40/60 FPS、消除顿挫/OOM/白闪 |
+| **标准总流程** | `Phase P0 → Phase P6` 七阶段端到端移植闭环 | `Stage O0 → Stage O6` 七阶段端到端性能优化闭环 + 10 步改造流 |
+| **红线与防坑** | **25 条移植与实机生存红线**（防 `2128-0007` 紫屏、死锁、拒装） | **20 条性能退化红线** + **75+ 项已实测证伪的“伪优化”黑名单** |
+| **硬件/底层深度** | 6 大移植路线、5 种 HOS 虚拟内存映射、NEON 异常蹦床、Bionic/Linux/Win32 ABI、`libdeko3d 0.5.0` `--wrap` 驱动修复、FAT32 Multi-NSP + **HOS 12.0+ 原生 NCA LZ4 压缩** | Tegra X1 Roofline 带宽模型（揭示底座 `768 MHz` 不升带宽真相）、**Maxwell 32/64-GPR 断崖表**、ARM64 NEON/`__crc32cd` 算子库、3 核无锁 Horizon Futex、`uam/nv50_ir` 状态机展平、**原生 720p 七大帧图带宽手术**、按通道 `TiledCache`、`Deko3dSlabPool`、纯 ROP FSR 1.0 与 **60 项终审评分卡** |
 
 ---
 
 ## 核心覆盖能力 | What's Inside
 
-- **六大移植路线选型与架构蓝图**：
-  1. 洁净室原生 C++17 引擎重写 + 离线资产烘焙（*Assetto Corsa* / *LaTale* 级）
-  2. 开源跨平台引擎 / UI 应用原生移植（Xash3D / Borealis + `libmpv` NVDEC）
-  3. Android ARM64 `.so` 同进程原生重托管（Bionic ↔ Newlib 逐字节 ABI 垫片 + Fake JVM）
-  4. Windows x86-32 PE 静态重编译（Smart-TSO + Pure SSA NEON + Top-N Clang ThinLTO）
-  5. Xbox 360 PowerPC XEX 静态重编译（ReXGlue + 4.5 GiB 多视图内存 + NEON 安全异常蹦床 + 离线 `.dkpk`）
-  6. 街机 Linux `i386` ELF32 动态翻译（自研 ELF32/Variant-2 TLS + 嵌入式 `Box64` ARM64 DynaRec）
-- **Tegra X1 (Cortex-A57 + GM20B Maxwell) 五层 60 FPS 深度优化体系**：
-  - CPU / 静态重编译 / JIT / 333 Hz 固定步物理与碰撞加速
-  - GPU / `libdeko3d 0.5.0` 汇编级驱动 Bug `--wrap` 修复 / `uam` 着色器 GPR 悬崖突破 / 按通道选择性 `TiledCache` / 实机纯白闪屏六步排障法
-  - 离屏目标协同缩容 / FSR 1.0 `EASU_DIRECT` / 阴影与反射减负 / 动态分辨率（DRS）
-  - 3.2 GiB 内存硬预算池 / `ACRP` 小文件归并 / 异步日志与 12 代容灾原子存档
-  - 4 层实机 PC/FP 采样剖析器、官方 APM 时钟钩子与 **75+ 项已实测证伪的“伪优化”黑名单**
-- **封装、FAT32 多包与 HOS 12.0+ 原生 NCA LZ4 压缩**：
-  - 生产级 `npdm.json`、NACP `0x3035 == 0` 防紫屏契约、`switch-tools` `elf2nso` 回读、Base + AddOnContent DLC 多 NSP，以及 **`hacBrewPackLZ` / `hbptool` 原生 NCA LZ4 + 16K/64K 跨文件块级去重标准流水线**
-- **代码行级范式（`❌ vs ✅`）、跨端 MOD 转换管线与项目工程总宪章**：
-  - 20 条行级代码范式、6 大底层子系统手把手实现、5 类着色器预编译脚本链、洁净室与开源许可证防火墙、五级验收证据链与多 Agent 协作隔离规范。
+### 第一主干：Switch 游戏移植与封装生态（11 册专著：`01`–`08`, `14`–`16`）
+1. **六大移植路线选型与架构蓝图**：洁净室原生 C++17 重写、开源跨平台引擎/UI 移植（Xash3D / Borealis + `libmpv` NVDEC）、Android ARM64 `.so` 同进程重托管、Windows x86-32 PE 静态重编译、Xbox 360 PPC XEX 静态重编译、街机 Linux `i386` ELF32 `Box64` ARM64 DynaRec。
+2. **工具链、Horizon OS 内核与图形驱动避坑**：零 Docker `SwitchWindows.cmake`、强符号 `__appInit()` 抢先自取 `KProcess`（破 `SessionCountMax=1` 独立 NSP 秒崩）、`libdeko3d 0.5.0` 汇编级驱动缺陷 `--wrap` 修补、12 代容灾原子存档与安全退出（防 HOME 蓝灯卡死）。
+3. **跨端 MOD 转换、FAT32 分包与 HOS 12.0+ 原生 NCA LZ4 压缩**：生产级 `npdm.json`、NACP `0x3035 == 0` 铁律、`switch-tools` `elf2nso` 段回读、Base + AddOnContent DLC 多 NSP，以及 **`hacBrewPackLZ` / `hbptool` 原生 NCA LZ4 + 16K/64K 跨文件块去重脚本流（省 `13.6%–75.3%` 体积）**。
+
+### 第二主干：Switch 游戏 30/40/60 FPS 性能极致优化（11 册专著：`09`–`13`, `20`–`25`）
+1. **Tegra X1 微架构与 Roofline 帧预算工程学（`20`）**：3 颗应用核 Cortex-A57（`48K L1I / 32K L1D / 2M L2`）、`21.3 / 25.6 GB/s` 共享 LPDDR4 扣税账本、GM20B 各官方 APM 档算力、**32/64-GPR 占用率断崖表**与 30/40/60 FPS 逐阶段毫秒 & MB/帧硬预算。
+2. **ARM64 NEON SIMD 算子库、L1D 局部性与 3 核无锁调度（`09`, `21`）**：4 路展开硬件 `__crc32cd` 动态环指纹、NEON FMA 混音/无分支比对/索引翻转归一化、冷热 SoA 剥离、窄键间接索引排序、去非 MMIO `volatile` + 后向循环空屏障（缩 NRO `-6.28 MB`）、Smart-TSO + Pure SSA、**Core 0/1/2 角色拓扑 + Dekker 守卫 Horizon Futex** 与 10 层 333 Hz 碰撞加速栈。
+3. **Maxwell 编译器（`uam/nv50_ir`）减压与原生 720p 帧图手术（`10`, `22`）**：无环 `for(;;) switch` 状态机线性展平（`>64 GPR` 重着色器减少 **57%–94%**）、剥离 FS `invariant`、4-tap 增量累加、静态拆出 `PS_EarlyZ`（清 `KILLS_PIXELS`，实机单刀翻倍帧率）与 `PS_DepthAlpha`、**按通道智能选择性 `TiledCache`（阴影与单 Quad 0 Flush）**、`RG11B10_Float`（2× ROP）、30 Hz 曝光与后视镜、切死深度/死速度/死辉光，以及 64B NEON WC 哨兵（`-92.2%` 拷贝量）。
+4. **显存 `Deko3dSlabPool`、压缩纹理与零卡顿流送（`12`, `23`）**：三池物理隔离 `Deko3dSlabPool`（`UploadRing` 帧内禁回绕 + 4 MiB 溢出链 + `ImageSlabPool` Fence 延迟合并回收）、`BC1..BC7` 与 `ASTC 4×4..8×8` 位宽矩阵、`DkTileSize_OneGob`、2-Way L1 纹理缓存、三重守卫 `max_tex_size=512` 与分帧配额无毛刺流送。
+5. **帧节奏、最低输入延迟、纯 ROP FSR 1.0 与全引擎 60 项终审（`11`, `13`, `24`, `25`）**：Vblank 量化定律、`in_flight=2 + swapchain=4`、呈现前微秒级零延迟起搏器、纯 ROP 片元版 FSR 1.0（活跃边界钳位 + `EASU_DIRECT` + 3D/2D 分流）、机内 `L+R+Minus` 11 项实时中文调优菜单、**`deko3d`/OpenGL/Vulkan/Unity/Unreal/Godot 全栈优化处方**、75+ 伪优化黑名单与 **《60 项终极性能工程审计评分表》**。
 
 ---
 
@@ -40,8 +45,8 @@ npx skills add ArakiW/switch-game-porting-skill
 - **项目级安装**（随项目版本库共享）：将 `skills/switch-game-porting` 复制到项目根目录 `.agents/skills/switch-game-porting`
 
 ### 方式 3：在 Claude Code / Cursor / Codex 中使用
-将 `skills/switch-game-porting` 复制到对应工具的 `skills/` 目录（如 `~/.claude/skills/` 或 `.agents/skills/`），或直接让人类开发者阅读单文件完整合集：
-- 单文件离线通读版：[`docs/switch-game-porting-compendium.md`](./docs/switch-game-porting-compendium.md)
+将 `skills/switch-game-porting` 复制到对应工具的 `skills/` 目录（如 `~/.claude/skills/` 或 `.agents/skills/`），或直接阅读单文件完整合集：
+- 单文件离线通读版（全 26 章带文内锚点跳转）：[`docs/switch-game-porting-compendium.md`](./docs/switch-game-porting-compendium.md)
 
 ---
 
@@ -51,29 +56,40 @@ npx skills add ArakiW/switch-game-porting-skill
 switch-game-porting-skill/
 ├── skills/
 │   └── switch-game-porting/
-│       ├── SKILL.md                                                   # Skill 入口总纲、路线决策树与 25 条实机红线
+│       ├── SKILL.md                                                   # 双核等权总纲（Phase P0-P6 移植 ✕ Stage O0-O6 优化 + 45 条双红线）
 │       └── references/
+│           ├── [第一主干：Switch 游戏移植与跨端生态专著群 · 11 册]
 │           ├── 01-porting-routes-and-architecture.md                  # 六大移植路线与架构剖析
 │           ├── 02-toolchain-cmake-linker-tricks.md                    # 工具链、CMake、ThinLTO 与链接器技巧
-│           ├── 03-horizon-os-memory-threads-abi.md                    # HOS 内存别名、异常蹦床、TLS、ABI 与生命周期
-│           ├── 04-graphics-deko3d-opengl-vulkan-shaders.md            # deko3d 0.5.0 驱动修复、Mesa/DXVK/NVK 与 uam
+│           ├── 03-horizon-os-memory-threads-abi.md                    # HOS 内存别名、__appInit 会话抢占、异常蹦床与 ABI
+│           ├── 04-graphics-deko3d-opengl-vulkan-shaders.md            # deko3d 0.5.0 驱动修复、Mesa/DXVK/NVK 与 uam 避坑
 │           ├── 05-audio-input-fs-network-saves-ui.md                  # 音频、输入、文件系统、12 代原子存档与共享字体
 │           ├── 06-packaging-nsp-nro-fat32-release.md                  # NRO/NSO/NSP、NPDM/NACP、FAT32 多包与 NCA LZ4 压缩
 │           ├── 07-debugging-crashes-emulators-qa.md                   # 错误码速查、模拟器差异矩阵与防假绿 QA
-│           ├── 08-project-chronicles-and-records.md                   # 真实移植工程里程碑、格式布局与排障案例档案
-│           ├── 09-opt-cpu-recomp-jit-physics.md                       # CPU、静态重编译、Box64 DynaRec 与物理碰撞优化
-│           ├── 10-opt-gpu-maxwell-shaders-rendering.md                # GPU、Maxwell 着色器、NEON 哨兵与白闪终极排障
-│           ├── 11-opt-scene-lod-shadows-quality.md                    # 场景裁剪、LOD、阴影、FSR 1.0/DRS 与预设工程
-│           ├── 12-opt-memory-io-loading-slimming.md                   # 内存预算、SD I/O 缓存、启动延迟与包体瘦身
-│           ├── 13-opt-profiling-and-anti-patterns.md                  # 性能剖析器、APM 调频与 75+ 伪优化黑名单
+│           ├── 08-project-chronicles-and-records.md                   # 真实移植工程里程碑、格式字节布局与排障案例档案
 │           ├── 14-game-types-engines-decompile-and-github-reuse.md    # 8 类游戏蓝图、反编译指南、开源复用与许可防火墙
 │           ├── 15-mod-compatibility-and-pc-to-switch-conversion.md    # MOD 兼容架构与跨端/跨代 MOD 转换工程
 │           ├── 16-operational-workflows-and-scripts-cookbook.md       # 着色器预编译、构建、NCA LZ4 打包与 QA 实操脚本
-│           ├── 17-decision-playbook-and-bottleneck-recommendations.md # 10 类项目画像与 6 大硬件瓶颈对症决策教程
-│           ├── 18-code-idioms-and-implementation-tutorials.md         # 20 条行级范式、6 大子系统实现与 5 堂优化实战课
-│           └── 19-project-governance-and-engineering-rules.md         # 工程总宪章、证据五态、门禁冻结律与多 Agent 规范
+│           │
+│           ├── [第二主干：Tegra X1 微架构与 60 FPS 性能优化专著群 · 11 册]
+│           ├── 09-opt-cpu-recomp-jit-physics.md                       # CPU、Smart-TSO、Pure SSA、Box64 DynaRec 与 333Hz 碰撞栈
+│           ├── 10-opt-gpu-maxwell-shaders-rendering.md                # GPU 录制、64B NEON WC 哨兵、软绘转 GOB 与白闪六步排障
+│           ├── 11-opt-scene-lod-shadows-quality.md                    # 场景裁剪、次级通道差异化 LOD、阴影反射与画质预设
+│           ├── 12-opt-memory-io-loading-slimming.md                   # 3.2 GiB 内存治理、SD I/O 缓存、首帧加速与包体瘦身
+│           ├── 13-opt-profiling-and-anti-patterns.md                  # 剖析工具链、APM 调频、ABBA 规程与 75+ 伪优化黑名单
+│           ├── 20-opt-tegra-x1-microarch-roofline-and-budgets.md      # Tegra X1 微架构、25.6GB/s 带宽扣税、GPR 断崖与帧预算账本
+│           ├── 21-opt-arm64-neon-simd-cache-and-lockfree-scheduling.md# ARM64 NEON/CRC32C 算子库、32K L1D SoA 与 3 核无锁 Futex
+│           ├── 22-opt-maxwell-shader-compiler-and-framegraph-surgery.md# uam/nv50_ir 状态机展平、Early-Z 与原生 720p 七大帧图手术
+│           ├── 23-opt-vram-slab-allocator-textures-and-streaming.md   # Deko3dSlabPool 三池显存子分配、BCn/ASTC/OneGob 与无毛刺流送
+│           ├── 24-opt-frame-pacing-input-latency-upscaling-and-hud.md # Vblank 帧节奏起搏器、低延迟纯 ROP FSR 1.0 与实时调优菜单
+│           ├── 25-opt-genre-playbooks-and-end-to-end-60fps-audit.md   # 全引擎(deko3d/GL/VK/Unity/UE/Godot)优化处方与 60 项终审表
+│           │
+│           └── [双核通用枢纽群 · 3 册]
+│               ├── 17-decision-playbook-and-bottleneck-recommendations.md # 10 类项目选型与 6 大硬件瓶颈对症决策教程
+│               ├── 18-code-idioms-and-implementation-tutorials.md     # 20 条行级代码范式、6 大子系统实现与 5 堂优化改造课
+│               └── 19-project-governance-and-engineering-rules.md     # 工程总宪章、证据五态、门禁冻结律与多 Agent 规范
 ├── docs/
-│   └── switch-game-porting-compendium.md                              # 单文件完整合并版（含全书目录与文内锚点跳转）
+│   └── switch-game-porting-compendium.md                              # 单文件完整合并版（全 26 章目录与文内锚点跳转）
 ├── LICENSE                                                            # MIT License
 └── README.md
 ```
