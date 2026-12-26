@@ -1,8 +1,20 @@
-# Nintendo Switch Game Porting & 60 FPS Performance Optimization Skill (`switch-game-porting`)
+<div align="center">
 
-一套采用 **“游戏移植工程 50% ✕ 游戏性能优化工程 50%” 双核等权（`1:1`）架构**、从多个真实量产级 Nintendo Switch 项目中无损提炼的**生产级 AI Agent Skill 与完整工程百科全书**（共 **26 份核心文档 / 25 册专题专著**，全面兼容 **Antigravity**、`npx skills`、**Claude Code**、**Codex**、**Cursor** 等支持 `SKILL.md` 规范的 AI 编程助手）。
+# Nintendo Switch 游戏移植与 60 FPS 性能优化双核 Skill (`switch-game-porting`)
 
-A dual-core, equal-weight (**50% End-to-End Game Porting ✕ 50% Hardcore Tegra X1 30/40/60 FPS Performance Optimization**) AI Agent Skill and production engineering encyclopedia for Nintendo Switch (`libnx` / `deko3d` / `OpenGL Mesa` / `Vulkan NVK & DXVK` / `Unity & Unreal & Godot & SDL3 & Custom C++` / Cortex-A57 / GM20B Maxwell).
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-请我喝冰可乐%20%7C%20Buy%20me%20a%20Cold%20Cola-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/arakiw)
+
+一套采用 **“游戏移植工程 50% ✕ 游戏性能优化工程 50%” 双核等权（`1:1`）架构**、从多个真实量产级 Nintendo Switch 项目中无损提炼的**生产级 AI Agent Skill 与完整工程百科全书**。
+
+</div>
+
+[English](README_EN.md) | **简体中文**
+
+![Architecture](https://img.shields.io/badge/architecture-50%25%20%E7%A7%BB%E6%A4%8D%20%C3%97%2050%25%20%E4%BC%98%E5%8C%96-brightgreen)
+![Manuals](https://img.shields.io/badge/manuals-SKILL.md%20%2B%2025%20%E5%86%8C%E4%B8%93%E8%91%97-blue)
+![Platform](https://img.shields.io/badge/target-Nintendo%20Switch%20(Tegra%20X1)-red)
+![Compatibility](https://img.shields.io/badge/agents-Antigravity%20%7C%20npx%20skills%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-purple)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
 ---
 
@@ -91,7 +103,8 @@ switch-game-porting-skill/
 ├── docs/
 │   └── switch-game-porting-compendium.md                              # 单文件完整合并版（全 26 章目录与文内锚点跳转）
 ├── LICENSE                                                            # MIT License
-└── README.md
+├── README.md                                                          # 简体中文主页（含双语切换）
+└── README_EN.md                                                       # Full English Homepage & 26-Document Reference Guide
 ```
 
 ---
